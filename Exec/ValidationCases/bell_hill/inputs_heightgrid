@@ -1,0 +1,64 @@
+sim.case_tag = "Flow over Witch of Agnesi hill" 
+
+sim.startup_mode = ThetaUniform
+
+max_step = 50
+
+amrex.fpe_trap_invalid = 1
+
+fabarray.mfiter_tile_size = 1024 1024 1024
+
+geometry.prob_lo     =     0.    0.     0. 
+geometry.prob_hi     = 10000.  100.  3200.
+
+amr.n_cell           = 256  8   32
+
+geometry.is_periodic = 0 1 0
+
+xlo.type = "Inflow"
+xhi.type = "Outflow"
+xlo.velocity = 1. 0. 0.
+xlo.density  = 1.16
+xlo.pottemp    = 300.
+xlo.scalar   = 0.
+    
+zlo.type = "SlipWall"
+zhi.type = "SlipWall"
+
+sim.stepping_scheme = RK3_NoSubcycle
+sim.pinned_dt           = 1E-5     
+
+sim.tally_interval   = 1
+sim.v              = 1
+amr.v              = 1
+
+sim.check_file      = chk
+sim.check_int       = 100
+
+sim.plot_file_1     = plt
+sim.plot_int_1      = 1
+sim.plot_vars_1     = density x_velocity y_velocity z_velocity pressure pottemp pres_hse dens_hse pert_pres pert_dens z_phys_mf detJ dpdx dpdy pres_hse_x pres_hse_y
+
+sim.apply_gravity = true
+sim.apply_coriolis = false
+sim.large_eddy_model = "None"
+
+amr.max_level = 0
+amr.ref_ratio_vect = 2 2 1
+
+sim.tag_indicator_names = box1
+sim.box1.max_level = 1
+sim.box1.in_box_lo =  2. 0.25
+sim.box1.in_box_hi =  8. 0.75
+
+sim.terrain_z_levels = 0. 200. 300. 400. 450. 500. 600. 700. 800. 900. 1000. 1100. 1200. 1300. 1400. 1500. 1600. 1700. 1800. 1900. 2000. 2100. 2200. 2300. 2400. 2500. 2600. 2700. 2800. 2900. 3000. 3100. 3200.
+
+sim.smooth_flag = 1
+
+sim.transport_coeff_mode   = "ThermalDiffusivity"
+sim.shear_viscosity = 0.0
+sim.thermal_diffusivity           = 0.0
+
+prob.T_0   = 300.0
+prob.U_0   = 0.0
+prob.ref_density = 1.16

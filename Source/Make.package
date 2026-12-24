@@ -1,0 +1,19 @@
+CEXE_headers += ATMSIM.H
+CEXE_headers += AtmSim_ProbCommon.H
+CEXE_headers += AtmSim_IndexMap.H
+CEXE_headers += AtmSim_NumConst.H
+CEXE_headers += AtmSim_Constants.H
+CEXE_headers += AtmSim_DeriveFields.H
+
+CEXE_sources += main.cpp
+CEXE_sources += ATMSIM_Driver.cpp
+CEXE_sources += ATMSIM_Setup.cpp
+CEXE_sources += AtmSim_DeriveFields.cpp
+CEXE_sources += ATMSIM_GradientReports.cpp
+CEXE_sources += ATMSIM_LevelLifecycle.cpp
+CEXE_sources += ATMSIM_LevelStorage.cpp
+CEXE_sources += ATMSIM_RefinementFlags.cpp
+CEXE_sources += ATMSIM_RuntimeOptions.cpp
+CEXE_sources += ATMSIM_SurfaceEnergySetup.cpp
+CEXE_sources += ATMSIM_InitialState.cpp
+CEXE_sources += ATMSIM_NestedStart.cpp

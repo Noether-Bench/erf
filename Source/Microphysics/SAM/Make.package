@@ -1,0 +1,8 @@
+CEXE_sources += ATMSIM_CondenseVapor.cpp
+CEXE_sources += ATMSIM_InitMicro.cpp
+CEXE_sources += ATMSIM_MicroToStateCopy.cpp
+CEXE_sources += ATMSIM_IceSettle.cpp
+CEXE_sources += ATMSIM_Hydrometeor.cpp
+CEXE_sources += ATMSIM_Sediment.cpp
+CEXE_headers += ATMSIM_MicroModel.H
+

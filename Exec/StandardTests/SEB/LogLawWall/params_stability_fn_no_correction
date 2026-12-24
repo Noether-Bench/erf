@@ -1,0 +1,4 @@
+FILE = params_base
+
+max_step = 1
+sim.ibebal.stab_method = "rib_stab_scheme"

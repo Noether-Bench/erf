@@ -1,0 +1,76 @@
+sim.case_tag = "ABL"
+
+stop_time = 0.25
+amrex.fpe_trap_invalid = 0
+
+fabarray.mfiter_tile_size = 1024 1024 1024
+
+geometry.prob_extent = 3000 3000 1024 
+amr.n_cell           =  8   8   64
+amr.max_grid_size_z = 128
+geometry.is_periodic = 1 1 0
+
+zlo.type = "sfc_layer"
+sim.most.z0   = 0.1
+sim.most.ref_height = 24.0
+sim.most.boundary_temp_flux    = 0.0
+zhi.type = "SlipWall"
+zhi.theta_gradient_value = 0.003
+sim.pinned_dt = 0.5
+
+sim.tally_interval   = 1
+sim.v              = 1
+amr.v              = 1
+
+amr.max_level       = 0
+
+sim.check_file      = chk_neutral
+sim.check_int       = -1
+
+sim.data_log    = neutral_hist.dat neutral_profiles.dat
+sim.profile_int = 10
+
+sim.plot_file_1     = plt_neutral
+sim.plot_int_1      = 1000
+sim.plot_vars_1     = x_velocity y_velocity z_velocity pottemp
+
+sim.apply_gravity = true
+
+sim.transport_coeff_mode = "None"
+sim.large_eddy_model        = "None"
+sim.theta_ref_scale = 300.0
+
+sim.startup_mode = "sounding_file"
+sim.sounding_profile_type = Parametric
+
+sim.pbl_scheme = "MRF"
+
+sim.enable_mrf_cloud_correction = false
+sim.enable_mrf_nonlocal_flux = true
+sim.enable_mrf_unclamped_perturb = false
+sim.pbl_mrf_critical_richardson = 0.5
+sim.pbl_mrf_stab_const = 7.8
+sim.pbl_mrf_inertial_freq = 1.0e-4
+sim.pbl_mrf_fine_bounds = false
+sim.pbl_mrf_scale_factor = 0.1
+sim.pbl_mrf_alt_extent_index = false
+
+sim.geo_latitude = 45.0
+
+sim.apply_coriolis = true
+
+sim.boundary_layer_forcing = "BalancedWind"
+
+sim.boundary_layer_geo_wind = 15.0 0.0 0.0
+
+sim.input_profile_file = "sounding_profile_longwave_isothermal"
+
+sim.radiation_model = "BiStream"
+sim.radiativetransfer.shortwave_enabled = false
+sim.radiativetransfer.longwave_enabled = true
+sim.radiativetransfer.longwave_depth_per_layer = 1.0
+sim.water_skin_temp = 300.0
+sim.radiativetransfer.surface_emissivity_longwave = 1.0
+sim.radiativetransfer.v = 1
+sim.radiativetransfer.diagnostic_enable = true
+sim.radiativetransfer.diagnostic_file = "radiation_lw_diag.dat"

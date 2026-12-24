@@ -1,0 +1,62 @@
+sim.case_tag = "ABL"
+
+stop_time = 21600.0
+max_step  = 100000
+amrex.fpe_trap_invalid = 0
+
+geometry.prob_extent = 2000 2000 4000
+amr.n_cell           = 8 8 64
+geometry.is_periodic = 1 1 0
+
+amr.max_level = 1
+amr.ref_ratio_vect = 2 2 1
+amr.n_error_buf = 0
+amr.blocking_factor = 2
+amr.max_grid_size = 64
+amr.refine_whole_domain_dir = 2
+sim.tag_indicator_names = center
+sim.center.max_level = 1
+sim.center.in_box_lo = 500.0 500.0
+sim.center.in_box_hi = 1500.0 1500.0
+
+sim.cfl = 0.5
+sim.v = 0
+amr.v = 0
+
+zlo.type = "sfc_layer"
+zhi.type = "SlipWall"
+sim.most.ref_height = 40.0
+sim.most.pblh_calc = "TWOHALF"
+
+sim.startup_mode = "sounding_file"
+sim.sounding_profile_type = Parametric
+sim.input_profile_file = "sounding_file"
+sim.apply_gravity = true
+sim.humidity_treatment = "WarmCloud"
+sim.large_eddy_model = "None"
+sim.pbl_scheme = "MRF"
+sim.transport_coeff_mode = "None"
+
+sim.apply_coriolis = true
+sim.geo_latitude = 40.0
+sim.boundary_layer_forcing = "BalancedWind"
+sim.boundary_layer_geo_wind = 5.0 0.0 0.0
+
+begin_datetime = "2024-08-05 15:00:00"
+sim.radiation_ref_latitude = 40.0
+sim.radiation_ref_longitude = -100.0
+
+sim.radiation_model = "BiStream"
+sim.water_skin_temp = 300.0
+sim.radiativetransfer.optical_depth_per_layer    = 0.003125
+sim.radiativetransfer.longwave_depth_per_layer = 0.05
+sim.radiativetransfer.diagnostic_enable = true
+sim.radiativetransfer.diagnostic_csv_enable = true
+sim.radiativetransfer.diagnostic_stdout_enable = false
+sim.radiativetransfer.diagnostic_callsite_mode = pre_only
+
+sim.check_int = -1
+sim.plot_file_1 = plt
+sim.plot_int_1 = -1
+sim.snap2d_prefix_1 = plt2d
+sim.plot2d_per_1 = 600.0

@@ -1,0 +1,6 @@
+FILE = inputs_tke
+
+sim.check_int = 300
+max_step = 300
+sim.ibebal.report_path = "ibseb_deardorff_chk.csv"
+sim.ibebal.face_dump_prefix = "faces_deardorff_chk"

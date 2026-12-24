@@ -1,0 +1,6 @@
+FILE = params_base
+
+sim.ibebal.lw_method = "gray"
+sim.ibebal.sky_emit_factor = 0.83
+sim.ibebal.report_path = "ibseb_gray.csv"
+sim.ibebal.face_dump_prefix = "faces_gray"

@@ -1,0 +1,64 @@
+sim.case_tag                = "SuperDroplet_Congestus3D_cold"
+
+max_step  = 1000000
+stop_time = 1000.0
+amrex.fpe_trap_invalid = 1
+fabarray.mfiter_tile_size = 1024 1024 1024
+
+geometry.prob_lo     =  0.0   0.0   0.0
+geometry.prob_hi     =  80.0  80.0  1000.0
+amr.n_cell           =  4     4     100
+geometry.is_periodic =  1 1 0
+zlo.type = "SlipWall"
+zhi.type = "SlipWall"
+
+sim.pinned_dt       = 0.5
+sim.startup_mode      = sounding_file
+sim.input_profile_file = input_profile_sublimation
+
+sim.apply_gravity    = true
+sim.buoyancy_formulation  = 2
+sim.humidity_treatment = "LagrangianDroplets"
+sim.large_eddy_model       = "None"
+sim.pbl_scheme       = "None"
+
+amr.max_level    = 0
+sim.tally_interval = -1
+sim.v            = 1
+amr.v            = 1
+sim.check_int    = -1
+sim.plot_file_1  = plt
+sim.plot_int_1   = 400
+sim.plot_vars_1  = density temp pottemp pressure qv qi snowfall_rate qgraup rel_humidity \
+                   super_droplets_moisture_number_density \
+                   super_droplets_moisture_species_mass_density_ice
+particles.disable_plt = false
+
+super_droplets_moisture.kinematic_mode        = true
+super_droplets_moisture.initial_distribution_type = "uniform"
+super_droplets_moisture.diagnostics_interval  = -1
+super_droplets_moisture.include_phase_change  = true
+super_droplets_moisture.include_coalescence   = false
+super_droplets_moisture.advect_with_flow      = true
+super_droplets_moisture.gravity_transport_enabled   = true
+super_droplets_moisture.use_imposed_w  = false
+super_droplets_moisture.density_scaling       = false
+super_droplets_moisture.aerosols              = NaCl
+
+super_droplets_moisture.num_initializations   = 0
+
+super_droplets_moisture.num_injections = 1
+super_droplets_moisture.injection.distribution_type = "uniform"
+super_droplets_moisture.injection.multiplicity_type = "constant"
+super_droplets_moisture.injection.domain_velocity   = 0.0 0.0 0.0
+super_droplets_moisture.injection.seed_region_lo   = 0.0  0.0  990.0
+super_droplets_moisture.injection.seed_region_hi   = 20.0 20.0 1000.0
+super_droplets_moisture.injection.ice_apparent_density = 916.8
+super_droplets_moisture.injection.species_distribution_type_ice = "mass_fixed"
+super_droplets_moisture.injection.species_mean_mass_ice         = 2.058e-08
+super_droplets_moisture.injection.species_distribution_type_H2O = "mass_fixed"
+super_droplets_moisture.injection.species_mean_mass_H2O         = 0.0
+super_droplets_moisture.injection.aerosol_distribution_type_NaCl = "mass_fixed"
+super_droplets_moisture.injection.aerosol_mean_mass_NaCl         = 1.0e-19
+super_droplets_moisture.injection.rate              = 5.0e1
+super_droplets_moisture.injection.particles_per_cell = 4

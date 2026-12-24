@@ -1,0 +1,6 @@
+FILE = params_base
+
+sim.ibebal.lw_method = "fixed"
+sim.ibebal.lw_fixed = 300.0
+sim.ibebal.report_path = "ibseb_fixed.csv"
+sim.ibebal.face_dump_prefix = "faces_fixed"

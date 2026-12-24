@@ -1,0 +1,67 @@
+sim.case_tag = "ABL"
+
+max_step = 10
+
+amrex.fpe_trap_invalid = 1
+
+fabarray.mfiter_tile_size = 1024 1024 1024
+
+geometry.prob_lo =    0.    0.     0.
+geometry.prob_hi = 1024. 1024.  1024.
+amr.n_cell       =   32    32     32
+
+geometry.is_periodic = 1 1 0
+
+zlo.type = "NoSlipWall"
+zhi.type = "SlipWall"
+
+sim.stepping_scheme = RK3_NoSubcycle
+sim.pinned_dt         = 2.0e-2
+
+sim.tally_interval   = 1
+sim.v              = 1
+amr.v              = 1
+
+amr.max_level       = 1
+amr.ref_ratio       = 2 2 2
+sim.regrid_int      = 2
+
+sim.tag_indicator_names = box1
+sim.box1.in_box_lo = 4 4 0
+sim.box1.in_box_hi = 12 12 12
+sim.box1.max_level = 1
+
+sim.check_file      = chk
+sim.check_int       = -1
+
+sim.plot_file_1     = plt
+sim.plot_int_1      = 10
+sim.plot_vars_1     = density rhoadv_0 x_velocity y_velocity z_velocity pressure temp pottemp
+
+sim.apply_gravity = false
+
+sim.transport_coeff_mode = "None"
+sim.large_eddy_model        = "StrainEddy"
+sim.Cs              = 0.1
+
+sim.startup_mode = "uniform"
+
+prob.ref_density = 1.0
+prob.A_0 = 1.0
+prob.T_0 = 300.0
+prob.U_0 = 10.0
+prob.V_0 = 0.0
+prob.W_0 = 0.0
+
+prob.x_vel_disturb_amp = 0.08
+prob.y_vel_disturb_amp = 0.08
+prob.z_vel_disturb_amp = 0.0
+
+sim.emit_boundary_planes = 1
+sim.boundary_snap_interval = 2
+sim.bndry_output_start_time = 0.0
+sim.bndry_output_planes_file = "BndryFiles"
+sim.bndry_output_var_names = temperature velocity density
+
+sim.bndry_output_box_lo = 256. 256.
+sim.bndry_output_box_hi = 768. 768.

@@ -1,0 +1,61 @@
+sim.case_tag = "Flow in a Box"
+
+stop_time = 370.
+
+amrex.fpe_trap_invalid = 1
+
+sim.compressibility_mode = BaseDensityWeighted
+
+sim.startup_mode = "uniform"
+
+fabarray.mfiter_tile_size = 1024 1024 1024
+
+geometry.prob_lo = -1. -1.  0.
+geometry.prob_hi =  1.  1.  1.
+
+amr.n_cell       = 128 128 64
+
+geometry.is_periodic = 0 0 0
+
+xlo.type = "SlipWall"
+xhi.type = "SlipWall"
+ylo.type = "SlipWall"
+yhi.type = "SlipWall"
+zlo.type = "SlipWall"
+zhi.type = "SlipWall"
+
+xlo.pottemp = 285.
+xhi.pottemp = 285.
+ylo.pottemp = 285.
+yhi.pottemp = 285.
+zlo.pottemp = 299.
+zhi.pottemp = 280.
+
+sim.pinned_dt      = 0.025
+
+sim.tally_interval   = 1
+sim.v              = 1
+amr.v              = 1
+
+amr.max_level       = 0
+
+sim.check_file      = chk
+sim.check_int       = 1000
+
+sim.plot_file_1     = plt
+sim.plot_int_1      = 100
+sim.plot_vars_1     = density x_velocity y_velocity z_velocity pressure temp pottemp
+
+sim.apply_gravity = true
+
+sim.transport_coeff_mode  = "None"
+
+sim.implicit_vert_flag = false
+
+sim.large_eddy_model  = "StrainEddy"
+sim.Cs        = 0.1
+sim.turb_prandtl_num      = 0.33333333333333
+
+prob.ref_density = 1.0
+prob.T_0          = 285.
+prob.temp_disturb_amp = 0.1

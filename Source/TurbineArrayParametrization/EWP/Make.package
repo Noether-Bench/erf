@@ -1,0 +1,2 @@
+CEXE_sources += ATMSIM_AdvanceEWP.cpp
+CEXE_headers += ATMSIM_TURBINES.H

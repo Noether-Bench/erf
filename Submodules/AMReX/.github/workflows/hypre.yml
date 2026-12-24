@@ -1,0 +1,441 @@
+name: Hypre
+
+on:
+  push:
+    branches-ignore:
+      - 'dependabot/**'
+  pull_request:
+
+concurrency:
+  group: ${{ github.ref }}-${{ github.head_ref }}-hypre
+  cancel-in-progress: true
+
+permissions:
+  actions: read  # clang-tidy database artifacts
+  contents: read
+
+jobs:
+  check_changes:
+    uses: ./.github/workflows/check_changes.yml
+
+  compile-hypre-cuda-eb-2d:
+    name: CUDA EB 2D Hypre@3.1.0
+    runs-on: ubuntu-22.04
+    needs: check_changes
+    if: needs.check_changes.outputs.has_non_docs_changes == 'true'
+    env:
+      AMREX_HYPRE_HOME: ${HOME}/.cache/hypre-3.1.0-cuda
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+    - name: Dependencies
+      run: |
+        .github/workflows/dependencies/dependencies_nvcc.sh 12.2
+        sudo apt-get install -y libcublas-dev-12.2
+        .github/workflows/dependencies/dependencies_ccache.sh
+    - name: Set Up Cache
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: |
+          ~/.cache/ccache
+          ~/.cache/hypre-3.1.0-cuda
+        key: ccache-${{ github.workflow }}-${{ github.job }}-git-${{ github.sha }}
+        restore-keys: |
+             ccache-${{ github.workflow }}-${{ github.job }}-git-
+    - name: Build Hypre
+      run: |
+        if [ ! -d "${{ env.AMREX_HYPRE_HOME }}" ]
+        then
+          wget -q https://github.com/hypre-space/hypre/archive/refs/tags/v3.1.0.tar.gz
+          tar xfz v3.1.0.tar.gz
+          cd hypre-3.1.0/src
+          ./configure --with-cxxstandard=20 --with-cuda --enable-unified-memory \
+              --with-cuda-home=/usr/local/cuda --with-gpu-arch="80" \
+              --without-umpire \
+              --prefix=${{ env.AMREX_HYPRE_HOME }}
+          make -j 4
+          make install
+          cd ../../
+        fi
+    - name: Compile Test
+      run: |
+        export CCACHE_COMPRESS=1
+        export CCACHE_COMPRESSLEVEL=10
+        export CCACHE_MAXSIZE=290M
+        ccache -z
+
+        export AMREX_CUDA_ARCH=80
+        export CUDA_PATH=/usr/local/cuda
+        export PATH=${PATH}:/usr/local/cuda/bin
+        cd Tests/LinearSolvers/CellEB
+        make -j4 USE_MPI=TRUE USE_HYPRE=TRUE DIM=2 USE_CUDA=TRUE CCACHE=ccache CXXSTD=c++20
+
+        ccache -s
+        du -h -d1 ~/.cache
+
+  test-hypre-cpu-3d:
+    name: GCC 3D Hypre@2.21.0
+    runs-on: ubuntu-latest
+    needs: check_changes
+    if: needs.check_changes.outputs.has_non_docs_changes == 'true'
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+    - name: Dependencies
+      run: |
+        .github/workflows/dependencies/dependencies.sh
+        .github/workflows/dependencies/dependencies_clang-tidy-apt-llvm.sh 21
+        .github/workflows/dependencies/dependencies_ccache.sh
+    - name: Set Up Cache
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ~/.cache/ccache
+        key: ccache-${{ github.workflow }}-${{ github.job }}-git-${{ github.sha }}
+        restore-keys: |
+             ccache-${{ github.workflow }}-${{ github.job }}-git-
+    - name: Build Hypre
+      run: |
+        wget -q https://github.com/hypre-space/hypre/archive/refs/tags/v2.21.0.tar.gz
+        tar xfz v2.21.0.tar.gz
+        cd hypre-2.21.0/src
+        ./configure CFLAGS="-O2 -std=gnu17" --with-cxxstandard=20 --enable-bigint
+        make -j 4
+        make install
+        cd ../../
+    - name: Fetch clang-tidy databases
+      uses: ./.github/actions/clang-tidy-db/fetch
+    - name: Build and Run Test
+      run: |
+        export CCACHE_COMPRESS=1
+        export CCACHE_COMPRESSLEVEL=10
+        export CCACHE_MAXSIZE=100M
+        clang-tidy-21 --version > ${{ runner.temp }}/clang-tidy-version.txt
+        export CCACHE_EXTRAFILES=${{ github.workspace }}/.clang-tidy:${{ runner.temp }}/clang-tidy-version.txt
+        export CCACHE_LOGFILE=${{ github.workspace }}/ccache.log.txt
+        ccache -z
+
+        export AMREX_HYPRE_HOME=${PWD}/hypre-2.21.0/src/hypre
+        cd Tests/LinearSolvers/ABecLaplacian_C
+        make -j4 USE_MPI=TRUE USE_HYPRE=TRUE DIM=3 \
+            CCACHE=ccache CXXSTD=c++20
+        mpiexec -n 2 ./main3d.gnu.MPI.ex inputs.hypre
+        mpiexec -n 2 ./main3d.gnu.MPI.ex inputs-mlhypre-ij
+        mpiexec -n 2 ./main3d.gnu.MPI.ex inputs-mlhypre-algmg
+        mpiexec -n 2 ./main3d.gnu.MPI.ex inputs-mlhypre-algmg hypre_mlabeclap.reuse_setup_max_iter=12 \
+            mlhypre_resolve=1
+        # V-cycles alone diverge with the kept hierarchy: rebuilt, then converge
+        mpiexec -n 2 ./main3d.gnu.MPI.ex inputs-mlhypre-algmg hypre_mlabeclap.algmg.krylov=none
+        mpiexec -n 2 ./main3d.gnu.MPI.ex inputs-mlhypre-ij composite_solve=0
+        mpiexec -n 2 ./main3d.gnu.MPI.ex inputs-mlhypre-ij hypre_mlabeclap.reuse_setup_max_iter=1
+        mpiexec -n 2 ./main3d.gnu.MPI.ex inputs-mlhypre-ij hypre_mlabeclap.dump_matrix=1 \
+            hypre_mlabeclap.dump_gather_max=100
+        # Periodic in x with the fine level at the high-x boundary; one rank,
+        # so that the periodic coarse/fine coefficients are copied locally
+        for i in inputs-mlhypre inputs-mlhypre-ij inputs-mlhypre-algmg; do
+            mpiexec -n 1 ./main3d.gnu.MPI.ex $i prob_type=1 max_level=1 n_cell=16 \
+                max_grid_size=8 periodic_x=1 mlhypre_num_setups=1 max_error=0.03 do_plots=0
+        done
+        # Each half of the ranks solves on its own sub-communicator
+        for i in inputs-mlhypre inputs-mlhypre-ij inputs-mlhypre-algmg; do
+            mpiexec -n 2 ./main3d.gnu.MPI.ex $i split_comm=1
+        done
+        # A NaN right-hand side (1) or NaN coefficients (2) must throw
+        for m in 1 2; do
+            for i in "inputs-mlhypre prob_type=2" inputs-mlhypre-ij inputs-mlhypre-algmg; do
+                mpiexec -n 2 ./main3d.gnu.MPI.ex $i mlhypre_test_throw=$m max_error=-1 \
+                    amrex.fpe_trap_invalid=0 do_plots=0
+            done
+        done
+
+        # Composite EB solve (HypreMLABecLap) against MLMG
+        cd ${{github.workspace}}/Tests/LinearSolvers/CellEB2
+        make -j4 USE_MPI=TRUE USE_HYPRE=TRUE DIM=3 CCACHE=ccache CXXSTD=c++20
+        mpiexec -n 2 ./main3d.gnu.TEST.MPI.ex inputs.mlhypre.cyl n_cell=32 nan_in_covered=1 \
+            amrex.fpe_trap_invalid=0
+        mpiexec -n 2 ./main3d.gnu.TEST.MPI.ex inputs.mlhypre.cyl n_cell=32 eb_neumann=1 \
+            hypre_mlabeclap.backend=algmg mlhypre_num_setups=3
+        # b at the face centroids (prob_type=2: a variable b)
+        mpiexec -n 2 ./main3d.gnu.TEST.MPI.ex inputs.mlhypre.cyl n_cell=32 prob_type=2 beta_on_centroid=1
+        # an L-shaped fine level with a coarse cut cell at its concave corner;
+        # a = 0 given or no a at all: the same solution
+        for i in 0 1; do
+            mpiexec -n 2 ./main3d.gnu.TEST.MPI.ex inputs.mlhypre.cyl n_cell=32 reltol=1.e-12 prob_type=3 \
+                eb_neumann=1 eb2.sphere_center="0.325 0.325 0.325" eb2.sphere_radius=0.08 \
+                fine_notch_lo="0.25 0.25 0.25" fine_notch_hi="0.375 0.375 0.375" \
+                null_acoef=$i > pocket$i.log
+            cat pocket$i.log
+        done
+        paste <(grep "phi_hypre - phi_mlmg" pocket0.log | sed 's/.*phi_mlmg| = //; s/,.*//') \
+              <(grep "phi_hypre - phi_mlmg" pocket1.log | sed 's/.*phi_mlmg| = //; s/,.*//') \
+            | awk '{d=$1-$2; if (d<0) d=-d; if (d > 1.e-6*$1) {print "null a is not 0: " $0; exit 1}}'
+        # the EB cuts the convex corners and edges of the fine level (as in 2D)
+        mpiexec -n 2 ./main3d.gnu.TEST.MPI.ex inputs.mlhypre.cyl n_cell=32 reltol=1.e-12 prob_type=3 \
+            eb2.sphere_radius=0.43 mlhypre_max_fine_res=-1 mlhypre_max_res_scaled=-1 \
+            mlhypre_max_exact_ratio=-1 mlhypre_max_exact_err=3.e-3
+        # the EB cuts the coarse/fine face at a Dirichlet wall (the coarse EB
+        # level does not build at 32 cells); also with AlgMG and setup reuse
+        for b in hypre algmg; do
+            mpiexec -n 2 ./main3d.gnu.TEST.MPI.ex inputs.mlhypre.cyl n_cell=64 reltol=1.e-12 \
+                eb2.sphere_center="0.4 0.14 0.5" eb2.sphere_radius=0.2 fine_lo="0.25 0 0.25" \
+                hypre_mlabeclap.backend=$b mlhypre_num_setups=3
+        done
+
+        ccache -s
+        du -hs ~/.cache/ccache
+    - name: Clang-tidy
+      run: |
+        ${{github.workspace}}/.github/workflows/clang-tidy/clang-tidy-ccache-misses.sh clang-tidy-21 \
+            "--config-file=${{github.workspace}}/.clang-tidy --warnings-as-errors=*"
+    - name: Save clang-tidy database
+      if: ${{ !cancelled() }}
+      uses: ./.github/actions/clang-tidy-db/save
+      with:
+        job-status: ${{ job.status }}
+
+  test-hypre-solver-cpu-eb-2d:
+    name: GCC EB 2D Hypre@2.32.0
+    runs-on: ubuntu-latest
+    needs: check_changes
+    if: needs.check_changes.outputs.has_non_docs_changes == 'true'
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+    - name: Dependencies
+      run: |
+        .github/workflows/dependencies/dependencies.sh
+        .github/workflows/dependencies/dependencies_clang-tidy-apt-llvm.sh 21
+        .github/workflows/dependencies/dependencies_ccache.sh
+    - name: Set Up Cache
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ~/.cache/ccache
+        key: ccache-${{ github.workflow }}-${{ github.job }}-git-${{ github.sha }}
+        restore-keys: |
+             ccache-${{ github.workflow }}-${{ github.job }}-git-
+    - name: Build Hypre
+      run: |
+        wget -q https://github.com/hypre-space/hypre/archive/refs/tags/v2.32.0.tar.gz
+        tar xfz v2.32.0.tar.gz
+        cd hypre-2.32.0/src
+        ./configure CFLAGS="-O2 -std=gnu17" --with-cxxstandard=20 --enable-bigint
+        make -j 4
+        make install
+        cd ../../
+    - name: Fetch clang-tidy databases
+      uses: ./.github/actions/clang-tidy-db/fetch
+    - name: Build and Run Test
+      run: |
+        export CCACHE_COMPRESS=1
+        export CCACHE_COMPRESSLEVEL=10
+        export CCACHE_MAXSIZE=100M
+        clang-tidy-21 --version > ${{ runner.temp }}/clang-tidy-version.txt
+        export CCACHE_EXTRAFILES=${{ github.workspace }}/.clang-tidy:${{ runner.temp }}/clang-tidy-version.txt
+        export CCACHE_LOGFILE=${{ github.workspace }}/ccache.log.txt
+        ccache -z
+
+        export AMREX_HYPRE_HOME=${PWD}/hypre-2.32.0/src/hypre
+        cd Tests/LinearSolvers/Hypre
+        make -j4 USE_MPI=TRUE USE_HYPRE=TRUE DIM=2 CCACHE=ccache CXXSTD=c++20
+        mpiexec -n 2 ./main2d.gnu.MPI.ex inputs.2d
+
+        # Composite nodal solve (HypreMLNodeLap) with both backends against MLMG
+        cd ${{github.workspace}}/Tests/LinearSolvers/NodalPoisson
+        make -j4 USE_MPI=TRUE USE_HYPRE=TRUE DIM=2 CCACHE=ccache CXXSTD=c++20
+        mpiexec -n 2 ./main2d.gnu.MPI.ex inputs-mlhypre
+        mpiexec -n 2 ./main2d.gnu.MPI.ex inputs-mlhypre hypre_mlnodelap.backend=algmg
+        # singular: the manufactured right-hand side is consistent only to O(h^2)
+        mpiexec -n 2 ./main2d.gnu.MPI.ex inputs-mlhypre periodic=1 mlhypre_max_diff=1.e-5
+        # fine level on a Dirichlet face: against MLMG, and u = 1 must be
+        # reproduced exactly
+        for b in hypre algmg; do
+            mpiexec -n 2 ./main2d.gnu.MPI.ex inputs-mlhypre hypre_mlnodelap.backend=$b \
+                fine_at_boundary=1 do_plots=0
+            mpiexec -n 2 ./main2d.gnu.MPI.ex inputs-mlhypre hypre_mlnodelap.backend=$b \
+                fine_at_boundary=1 const_solution=1 mlhypre_max_diff=1.e-10 do_plots=0
+            # NaN rhs at Dirichlet nodes, which the solve does not use
+            mpiexec -n 2 ./main2d.gnu.MPI.ex inputs-mlhypre hypre_mlnodelap.backend=$b \
+                mlhypre_nan_dirichlet_rhs=1 do_plots=0
+        done
+        # repeated solves of one object: sigma scaled, the matrix updated in
+        # place and the setup kept, also with the setup redone after a solve
+        # that needed more than one iteration.  mlhypre_max_iters is the
+        # first solve's count: a kept setup must do as well as a fresh one
+        for b in hypre algmg; do
+            if [ $b = hypre ]; then n=7; else n=10; fi
+            mpiexec -n 2 ./main2d.gnu.MPI.ex inputs-mlhypre hypre_mlnodelap.backend=$b \
+                mlhypre_num_solves=3 mlhypre_max_iters=$n do_plots=0
+            mpiexec -n 2 ./main2d.gnu.MPI.ex inputs-mlhypre hypre_mlnodelap.backend=$b \
+                mlhypre_num_solves=3 hypre_mlnodelap.reuse_setup_max_iter=1 mlhypre_max_iters=$n \
+                do_plots=0
+            # singular (the pinned row stays out of the scaling); and a change
+            # of sigma varying in x, which the kept setup only approximates:
+            # reuse_setup_max_change, set after the first solve, redoes it
+            mpiexec -n 2 ./main2d.gnu.MPI.ex inputs-mlhypre hypre_mlnodelap.backend=$b \
+                periodic=1 mlhypre_max_diff=1.e-5 mlhypre_num_solves=3 do_plots=0
+            mpiexec -n 2 ./main2d.gnu.MPI.ex inputs-mlhypre hypre_mlnodelap.backend=$b \
+                mlhypre_num_solves=3 mlhypre_sigma_nonuniform=1 mlhypre_reuse_max_change=0.1 \
+                do_plots=0
+            # the threshold set before the first solve (reuse off then): the
+            # first update after reuse is turned on is checked too, so every
+            # solve has a fresh setup (the kept one would take up to twice
+            # the iterations)
+            mpiexec -n 2 ./main2d.gnu.MPI.ex inputs-mlhypre hypre_mlnodelap.backend=$b \
+                mlhypre_num_solves=4 mlhypre_sigma_nonuniform=1 \
+                hypre_mlnodelap.reuse_setup_max_change=0.1 mlhypre_max_iters=$n do_plots=0
+            # reuse off (the default): the matrix assembled again at every
+            # update, the other rank's rows added to the assembled hypre
+            # matrix, and the setup redone; and reuse turned on, then off
+            mpiexec -n 2 ./main2d.gnu.MPI.ex inputs-mlhypre hypre_mlnodelap.backend=$b \
+                mlhypre_num_solves=3 mlhypre_reuse_setup=0 do_plots=0
+            mpiexec -n 2 ./main2d.gnu.MPI.ex inputs-mlhypre hypre_mlnodelap.backend=$b \
+                mlhypre_num_solves=3 mlhypre_reuse_off_solve=2 do_plots=0
+        done
+        # sub-communicators, and failures that must throw (NaN rhs or initial guess)
+        for b in hypre algmg; do
+            mpiexec -n 2 ./main2d.gnu.MPI.ex inputs-mlhypre hypre_mlnodelap.backend=$b split_comm=1
+            for m in 1 2; do
+                mpiexec -n 2 ./main2d.gnu.MPI.ex inputs-mlhypre hypre_mlnodelap.backend=$b \
+                    mlhypre_test_throw=$m do_plots=0
+            done
+        done
+        # EB projection
+        cd ${{github.workspace}}/Tests/LinearSolvers/Nodal_Projection_EB
+        make -j4 USE_MPI=TRUE USE_HYPRE=TRUE USE_EB=TRUE DIM=2 CCACHE=ccache CXXSTD=c++20
+        mpiexec -n 2 ./main2d.gnu.MPI.ex inputs_3d n_cell=64 multigrid_types=geometric \
+            use_mlhypre=1 mlhypre_max_diff=1.e-7 \
+            hypre_mlnodelap.hypre_solver=FlexGMRES hypre_mlnodelap.hypre_preconditioner=BoomerAMG
+        mpiexec -n 2 ./main2d.gnu.MPI.ex inputs_3d n_cell=64 multigrid_types=geometric \
+            use_mlhypre=1 mlhypre_max_diff=1.e-7 hypre_mlnodelap.backend=algmg
+        # the matrix updated in place (scaled sigma) with the setup kept
+        mpiexec -n 2 ./main2d.gnu.MPI.ex inputs_3d n_cell=64 multigrid_types=geometric \
+            use_mlhypre=1 mlhypre_max_diff=1.e-7 mlhypre_num_solves=3 \
+            hypre_mlnodelap.hypre_solver=FlexGMRES hypre_mlnodelap.hypre_preconditioner=BoomerAMG
+        mpiexec -n 2 ./main2d.gnu.MPI.ex inputs_3d n_cell=64 multigrid_types=geometric \
+            use_mlhypre=1 mlhypre_max_diff=1.e-7 mlhypre_num_solves=3 hypre_mlnodelap.backend=algmg
+
+        # Composite EB solve (HypreMLABecLap) against MLMG
+        cd ${{github.workspace}}/Tests/LinearSolvers/CellEB2
+        make -j4 USE_MPI=TRUE USE_HYPRE=TRUE DIM=2 CCACHE=ccache CXXSTD=c++20
+        mpiexec -n 2 ./main2d.gnu.TEST.MPI.ex inputs.mlhypre
+        mpiexec -n 2 ./main2d.gnu.TEST.MPI.ex inputs.mlhypre max_level=0
+        mpiexec -n 2 ./main2d.gnu.TEST.MPI.ex inputs.mlhypre beta_on_centroid=1
+        for b in hypre algmg; do
+            mpiexec -n 2 ./main2d.gnu.TEST.MPI.ex inputs.mlhypre.cyl hypre_mlabeclap.backend=$b
+            mpiexec -n 2 ./main2d.gnu.TEST.MPI.ex inputs.mlhypre.cyl hypre_mlabeclap.backend=$b \
+                eb_neumann=1 mlhypre_num_setups=3 acoef=1
+        done
+        # b at the face centroids (prob_type=2: a variable b)
+        mpiexec -n 2 ./main2d.gnu.TEST.MPI.ex inputs.mlhypre.cyl prob_type=2 beta_on_centroid=1
+        # three levels; NaN in the cells the system does not use must not matter
+        mpiexec -n 2 ./main2d.gnu.TEST.MPI.ex inputs.mlhypre.cyl max_level=2 fine_shrink=0.03125 \
+            nan_in_covered=1 amrex.fpe_trap_invalid=0
+        mpiexec -n 2 ./main2d.gnu.TEST.MPI.ex inputs.mlhypre.cyl ref_ratio=4 n_cell=32
+        mpiexec -n 2 ./main2d.gnu.TEST.MPI.ex inputs.mlhypre.cyl is_periodic="1 0" fine_lo="0 0.25"
+        # singular, and the pinned cell not in box 0 (solid there); no
+        # coarse/fine boundary at cut cells, so the solutions agree
+        mpiexec -n 2 ./main2d.gnu.TEST.MPI.ex inputs.mlhypre.cyl is_periodic="1 1" eb_neumann=1 \
+            eb2.sphere_radius=0.15 eb2.sphere_has_fluid_inside=1 mlhypre_max_diff=1.e-10
+        # the EB cuts the coarse/fine face at a Dirichlet wall: with hypre, with
+        # AlgMG and setup reuse and with refinement ratio 4
+        wall='eb2.sphere_center=0.4 0.14 0.5 eb2.sphere_radius=0.2 fine_lo=0.25 0 0.25'
+        mpiexec -n 2 ./main2d.gnu.TEST.MPI.ex inputs.mlhypre.cyl reltol=1.e-12 $wall
+        mpiexec -n 2 ./main2d.gnu.TEST.MPI.ex inputs.mlhypre.cyl reltol=1.e-12 $wall \
+            hypre_mlabeclap.backend=algmg mlhypre_num_setups=3
+        mpiexec -n 2 ./main2d.gnu.TEST.MPI.ex inputs.mlhypre.cyl reltol=1.e-12 $wall \
+            ref_ratio=4 n_cell=32
+        # tilted walls (a rotated box of fluid)
+        mpiexec -n 2 ./main2d.gnu.TEST.MPI.ex inputs.mlhypre.cyl eb2.geom_type=rotated_box
+        # an L-shaped fine level: at its concave corner, a coarse cut cell whose
+        # open faces all border the fine level (its row is the fine fluxes only);
+        # a = 0 given or no a at all: the same solution (MLMG's reflux puts the
+        # unweighted fine fluxes into that row, so the solutions differ there)
+        for i in 0 1; do
+            mpiexec -n 2 ./main2d.gnu.TEST.MPI.ex inputs.mlhypre.cyl reltol=1.e-12 prob_type=3 eb_neumann=1 \
+                eb2.sphere_center="0.325 0.325 0.325" eb2.sphere_radius=0.065 \
+                fine_notch_lo="0.25 0.25 0.25" fine_notch_hi="0.375 0.375 0.375" \
+                null_acoef=$i > pocket$i.log
+            cat pocket$i.log
+        done
+        paste <(grep "phi_hypre - phi_mlmg" pocket0.log | sed 's/.*phi_mlmg| = //; s/,.*//') \
+              <(grep "phi_hypre - phi_mlmg" pocket1.log | sed 's/.*phi_mlmg| = //; s/,.*//') \
+            | awk '{d=$1-$2; if (d<0) d=-d; if (d > 1.e-6*$1) {print "null a is not 0: " $0; exit 1}}'
+        # b = 1 on the fine level, null (1) or given (2): the same solution
+        for i in 1 2; do
+            mpiexec -n 2 ./main2d.gnu.TEST.MPI.ex inputs.mlhypre.cyl prob_type=2 \
+                eb2.sphere_has_fluid_inside=1 null_fine_bcoef=$i > nullb$i.log
+            cat nullb$i.log
+        done
+        paste <(grep "phi_hypre - phi_mlmg" nullb1.log | sed 's/.*phi_mlmg| = //; s/,.*//') \
+              <(grep "phi_hypre - phi_mlmg" nullb2.log | sed 's/.*phi_mlmg| = //; s/,.*//') \
+            | awk '{d=$1-$2; if (d<0) d=-d; if (d > 1.e-6*$1) {print "null b is not 1: " $0; exit 1}}'
+        # the EB cuts the convex corners of the fine level: the ghost cell outside
+        # two coarse/fine faces is read by the EB Dirichlet stencil (MLMG leaves it
+        # stale, so the error against the exact solution is checked instead)
+        mpiexec -n 2 ./main2d.gnu.TEST.MPI.ex inputs.mlhypre.cyl reltol=1.e-12 prob_type=3 \
+            eb2.sphere_radius=0.35 mlhypre_max_fine_res=-1 mlhypre_max_res_scaled=-1 \
+            mlhypre_max_exact_ratio=-1 mlhypre_max_exact_err=1.e-3
+        # a cut cell in the corner of a Neumann wall and the coarse/fine boundary:
+        # MLMG leaves its ghost cell stale, so only the error against the exact
+        # solution (one with homogeneous Neumann walls) is compared
+        mpiexec -n 2 ./main2d.gnu.TEST.MPI.ex inputs.mlhypre.cyl reltol=1.e-12 $wall \
+            prob_type=3 domain_bc=neumann mlhypre_max_fine_res=-1 \
+            mlhypre_max_res_scaled=-1 mlhypre_max_exact_ratio=2
+        # Neumann domain boundaries (fine level everywhere: identical operators);
+        # anisotropic cells; no scaling of the unknowns
+        mpiexec -n 2 ./main2d.gnu.TEST.MPI.ex inputs.mlhypre.cyl domain_bc=neumann \
+            fine_lo="0 0 0" fine_hi="1 1 1" mlhypre_max_diff=1.e-9
+        mpiexec -n 2 ./main2d.gnu.TEST.MPI.ex inputs.mlhypre.cyl domain_bc=neumann prob_hi="1 2 1"
+        mpiexec -n 2 ./main2d.gnu.TEST.MPI.ex inputs.mlhypre.cyl hypre_mlabeclap.eb_scaling=0 \
+            nan_in_covered=1 mlhypre_num_setups=3 amrex.fpe_trap_invalid=0 \
+            mlhypre_max_res_scaled=-1
+
+        ccache -s
+        du -hs ~/.cache/ccache
+    - name: Clang-tidy
+      run: |
+        ${{github.workspace}}/.github/workflows/clang-tidy/clang-tidy-ccache-misses.sh clang-tidy-21 \
+            "--config-file=${{github.workspace}}/.clang-tidy --warnings-as-errors=*"
+    - name: Save clang-tidy database
+      if: ${{ !cancelled() }}
+      uses: ./.github/actions/clang-tidy-db/save
+      with:
+        job-status: ${{ job.status }}
+
+  test-hypre-nodal-eb-fd-2d:
+    name: GCC Nodal EB FD 2D Hypre@2.32.0
+    runs-on: ubuntu-latest
+    needs: check_changes
+    if: needs.check_changes.outputs.has_non_docs_changes == 'true'
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+    - name: Dependencies
+      run: |
+        .github/workflows/dependencies/dependencies.sh
+        .github/workflows/dependencies/dependencies_ccache.sh
+    - name: Set Up Cache
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ~/.cache/ccache
+        key: ccache-${{ github.workflow }}-${{ github.job }}-git-${{ github.sha }}
+        restore-keys: |
+             ccache-${{ github.workflow }}-${{ github.job }}-git-
+    - name: Build Hypre
+      run: |
+        wget -q https://github.com/hypre-space/hypre/archive/refs/tags/v2.32.0.tar.gz
+        tar xfz v2.32.0.tar.gz
+        cd hypre-2.32.0/src
+        ./configure CFLAGS="-O2 -std=gnu17" --with-cxxstandard=20 --enable-bigint
+        make -j 4
+        make install
+        cd ../../
+    - name: Build and Run Test
+      run: |
+        export CCACHE_COMPRESS=1
+        export CCACHE_COMPRESSLEVEL=10
+        export CCACHE_MAXSIZE=100M
+        ccache -z
+
+        export AMREX_HYPRE_HOME=${PWD}/hypre-2.32.0/src/hypre
+        cd Tests/LinearSolvers/NodeEBFDLap
+        make -j4 USE_MPI=TRUE USE_HYPRE=TRUE DIM=2 COMP=gnu CCACHE=ccache CXXSTD=c++20
+        mpiexec -n 2 ./main2d.gnu.TEST.MPI.ex inputs_2d
+
+        ccache -s
+        du -hs ~/.cache/ccache

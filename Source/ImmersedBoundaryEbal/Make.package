@@ -1,0 +1,11 @@
+CEXE_sources += AtmSim_ImmersedFaceSet.cpp
+CEXE_sources += ATMSIM_IBEBAL.cpp
+CEXE_sources += ATMSIM_IBEBALMaterials.cpp
+
+CEXE_headers += AtmSim_ImmersedFaceSet.H
+CEXE_headers += ATMSIM_IBEBALBalance.H
+CEXE_headers += ATMSIM_IBEBALMaterials.H
+CEXE_headers += ATMSIM_IBEBALParams.H
+CEXE_headers += ATMSIM_IBEBALSlab.H
+CEXE_headers += AtmSim_IBEBALSolar.H
+CEXE_headers += ATMSIM_IBEBAL_WallFunction.H

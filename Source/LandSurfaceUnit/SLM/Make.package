@@ -1,0 +1,6 @@
+CEXE_sources += ATMSIM_SLAND.cpp
+CEXE_sources += ATMSIM_SLAND_IO.cpp
+CEXE_sources += ATMSIM_SLAND_Radiation.cpp
+CEXE_sources += ATMSIM_SLAND_SoilCanopy.cpp
+CEXE_headers += ATMSIM_SLAND.H
+CEXE_headers += ATMSIM_SLAND_DefaultParams.H

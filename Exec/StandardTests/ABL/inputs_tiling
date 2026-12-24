@@ -1,0 +1,42 @@
+sim.case_tag = "ABL"
+
+max_step = 2
+
+amrex.fpe_trap_invalid = 1
+
+fabarray.mfiter_tile_size =   16 16 1024  
+
+geometry.prob_extent =  1024     1024    1024
+amr.n_cell           =    64      64     64
+
+geometry.is_periodic = 1 1 0
+
+zlo.type = "NoSlipWall"
+zhi.type = "SlipWall"
+
+sim.stepping_scheme = RK3_NoSubcycle
+sim.pinned_dt         = 0.1
+
+sim.tally_interval   = 1
+sim.v              = 1
+amr.v              = 1
+
+amr.max_level      = 0
+
+sim.check_file     = chk
+sim.check_int      = 1
+
+sim.plot_file_1    = plt
+sim.plot_int_1     = 1
+sim.plot_vars_1    = density rhoKE rhoadv_0 x_velocity y_velocity z_velocity pressure temp pottemp
+
+sim.transport_coeff_mode = "Constant"
+sim.shear_viscosity = 1.0
+sim.thermal_diffusivity = 0.0
+sim.scalar_diffusivity = 1.0
+
+sim.apply_gravity = false
+
+sim.large_eddy_model = "None"
+
+sim.startup_mode = "uniform"

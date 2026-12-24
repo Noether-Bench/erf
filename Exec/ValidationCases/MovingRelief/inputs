@@ -1,0 +1,52 @@
+sim.case_tag = "Moving Terrain"
+
+sim.startup_mode = ThetaUniform
+
+stop_time = 120.
+max_step = 24000
+
+amrex.fpe_trap_invalid = 1
+
+fabarray.mfiter_tile_size = 1024 1024 1024
+
+geometry.prob_extent = 200.   40.  395.
+amr.n_cell           =  40     8     79
+
+geometry.is_periodic = 1 1 0
+
+zlo.type = "SlipWall"
+zhi.type = "SlipWall"
+
+sim.terrain_mode = DeformingMesh
+sim.smooth_flag = 2
+
+sim.stepping_scheme = RK3_NoSubcycle
+sim.pinned_dt           = 0.005
+
+sim.tally_interval   = -1
+sim.v              =  0
+amr.v              =  0
+
+amr.max_level       = 0
+
+sim.check_file      = chk
+sim.check_int       = -1
+
+sim.plot_file_1     = plt
+sim.plot_int_1      = 1000
+sim.plot_vars_1     = density x_velocity y_velocity z_velocity pressure pottemp pres_hse dens_hse pert_pres pert_dens detJ
+
+sim.apply_gravity = true
+
+sim.dynamics_horizontal_scheme  = Symmetric_2nd
+sim.dynamics_vertical_scheme   = Symmetric_2nd
+sim.dry_scalar_horizontal_scheme = Symmetric_2nd
+sim.dry_scalar_vertical_scheme  = Symmetric_2nd
+
+sim.transport_coeff_mode = "None"
+sim.large_eddy_model        = "None"
+
+prob.terrain_kind = "MovingSineWave"
+prob.terrain_wave_spacing = 100.0;
+prob.WaveAmplitude = 0.16
+prob.T_0  = 300.;

@@ -1,0 +1,117 @@
+sim.case_tag = "TROPICAL_CONVECTION_CASE"
+
+stop_time = 86400
+
+amrex.fpe_trap_invalid = 1
+
+fabarray.mfiter_tile_size = 1024 1024 1024
+
+geometry.prob_extent =  12800     12800    4000
+amr.n_cell           =    128       128     100
+
+geometry.is_periodic = 1 1 0
+
+zlo.type = "sfc_layer"
+sim.sfc_layer.flux_method = "sea_flux"
+sim.most.ustar  = 0.001229
+sim.most.temp_star  = 0.001094
+sim.most.moist_star  = 0.001133
+sim.most.z0     = 0.1
+sim.most.ref_height   = 20.0
+
+sim.most.sea_flux.pot_temp_z0 = 300.0
+sim.most.sea_flux.sat_vapor_z0 = 0.022
+
+zhi.type = "SlipWall"
+
+sim.pinned_dt           = 0.3
+sim.pinned_mri_dt_ratio = 4
+
+sim.tally_interval   = 1
+sim.v              = 1
+amr.v              = 1
+sim.data_log       = "surf" "mean" "flux" "partial_cell"
+sim.profile_int    = 200
+
+amr.max_level       = 0
+
+sim.check_file      = chk
+sim.check_int       = 2000
+
+sim.plot_file_1     = plt
+sim.plot_int_1      = 2000
+sim.plot_vars_1     = density masstheta x_velocity y_velocity z_velocity pressure temp pottemp qt qp qv qc saturation_mix qrain rain_precip_sum rel_humidity super_droplets_moisture_number_density
+particles.disable_plt = true
+
+sim.apply_gravity = true
+
+sim.apply_coriolis    = true
+sim.coriolis_three_d     = false
+sim.geo_latitude        = 14.982176712702886
+
+sim.dynamics_horizontal_scheme    = Upwind_Order3
+sim.dynamics_vertical_scheme     = Upwind_Order3
+sim.dry_scalar_horizontal_scheme   = Upwind_Order3
+sim.dry_scalar_vertical_scheme    = Upwind_Order3
+sim.moist_scalar_horizontal_scheme = Upwind_Order3
+sim.moist_scalar_vertical_scheme  = Upwind_Order3
+
+sim.humidity_treatment  = "LagrangianDroplets"
+sim.buoyancy_formulation   = 1
+
+super_droplets_moisture.initial_distribution_type = "uniform"
+super_droplets_moisture.diagnostics_interval = 100
+super_droplets_moisture.coalescence_kernel = "table_collision_kernel"
+super_droplets_moisture.aerosols = NH4HSO4
+super_droplets_moisture.num_initializations = 2
+super_droplets_moisture.density_scaling = true
+
+super_droplets_moisture.0.initial_aerosol_distribution_type_NH4HSO4 = "radius_lognorm"
+super_droplets_moisture.0.initial_aerosol_mean_radius_NH4HSO4 = 30.0e-9
+super_droplets_moisture.0.initial_aerosol_std_radius_NH4HSO4 = 0.2468600779315258
+super_droplets_moisture.0.initial_number_density = 9.0e7
+super_droplets_moisture.0.initial_particles_per_cell = 64
+
+super_droplets_moisture.1.initial_aerosol_distribution_type_NH4HSO4 = "radius_lognorm"
+super_droplets_moisture.1.initial_aerosol_mean_radius_NH4HSO4 = 140.0e-9
+super_droplets_moisture.1.initial_aerosol_std_radius_NH4HSO4 = 0.5596157879354227
+super_droplets_moisture.1.initial_number_density = 1.5e7
+super_droplets_moisture.1.initial_particles_per_cell = 64
+
+sim.transport_coeff_mode = "None"
+
+sim.large_eddy_model        = "StrainEddy"
+sim.Cs              = 0.17
+
+sim.turb_prandtl_num      = 0.33333333333333
+sim.turb_schmidt_num      = 0.33333333333333
+
+sim.startup_mode = "sounding_file"
+
+sim.add_custom_rhotheta_forcing        = true
+sim.add_custom_moisture_forcing        = true
+sim.add_custom_geostrophic_profile     = true
+sim.add_custom_w_subsidence            = true
+sim.custom_forcing_uses_primitive_vars = true
+
+prob.x_vel_disturb_amp = 0.01
+prob.y_vel_disturb_amp = 0.01
+prob.z_vel_disturb_amp = 0.0
+
+prob.disturb_depth = 1600.0
+prob.temp_disturb_amp    = 0.1
+prob.qv_disturb_amp   = 0.000025
+
+prob.heating_source_rate   = -2.8935E-5
+prob.source_ceiling            = 1500.0
+prob.source_cutoff_transition = 1500.0
+
+prob.moisture_source_rate            = -1.157E-8
+prob.moisture_source_cutoff            	= 2980.0
+prob.moisture_source_cutoff_transition 	= 200.0
+
+prob.subsidence_peak    = -0.005
+prob.subsidence_ramp_base = 2260.0
+prob.subsidence_ramp_top = 2500.0
+
+prob.use_custom_tke      = true

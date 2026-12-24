@@ -1,0 +1,2 @@
+CEXE_sources += ATMSIM_WaveCoupling.cpp
+CEXE_sources += ATMSIM_to_OCEAN.cpp

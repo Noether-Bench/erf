@@ -1,0 +1,99 @@
+sim.case_tag = "WPS"
+
+max_step = 86400
+
+amrex.fpe_trap_invalid = 0
+
+fabarray.mfiter_tile_size = 1024 1024 1024
+
+geometry.prob_extent = 3702000 2919000 22500
+amr.n_cell           = 1234    973     63
+
+geometry.is_periodic = 0 0 0
+
+xlo.type = "Outflow"
+xhi.type = "Outflow"
+ylo.type = "Outflow"
+yhi.type = "Outflow"
+zlo.type = "sfc_layer"
+sim.most.z0   = 0.1
+sim.most.ref_height = 25.0
+sim.most.drop_sst = true
+sim.most.average_policy = 1
+sim.most.radius = 0
+sim.sfc_layer.flux_method = bulk_transfer
+sim.most.pot_surf_temp = 301.0
+sim.most.surf_q_value = 0.024
+sim.most.Cd = 0.001
+sim.most.Ch = 0.0015
+sim.most.Cq = 0.0015
+zhi.type = "SlipWall"
+
+sim.pinned_dt = 4.0
+sim.pinned_mri_dt_ratio = 6
+
+sim.tally_interval   = 1
+sim.v              = 1
+amr.v              = 1
+
+amr.max_level       = 0
+
+sim.check_file      = chk
+sim.check_int       = 1000
+
+sim.plotfile_type   = amrex
+sim.plot_file_1     = plt
+sim.plot_int_1      = 1000
+sim.plot_vars_1     = density rhoQ1 x_velocity y_velocity z_velocity pressure temp pottemp pres_hse z_phys_mf qt qp qv qc qgraup qrain snowfall_rate vorticity_x vorticity_y vorticity_z rain_precip_sum
+
+sim.hurricane_tracker.output = true
+sim.hurricane_tracker.eye_latitude = 25.0;
+sim.hurricane_tracker.eye_longitude = -83.3;
+
+sim.apply_gravity = true
+sim.terrain_mode = StaticConforming
+sim.humidity_treatment = "TwoMomentMoist"
+
+sim.transport_coeff_mode   = "ThermalDiffusivity"
+sim.shear_viscosity = 1.0
+sim.thermal_diffusivity           = 1.0
+sim.scalar_diffusivity           = 1.0
+
+sim.apply_coriolis = true
+sim.coriolis_three_d  = true
+sim.coriolis_var_on = true
+sim.has_lat_lon = true
+
+prob.ref_density = 1.0
+prob.T_0 = 300.0
+
+sim.pbl_scheme = MRF
+sim.large_eddy_model = "PlanarSmagorinsky"
+sim.Cs = 0.1
+
+sim.use_file_driven_bcs = true
+sim.forcing_width     = 4
+sim.startup_mode      = "MESOInput"
+sim.nc_init_file_0 = "mesoinput_d01"
+sim.lateral_bdy_path    = "mesobdy_d01"
+sim.lower_bdy_path = "mesolowinp_d01"
+
+sim.radiation_model        = "CORRELATED_K"
+sim.rad_freq_in_steps      = 450
+sim.rad_do_subcol_sampling = false
+sim.rad_write_fluxes       = false
+sim.water_skin_temp              = 298.0
+sim.co2vmr                 = 0.00036
+sim.o3vmr                  = 3.0e-8
+sim.n2ovmr                 = 3.2e-7
+sim.covmr                  = 1.5e-7
+sim.ch4vmr                 = 1.7e-6
+sim.o2vmr                  = 0.209
+sim.n2vmr                  = 0.7906
+sim.rrtmgp_file_path       = /global/cfs/cdirs/m4106/nataraj2/RadiationFiles/128_112_coeffs
+sim.rrtmgp_coeffs_sw       = correlated_k-gas-sw-g112.nc
+sim.rrtmgp_coeffs_lw       = correlated_k-gas-lw-g128.nc
+sim.rrtmgp_cloud_optics_sw = correlated_k-condensevapor-optics-coeffs-sw.nc
+sim.rrtmgp_cloud_optics_lw = correlated_k-condensevapor-optics-coeffs-lw.nc
+
+sim.land_surface_model = "MULTIPHYS"

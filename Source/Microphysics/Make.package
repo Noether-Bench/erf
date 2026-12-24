@@ -1,0 +1,9 @@
+CEXE_headers += AtmSim_MicrophysicsConstants.H
+CEXE_headers += ATMSIM_BulkIceNumber.H
+CEXE_headers += ATMSIM_BulkEffectiveRadius.H
+CEXE_headers += ATMSIM_Microphysics.H
+CEXE_headers += ATMSIM_GridMicrophysics.H
+CEXE_headers += AtmSim_LagrangianMicrophysics.H
+CEXE_headers += ATMSIM_ColumnGatherer.H
+CEXE_headers += ATMSIM_SettlingFlux.H
+CEXE_sources += ATMSIM_ColumnGatherer.cpp

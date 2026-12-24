@@ -1,0 +1,2 @@
+CEXE_sources += ATMSIM_BladeElemAdvance.cpp
+CEXE_headers += AtmSim_GenActuatorDisk.H

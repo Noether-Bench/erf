@@ -1,0 +1,16 @@
+sim.case_tag = "RadiativeTransfer Timing Comparison"
+
+FILE = common_settings
+
+amr.n_cell = 42 4 42
+
+sim.radiation_model   = "BiStream"
+sim.radiativetransfer.shortwave_enabled = true
+sim.radiativetransfer.longwave_enabled = true
+sim.radiativetransfer.optical_depth_per_layer = 0.003125
+sim.radiativetransfer.longwave_depth_per_layer = 0.05
+
+sim.radiativetransfer.v = 0
+sim.radiativetransfer.diagnostic_enable = false
+sim.radiativetransfer.diagnostic_csv_enable = false
+sim.radiativetransfer.diagnostic_stdout_enable = false

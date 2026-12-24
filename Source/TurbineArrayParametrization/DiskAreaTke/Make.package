@@ -1,0 +1,2 @@
+CEXE_sources += ATMSIM_AdvanceDiskAreaTke.cpp
+CEXE_headers += AtmSim_WindFarmTkeDrag.H

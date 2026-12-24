@@ -1,0 +1,61 @@
+sim.case_tag = "SquallLine"
+
+sim.startup_mode = MoistHydrostatic
+
+max_step = 14400
+stop_time = 90000.0
+
+amrex.fpe_trap_invalid = 1
+
+fabarray.mfiter_tile_size = 2048 1024 2048
+
+geometry.prob_lo     = -25000.   0.    0.
+geometry.prob_hi     =  25000. 400. 20000.
+amr.n_cell           =  192    4    128
+
+geometry.is_periodic = 1 1 0
+
+zlo.type = "SlipWall"
+zhi.type = "Outflow"
+
+sim.pinned_dt           = 0.25
+sim.pinned_mri_dt_ratio = 6
+
+sim.tally_interval   = 1
+sim.v              = 1
+amr.v              = 1
+
+amr.max_level       = 0
+
+sim.check_file      = chk
+sim.check_int       = 1000
+
+sim.plot_file_1         = plt
+sim.plot_int_1          = 60
+sim.plot_vars_1         = density masstheta rhoQ1 rhoQ2 rhoQ3 x_velocity y_velocity z_velocity pressure pottemp temp qv qc qrain snowfall_rate qgraup rain_precip_sum snow_precip_sum graupel_precip_sum pert_dens
+
+sim.apply_gravity = true
+sim.buoyancy_formulation = 1
+sim.apply_coriolis = false
+
+sim.transport_coeff_mode   = "ThermalDiffusivity"
+sim.shear_viscosity = 100.0
+sim.thermal_diffusivity           = 100.0
+sim.scalar_diffusivity           = 100.0
+
+sim.humidity_treatment = "TwoMomentMoist"
+
+prob.tropopause_height = 12000.0
+prob.height = 1200.0
+prob.theta_init_val = 300.0
+prob.tropopause_theta = 343.0
+prob.tropopause_temp = 213.0
+prob.x_c = 0.0
+prob.z_c = 1500.0
+prob.x_r = 4000.0
+prob.z_r = 1500.0
+prob.bubble_theta_amp = 3.0
+
+prob.use_empirical_psat         = true
+prob.T_from_theta_in_moist_init = true
+

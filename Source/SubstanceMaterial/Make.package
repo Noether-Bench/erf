@@ -1,0 +1,3 @@
+CEXE_headers += ATMSIM_SubstanceMaterial.H
+CEXE_headers += ATMSIM_FallSpeed.H
+CEXE_sources += ATMSIM_SubstanceMaterial.cpp

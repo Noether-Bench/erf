@@ -1,0 +1,85 @@
+sim.case_tag = "ABL"
+
+sim.compressibility_mode = BaseDensityWeighted
+sim.fft_enabled   = true
+
+stop_time = 14400.0
+
+amrex.fpe_trap_invalid = 0
+
+fabarray.mfiter_tile_size = 1024 1024 1024
+
+geometry.prob_extent = 2560   2560   2000
+amr.n_cell           =    8      8    100
+amr.max_grid_size    = 100
+amr.blocking_factor  = 4
+
+geometry.is_periodic = 1 1 0
+
+zlo.type                = "sfc_layer"
+sim.most.z0             = 0.16
+sim.most.boundary_temp_flux = 0.24
+sim.most.pblh_calc      = "TWOHALF"
+
+zhi.type       = "SlipWall"
+zhi.theta_gradient_value = 0.003
+
+sim.startup_mode           = "sounding_file"
+sim.input_profile_file = "sounding_file"
+sim.sounding_profile_type       = "Parametric"
+
+sim.pinned_dt = 2.0
+
+sim.tally_interval = 10
+sim.v            = 1
+amr.v            = 0
+
+sim.data_log        = surf_hist.dat mean_profiles.dat flux_profiles.dat sfs_profiles.dat
+sim.profile_int     = 100
+sim.use_cell_center_profiles = false
+
+amr.max_level = 0
+
+sim.check_file = chk
+sim.check_int  = 3600
+
+sim.plot_file_1 = plt
+sim.plot_int_1  = 3600
+sim.plot_vars_1 = density x_velocity y_velocity z_velocity pottemp KE Kmv Khv Lturb wall_dist_mf tke_sink
+
+sim.dynamics_horizontal_scheme  = "Upwind_Quintic"
+sim.dynamics_vertical_scheme   = "Upwind_Order3"
+sim.dry_scalar_horizontal_scheme = "Upwind_Quintic"
+sim.dry_scalar_vertical_scheme  = "Upwind_Order3"
+
+sim.apply_gravity  = true
+sim.apply_coriolis = true
+sim.coriolis_three_d  = false
+sim.geo_latitude     = 90.0
+sim.rotational_time_period = 125663.7061435917
+
+sim.boundary_layer_forcing = "BalancedWind"
+sim.boundary_layer_geo_wind    = 10.0 0.0 0.0
+
+sim.damp_z_velocity     = true
+sim.damp_rate   = 0.2
+sim.rayleigh_zlen      = 500.
+
+sim.transport_coeff_mode = "None"
+
+sim.large_eddy_model                      = "None"
+sim.rans_model                     = "tkeTransport"
+sim.k_fixed_value_bc                   = true
+sim.init_tke_from_u_scale           = true
+sim.rans_matched_diffusivity = true
+sim.rans_length_from_pblh         = true
+sim.rans_length_min               = 1.0
+sim.max_geom_lscale               = 100.0
+sim.theta_ref_scale                     = 300.0
+
+prob.disturb_amp_U  = 0.0
+prob.disturb_amp_V  = 0.0
+prob.temp_disturb_amp = 0.0
+prob.x_vel_disturb_amp = 0.0
+prob.y_vel_disturb_amp = 0.0
+prob.z_vel_disturb_amp = 0.0

@@ -1,0 +1,7 @@
+FILE = params_base
+
+sim.buildings_repr_type = None
+sim.pbl_scheme = "MRF"
+sim.pbl_immersed_aware = false
+sim.plot_file_1 = plt_flat_off
+amrex.fpe_trap_invalid = 0

@@ -1,0 +1,22 @@
+CEXE_sources += ATMSIM_ShocDriver.cpp
+CEXE_sources += ATMSIM_ShocColumnFiller.cpp
+CEXE_sources += ATMSIM_ShocLayerMetrics.cpp
+CEXE_sources += ATMSIM_ShocTurbEnergy.cpp
+CEXE_sources += ATMSIM_ShocMomentStats.cpp
+CEXE_sources += ATMSIM_ShocDistrib.cpp
+CEXE_sources += ATMSIM_ShocEnergyBalancer.cpp
+CEXE_sources += ATMSIM_ShocDiffusionSolver.cpp
+CEXE_sources += AtmSim_ClosureDiagnostics.cpp
+CEXE_sources += AtmSim_ClosureCoupling.cpp
+
+CEXE_headers += ATMSIM_ShocTypes.H
+CEXE_headers += AtmSim_ClosureColumnData.H
+CEXE_headers += ATMSIM_ShocColumnFiller.H
+CEXE_headers += ATMSIM_ShocLayerMetrics.H
+CEXE_headers += ATMSIM_ShocTurbEnergy.H
+CEXE_headers += ATMSIM_ShocMomentStats.H
+CEXE_headers += ATMSIM_ShocDistrib.H
+CEXE_headers += ATMSIM_ShocEnergyBalancer.H
+CEXE_headers += ATMSIM_ShocDiffusionSolver.H
+CEXE_headers += AtmSim_ClosureDiagnostics.H
+CEXE_headers += ATMSIM_ShocDriver.H

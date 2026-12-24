@@ -1,0 +1,12 @@
+CEXE_headers += ATMSIM_TerrainPoisson_3D_K.H
+
+CEXE_sources += ATMSIM_LevelSeamFaces.cpp
+CEXE_sources += ATMSIM_EvaluateFluxDivergence.cpp
+CEXE_sources += ATMSIM_PopulateNullAreaFaceFluxes.cpp
+CEXE_sources += ATMSIM_PhiGhostCells.cpp
+CEXE_sources += ATMSIM_Projection.cpp
+CEXE_sources += ATMSIM_ThinBodyProjection.cpp
+CEXE_sources += ATMSIM_WallDistance.cpp
+CEXE_sources += ATMSIM_MultigridSolves.cpp
+CEXE_sources += ATMSIM_KrylovSolves.cpp
+CEXE_headers += ATMSIM_SolverUtils.H

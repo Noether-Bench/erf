@@ -1,0 +1,7 @@
+FILE = params_base
+
+sim.ibebal.report_path = "ibseb_restart.csv"
+sim.ibebal.face_dump_prefix = "faces_restart"
+sim.ibebal.face_dump_tag_step = true
+sim.restart = chk00100
+max_step = 200

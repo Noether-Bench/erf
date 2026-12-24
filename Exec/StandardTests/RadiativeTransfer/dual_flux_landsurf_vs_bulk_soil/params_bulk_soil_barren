@@ -1,0 +1,7 @@
+FILE = params_bulk_soil_common
+
+sim.radiativetransfer.surface_albedo_shortwave = 0.197
+sim.radiativetransfer.surface_emissivity_longwave = 0.97
+
+sim.radiativetransfer.ebal_q_surface_default = 0.12
+sim.radiativetransfer.ebal_q_deep_default = 0.12

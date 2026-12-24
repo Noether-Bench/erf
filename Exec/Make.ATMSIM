@@ -1,0 +1,269 @@
+AMREX_HOME ?= $(ATMSIM_HOME)/Submodules/AMReX
+
+ATMSIM_BACKENDS_ENABLED := $(strip \
+  $(if $(filter TRUE,$(USE_OMP)),USE_OMP) \
+  $(if $(filter TRUE,$(USE_CUDA)),USE_CUDA) \
+  $(if $(filter TRUE,$(USE_HIP)),USE_HIP) \
+  $(if $(filter TRUE,$(USE_SYCL)),USE_SYCL))
+ifeq ($(filter 0 1,$(words $(ATMSIM_BACKENDS_ENABLED))),)
+  $(error At most one of USE_OMP, USE_CUDA, USE_HIP, USE_SYCL may be TRUE; got $(ATMSIM_BACKENDS_ENABLED))
+endif
+
+BL_NO_FORT = TRUE
+
+ifeq ($(USE_CUDA), TRUE)
+    DEFINES += -DATMSIM_USE_CUDA
+endif
+ifeq ($(USE_HIP), TRUE)
+    DEFINES += -DATMSIM_USE_HIP
+endif
+ifeq ($(USE_SYCL), TRUE)
+    DEFINES += -DATMSIM_USE_SYCL
+endif
+
+USE_EB = TRUE
+USE_PARTICLES = TRUE
+
+include $(AMREX_HOME)/Tools/GNUMake/Make.defs
+
+EBASE = ATMSIM
+
+ATMSIM_SOURCE_DIR = $(ATMSIM_HOME)/Source
+ATMSIM_PBL_DIR = $(ATMSIM_SOURCE_DIR)/PBL
+
+include $(ATMSIM_SOURCE_DIR)/Make.package
+VPATH_LOCATIONS   += $(ATMSIM_SOURCE_DIR)
+INCLUDE_LOCATIONS += $(ATMSIM_SOURCE_DIR)
+
+include $(ATMSIM_SOURCE_DIR)/EdgeConditions/Make.package
+VPATH_LOCATIONS   += $(ATMSIM_SOURCE_DIR)/EdgeConditions
+INCLUDE_LOCATIONS += $(ATMSIM_SOURCE_DIR)/EdgeConditions
+
+include $(ATMSIM_SOURCE_DIR)/Advection/Make.package
+VPATH_LOCATIONS   += $(ATMSIM_SOURCE_DIR)/Advection
+INCLUDE_LOCATIONS += $(ATMSIM_SOURCE_DIR)/Advection
+
+include $(ATMSIM_SOURCE_DIR)/Diffusion/Make.package
+VPATH_LOCATIONS   += $(ATMSIM_SOURCE_DIR)/Diffusion
+INCLUDE_LOCATIONS += $(ATMSIM_SOURCE_DIR)/Diffusion
+
+include $(ATMSIM_SOURCE_DIR)/PBL/Make.package
+VPATH_LOCATIONS   += $(ATMSIM_SOURCE_DIR)/PBL
+INCLUDE_LOCATIONS += $(ATMSIM_SOURCE_DIR)/PBL
+
+include $(ATMSIM_SOURCE_DIR)/Initialization/Make.package
+VPATH_LOCATIONS   += $(ATMSIM_SOURCE_DIR)/Initialization
+INCLUDE_LOCATIONS += $(ATMSIM_SOURCE_DIR)/Initialization
+
+include $(ATMSIM_SOURCE_DIR)/ImmersedBoundaryEbal/Make.package
+VPATH_LOCATIONS   += $(ATMSIM_SOURCE_DIR)/ImmersedBoundaryEbal
+INCLUDE_LOCATIONS += $(ATMSIM_SOURCE_DIR)/ImmersedBoundaryEbal
+
+include $(ATMSIM_SOURCE_DIR)/ObsRelax/Make.package
+VPATH_LOCATIONS   += $(ATMSIM_SOURCE_DIR)/ObsRelax
+INCLUDE_LOCATIONS += $(ATMSIM_SOURCE_DIR)/ObsRelax
+
+include $(ATMSIM_SOURCE_DIR)/ConfigRecords/Make.package
+VPATH_LOCATIONS   += $(ATMSIM_SOURCE_DIR)/ConfigRecords
+INCLUDE_LOCATIONS += $(ATMSIM_SOURCE_DIR)/ConfigRecords
+
+include $(ATMSIM_SOURCE_DIR)/LinearSolvers/Make.package
+VPATH_LOCATIONS   += $(ATMSIM_SOURCE_DIR)/LinearSolvers
+INCLUDE_LOCATIONS += $(ATMSIM_SOURCE_DIR)/LinearSolvers
+
+include $(ATMSIM_SOURCE_DIR)/Refinement/Make.package
+VPATH_LOCATIONS   += $(ATMSIM_SOURCE_DIR)/Refinement
+INCLUDE_LOCATIONS += $(ATMSIM_SOURCE_DIR)/Refinement
+
+include $(ATMSIM_SOURCE_DIR)/PhysicsIfaces/Make.package
+VPATH_LOCATIONS   += $(ATMSIM_SOURCE_DIR)/PhysicsIfaces
+INCLUDE_LOCATIONS += $(ATMSIM_SOURCE_DIR)/PhysicsIfaces
+
+include $(ATMSIM_SOURCE_DIR)/Utils/Make.package
+VPATH_LOCATIONS   += $(ATMSIM_SOURCE_DIR)/Utils
+INCLUDE_LOCATIONS += $(ATMSIM_SOURCE_DIR)/Utils
+
+include $(ATMSIM_SOURCE_DIR)/AncillaryState/Make.package
+VPATH_LOCATIONS   += $(ATMSIM_SOURCE_DIR)/AncillaryState
+INCLUDE_LOCATIONS += $(ATMSIM_SOURCE_DIR)/AncillaryState
+
+include $(ATMSIM_SOURCE_DIR)/Particles/Make.package
+VPATH_LOCATIONS   += $(ATMSIM_SOURCE_DIR)/Particles
+INCLUDE_LOCATIONS += $(ATMSIM_SOURCE_DIR)/Particles
+
+ATMSIM_PROBLEM_DIR ?= $(CURDIR)
+include $(ATMSIM_PROBLEM_DIR)/Make.package
+VPATH_LOCATIONS   += $(ATMSIM_PROBLEM_DIR)
+INCLUDE_LOCATIONS += $(ATMSIM_PROBLEM_DIR)
+
+include $(ATMSIM_SOURCE_DIR)/EB/Make.package
+VPATH_LOCATIONS   += $(ATMSIM_SOURCE_DIR)/EB
+INCLUDE_LOCATIONS += $(ATMSIM_SOURCE_DIR)/EB
+
+include $(ATMSIM_SOURCE_DIR)/ForcingTerms/Make.package
+VPATH_LOCATIONS   += $(ATMSIM_SOURCE_DIR)/ForcingTerms
+INCLUDE_LOCATIONS += $(ATMSIM_SOURCE_DIR)/ForcingTerms
+
+include $(ATMSIM_SOURCE_DIR)/TimeIntegration/Make.package
+VPATH_LOCATIONS   += $(ATMSIM_SOURCE_DIR)/TimeIntegration
+INCLUDE_LOCATIONS += $(ATMSIM_SOURCE_DIR)/TimeIntegration
+
+include $(ATMSIM_SOURCE_DIR)/IO/Make.package
+VPATH_LOCATIONS   += $(ATMSIM_SOURCE_DIR)/IO
+INCLUDE_LOCATIONS += $(ATMSIM_SOURCE_DIR)/IO
+
+include $(ATMSIM_SOURCE_DIR)/WriteStepOutputs/Make.package
+VPATH_LOCATIONS   += $(ATMSIM_SOURCE_DIR)/WriteStepOutputs
+INCLUDE_LOCATIONS += $(ATMSIM_SOURCE_DIR)/WriteStepOutputs
+
+include $(ATMSIM_SOURCE_DIR)/Microphysics/Make.package
+VPATH_LOCATIONS   += $(ATMSIM_SOURCE_DIR)/Microphysics
+INCLUDE_LOCATIONS += $(ATMSIM_SOURCE_DIR)/Microphysics
+
+include $(ATMSIM_SOURCE_DIR)/Microphysics/SBM/Make.package
+VPATH_LOCATIONS   += $(ATMSIM_SOURCE_DIR)/Microphysics/SBM
+INCLUDE_LOCATIONS += $(ATMSIM_SOURCE_DIR)/Microphysics/SBM
+
+include $(ATMSIM_SOURCE_DIR)/Microphysics/Null/Make.package
+VPATH_LOCATIONS   += $(ATMSIM_SOURCE_DIR)/Microphysics/Null
+INCLUDE_LOCATIONS += $(ATMSIM_SOURCE_DIR)/Microphysics/Null
+
+include $(ATMSIM_SOURCE_DIR)/Microphysics/SAM/Make.package
+VPATH_LOCATIONS   += $(ATMSIM_SOURCE_DIR)/Microphysics/SAM
+INCLUDE_LOCATIONS += $(ATMSIM_SOURCE_DIR)/Microphysics/SAM
+
+include $(ATMSIM_SOURCE_DIR)/Microphysics/WarmRain/Make.package
+VPATH_LOCATIONS   += $(ATMSIM_SOURCE_DIR)/Microphysics/WarmRain
+INCLUDE_LOCATIONS += $(ATMSIM_SOURCE_DIR)/Microphysics/WarmRain
+
+include $(ATMSIM_SOURCE_DIR)/Microphysics/TwoMomentMoist/Make.package
+VPATH_LOCATIONS   += $(ATMSIM_SOURCE_DIR)/Microphysics/TwoMomentMoist
+INCLUDE_LOCATIONS += $(ATMSIM_SOURCE_DIR)/Microphysics/TwoMomentMoist
+
+include $(ATMSIM_SOURCE_DIR)/Microphysics/SNGLMOM6/Make.package
+VPATH_LOCATIONS   += $(ATMSIM_SOURCE_DIR)/Microphysics/SNGLMOM6
+INCLUDE_LOCATIONS += $(ATMSIM_SOURCE_DIR)/Microphysics/SNGLMOM6
+
+include $(ATMSIM_SOURCE_DIR)/Microphysics/DBLMOM6/Make.package
+VPATH_LOCATIONS   += $(ATMSIM_SOURCE_DIR)/Microphysics/DBLMOM6
+INCLUDE_LOCATIONS += $(ATMSIM_SOURCE_DIR)/Microphysics/DBLMOM6
+
+include $(ATMSIM_SOURCE_DIR)/Microphysics/SaturationAdjust/Make.package
+VPATH_LOCATIONS   += $(ATMSIM_SOURCE_DIR)/Microphysics/SaturationAdjust
+INCLUDE_LOCATIONS += $(ATMSIM_SOURCE_DIR)/Microphysics/SaturationAdjust
+
+include $(ATMSIM_SOURCE_DIR)/Microphysics/MoistVaporOnly/Make.package
+VPATH_LOCATIONS   += $(ATMSIM_SOURCE_DIR)/Microphysics/MoistVaporOnly
+INCLUDE_LOCATIONS += $(ATMSIM_SOURCE_DIR)/Microphysics/MoistVaporOnly
+
+include $(ATMSIM_SOURCE_DIR)/Microphysics/DropletMoist/Make.package
+VPATH_LOCATIONS   += $(ATMSIM_SOURCE_DIR)/Microphysics/DropletMoist
+INCLUDE_LOCATIONS += $(ATMSIM_SOURCE_DIR)/Microphysics/DropletMoist
+
+include $(ATMSIM_SOURCE_DIR)/TurbineArrayParametrization/Make.package
+VPATH_LOCATIONS   += $(ATMSIM_SOURCE_DIR)/TurbineArrayParametrization
+INCLUDE_LOCATIONS += $(ATMSIM_SOURCE_DIR)/TurbineArrayParametrization
+
+include $(ATMSIM_SOURCE_DIR)/TurbineArrayParametrization/Null/Make.package
+VPATH_LOCATIONS   += $(ATMSIM_SOURCE_DIR)/TurbineArrayParametrization/Null
+INCLUDE_LOCATIONS += $(ATMSIM_SOURCE_DIR)/TurbineArrayParametrization/Null
+
+include $(ATMSIM_SOURCE_DIR)/TurbineArrayParametrization/DiskAreaTke/Make.package
+VPATH_LOCATIONS   += $(ATMSIM_SOURCE_DIR)/TurbineArrayParametrization/DiskAreaTke
+INCLUDE_LOCATIONS += $(ATMSIM_SOURCE_DIR)/TurbineArrayParametrization/DiskAreaTke
+
+include $(ATMSIM_SOURCE_DIR)/TurbineArrayParametrization/EWP/Make.package
+VPATH_LOCATIONS   += $(ATMSIM_SOURCE_DIR)/TurbineArrayParametrization/EWP
+INCLUDE_LOCATIONS += $(ATMSIM_SOURCE_DIR)/TurbineArrayParametrization/EWP
+
+include $(ATMSIM_SOURCE_DIR)/TurbineArrayParametrization/UniformThrustDisk/Make.package
+VPATH_LOCATIONS   += $(ATMSIM_SOURCE_DIR)/TurbineArrayParametrization/UniformThrustDisk
+INCLUDE_LOCATIONS += $(ATMSIM_SOURCE_DIR)/TurbineArrayParametrization/UniformThrustDisk
+
+include $(ATMSIM_SOURCE_DIR)/TurbineArrayParametrization/BladeElementDisk/Make.package
+VPATH_LOCATIONS   += $(ATMSIM_SOURCE_DIR)/TurbineArrayParametrization/BladeElementDisk
+INCLUDE_LOCATIONS += $(ATMSIM_SOURCE_DIR)/TurbineArrayParametrization/BladeElementDisk
+
+include $(ATMSIM_SOURCE_DIR)/Coupling/Make.package
+VPATH_LOCATIONS   += $(ATMSIM_SOURCE_DIR)/Coupling
+INCLUDE_LOCATIONS += $(ATMSIM_SOURCE_DIR)/Coupling
+
+include $(ATMSIM_SOURCE_DIR)/LandSurfaceUnit/Make.package
+VPATH_LOCATIONS   += $(ATMSIM_SOURCE_DIR)/LandSurfaceUnit
+INCLUDE_LOCATIONS += $(ATMSIM_SOURCE_DIR)/LandSurfaceUnit
+
+include $(ATMSIM_SOURCE_DIR)/LandSurfaceUnit/Null/Make.package
+VPATH_LOCATIONS   += $(ATMSIM_SOURCE_DIR)/LandSurfaceUnit/Null
+INCLUDE_LOCATIONS += $(ATMSIM_SOURCE_DIR)/LandSurfaceUnit/Null
+
+include $(ATMSIM_SOURCE_DIR)/LandSurfaceUnit/SLM/Make.package
+VPATH_LOCATIONS   += $(ATMSIM_SOURCE_DIR)/LandSurfaceUnit/SLM
+INCLUDE_LOCATIONS += $(ATMSIM_SOURCE_DIR)/LandSurfaceUnit/SLM
+
+include $(ATMSIM_SOURCE_DIR)/LandSurfaceUnit/SoilRelax/Make.package
+VPATH_LOCATIONS   += $(ATMSIM_SOURCE_DIR)/LandSurfaceUnit/SoilRelax
+INCLUDE_LOCATIONS += $(ATMSIM_SOURCE_DIR)/LandSurfaceUnit/SoilRelax
+
+include $(ATMSIM_SOURCE_DIR)/CityCanopyModel/Make.package
+VPATH_LOCATIONS   += $(ATMSIM_SOURCE_DIR)/CityCanopyModel
+INCLUDE_LOCATIONS += $(ATMSIM_SOURCE_DIR)/CityCanopyModel
+
+include $(ATMSIM_SOURCE_DIR)/CityCanopyModel/Null/Make.package
+VPATH_LOCATIONS   += $(ATMSIM_SOURCE_DIR)/CityCanopyModel/Null
+INCLUDE_LOCATIONS += $(ATMSIM_SOURCE_DIR)/CityCanopyModel/Null
+
+include $(ATMSIM_SOURCE_DIR)/SubstanceMaterial/Make.package
+VPATH_LOCATIONS   += $(ATMSIM_SOURCE_DIR)/SubstanceMaterial
+INCLUDE_LOCATIONS += $(ATMSIM_SOURCE_DIR)/SubstanceMaterial
+
+include $(ATMSIM_SOURCE_DIR)/RadiativeTransfer/Make.package
+VPATH_LOCATIONS   += $(ATMSIM_SOURCE_DIR)/RadiativeTransfer
+INCLUDE_LOCATIONS += $(ATMSIM_SOURCE_DIR)/RadiativeTransfer
+
+include $(ATMSIM_SOURCE_DIR)/RadiativeTransfer/Simple/Make.package
+VPATH_LOCATIONS   += $(ATMSIM_SOURCE_DIR)/RadiativeTransfer/Simple
+INCLUDE_LOCATIONS += $(ATMSIM_SOURCE_DIR)/RadiativeTransfer/Simple
+
+include $(ATMSIM_SOURCE_DIR)/RadiativeTransfer/BiStream/Make.package
+VPATH_LOCATIONS   += $(ATMSIM_SOURCE_DIR)/RadiativeTransfer/BiStream
+INCLUDE_LOCATIONS += $(ATMSIM_SOURCE_DIR)/RadiativeTransfer/BiStream
+
+include $(AMREX_HOME)/Src/Base/Make.package
+
+AMReXdirs             := Base Boundary AmrCore Particle EB
+USE_LINEAR_SOLVERS_INCFLO = TRUE
+USE_LINEAR_SOLVERS_EM     = FALSE
+AMReXdirs                += LinearSolvers
+
+AMReXpack             += $(foreach dir, $(AMReXdirs), $(AMREX_HOME)/Src/$(dir)/Make.package)
+
+include $(AMReXpack)
+
+ATMSIM_BUILDINFO_SRC := AMReX_buildInfo.$(optionsSuffix).cpp
+ATMSIM_BUILDINFO_OBJ := $(objEXETempDir)/$(ATMSIM_BUILDINFO_SRC:%.cpp=%.o)
+CEXE_sources += $(ATMSIM_BUILDINFO_SRC)
+CEXE_headers += $(AMREX_HOME)/Tools/C_scripts/AMReX_buildInfo.H
+INCLUDE_LOCATIONS += $(AMREX_HOME)/Tools/C_scripts
+
+include $(AMREX_HOME)/Tools/GNUMake/Make.rules
+
+all: $(executable)
+	@echo SUCCESS
+
+ATMSIM_GIT_DIRS := $(ATMSIM_HOME) $(AMREX_HOME)
+$(ATMSIM_BUILDINFO_SRC): $(filter-out $(ATMSIM_BUILDINFO_OBJ),$(objForExecs))
+	$(AMREX_HOME)/Tools/C_scripts/makebuildinfo_C.py \
+          --output_dir $(objEXETempDir) \
+          --amrex_home "$(AMREX_HOME)" \
+          --COMP "$(COMP)" --COMP_VERSION "$(COMP_VERSION)" \
+          --CXX_comp_name "$(CXX)" \
+          --CXX_flags "$(CXXFLAGS) $(CXXFLAGS) $(CPPFLAGS) $(includes)" \
+          --link_flags "$(LINKFLAGS) $(CPPFLAGS) $(includes) $(LDFLAGS)" \
+          --libraries "$(FINAL_LIBS)" \
+          --MODULES "$(MNAMES)" \
+          --GIT "$(ATMSIM_GIT_DIRS)" \
+          --GIT_STYLE "--abbrev=12 --dirty --always --tags"
+	$(SILENT) mv $(objEXETempDir)/AMReX_buildInfo.cpp $@
+
+clean::
+	$(SILENT) $(RM) $(ATMSIM_BUILDINFO_SRC)

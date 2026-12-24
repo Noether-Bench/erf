@@ -1,0 +1,6 @@
+CEXE_sources += ATMSIM_InitSingleMoment6.cpp
+CEXE_sources += ATMSIM_AdvanceWSM6.cpp
+CEXE_sources += ATMSIM_UpdateSingleMoment6.cpp
+CEXE_headers += ATMSIM_SingleMoment6.H
+CEXE_headers += ATMSIM_SingleMoment6_Fortran_Iface.H
+

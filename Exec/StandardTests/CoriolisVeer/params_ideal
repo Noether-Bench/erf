@@ -1,0 +1,53 @@
+sim.case_tag = "Ekman Spiral"
+
+max_step = 1
+stop_time = 1000.0
+
+fabarray.mfiter_tile_size = 1024 1024 1024
+
+geometry.prob_extent = 150. 125. 5000.
+amr.n_cell           = 12    10   400
+
+geometry.is_periodic = 1 1 0
+
+zlo.type = "NoSlipWall"
+zhi.type = "SlipWall"
+
+sim.stepping_scheme = RK3_NoSubcycle
+sim.pinned_dt         = 0.03
+
+sim.tally_interval   = 1
+sim.v              = 1
+amr.v                = 1
+
+amr.max_level       = 0
+
+sim.check_file      = chk
+sim.check_int       =-100
+
+sim.plot_file_1     = plt
+sim.plot_int_1      = 1
+sim.plot_vars_1     = density x_velocity y_velocity z_velocity pressure temp pottemp pres_hse
+
+sim.thermal_diffusivity = 0.0
+sim.scalar_diffusivity = 0.0
+sim.apply_gravity = true
+
+sim.large_eddy_model          = "None"
+sim.transport_coeff_mode   = "Constant"
+sim.shear_viscosity = 5.0
+
+sim.apply_coriolis = true
+sim.boundary_layer_forcing = "BalancedWind"
+sim.geo_latitude = 90.
+sim.boundary_layer_geo_wind = 15.0 0.0 0.0
+sim.rotational_time_period = 86164.0900027328
+
+prob.ref_density = 1.0
+prob.T_0 = 300.0
+
+sim.startup_mode      = MESOInput
+sim.terrain_mode   = StaticConforming
+sim.humidity_treatment = SaturationAdjust
+
+sim.nc_init_file_0 = "mesoinput_ekman_d01"

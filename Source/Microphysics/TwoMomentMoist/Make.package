@@ -1,0 +1,11 @@
+CEXE_sources += ATMSIM_TwoMomentInit.cpp
+CEXE_sources += ATMSIM_TwoMomentUpdate.cpp
+CEXE_sources += ATMSIM_AdvanceMorrison.cpp
+CEXE_sources += ATMSIM_TwoMoment_Plot.cpp
+
+CEXE_headers += ATMSIM_TwoMomentScheme.H
+CEXE_headers += ATMSIM_TwoMoment_Advance_F.H
+CEXE_headers += ATMSIM_TwoMomentGammaFunction.H
+CEXE_headers += ATMSIM_TwoMomentVaporPressure.H
+CEXE_headers += ATMSIM_TwoMomentEffectiveRadius.H
+

@@ -1,0 +1,9 @@
+FILE = params_base
+
+sim.ibebal.solar_mode = "fixed"
+sim.ibebal.sun_zen_angle_deg = 60.0
+sim.ibebal.solar_azimuth_deg = 270.0
+sim.ibebal.beam_normal = 800.0
+sim.ibebal.diffuse_horiz = 100.0
+sim.ibebal.report_path = "ibseb_zen60.csv"
+sim.ibebal.face_dump_prefix = "faces_zen60"

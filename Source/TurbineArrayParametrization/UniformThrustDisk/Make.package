@@ -1,0 +1,2 @@
+CEXE_sources += ATMSIM_UniformDiskAdvance.cpp
+CEXE_headers += ATMSIM_SimpleActDisk.H

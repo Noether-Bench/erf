@@ -1,0 +1,6 @@
+FILE = params_base
+
+max_step = 1
+sim.ibebal.stab_corr_on = true
+sim.ibebal.stab_method = "rib_stab_scheme"
+sim.ibebal.mo_relax = 0.7

@@ -1,0 +1,46 @@
+sim.case_tag = "PreprocFiles"
+
+max_step = 100
+
+geometry.prob_extent =  28000 16000 8000
+amr.n_cell           =   140     80  100
+
+geometry.is_periodic = 0 0 0
+
+zhi.type = "SlipWall"
+
+zlo.type = "sfc_layer"
+sim.most.z0   = 0.1
+sim.most.ref_height = 40.0
+
+sim.pinned_dt = 0.5
+
+sim.terrain_mode = StaticConforming
+sim.smooth_flag = 2
+
+sim.tally_interval   = -1
+sim.v              = 1
+amr.v              = 1
+
+amr.max_level       = 0
+
+sim.check_file      = chk
+sim.check_int       = 100
+
+sim.plot_file_1     = plt
+sim.plot_int_1      = 10
+sim.plot_vars_1     = density dens_hse rhoadv_0 x_velocity y_velocity z_velocity pressure temp pottemp z_phys_mf mapfac pres_hse pert_pres 
+
+sim.apply_gravity = true
+
+sim.transport_coeff_mode = "None"
+sim.large_eddy_model        = "StrainEddy"
+sim.Cs              = 0.1
+
+sim.humidity_treatment = "None"
+
+sim.forcing_width     = 7
+sim.startup_mode      = "preprocfiles"
+sim.nc_init_file_0 = "met_em.d01.2022-06-18_00_00_00.nc" "met_em.d01.2022-06-18_06_00_00.nc"
+
+fabarray.mfiter_tile_size = 1024 1024 1024

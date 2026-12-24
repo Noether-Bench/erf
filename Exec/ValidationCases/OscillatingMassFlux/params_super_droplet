@@ -1,0 +1,87 @@
+sim.case_tag = "SinusoidalMassFlux"
+
+stop_time = 3600
+
+amrex.fpe_trap_invalid = 1
+
+fabarray.mfiter_tile_size = 1024 1024 1024
+
+geometry.prob_lo     =  0.   0.    0.
+geometry.prob_hi     =  400. 400. 2975.
+amr.n_cell           =  4    4    50
+
+geometry.is_periodic = 1 1 0
+
+zlo.type = "Outflow"
+zhi.type = "Outflow"
+
+sim.pinned_dt           = 5.0
+sim.pinned_mri_dt_ratio = 24
+
+sim.tally_interval   = 1
+sim.v              = 1
+amr.v              = 1
+sim.data_log       = "surf" "mean"
+sim.profile_int    = 1
+
+amr.max_level       = 0
+
+sim.check_file      = chk
+sim.check_int       = -1
+
+sim.plot_file_1     = plt
+sim.plot_int_1      = 2
+sim.plot_vars_1     = density pottemp temp pressure z_velocity qv qc qrain qt saturation_mix rel_humidity rain_precip_sum total_precip_sum super_droplets_moisture_number_density super_droplets_moisture_radius
+particles.disable_plt = true
+
+sim.apply_gravity     = true
+sim.apply_coriolis    = false
+sim.buoyancy_formulation   = 1
+
+sim.dynamics_horizontal_scheme    = Upwind_Order3
+sim.dynamics_vertical_scheme     = Upwind_Order3
+sim.dry_scalar_horizontal_scheme   = Upwind_Order3
+sim.dry_scalar_vertical_scheme    = Upwind_Order3
+sim.moist_scalar_horizontal_scheme = NONOSCIL5
+sim.moist_scalar_vertical_scheme  = NONOSCIL5
+
+sim.humidity_treatment  = "LagrangianDroplets"
+
+sim.transport_coeff_mode = "None"
+sim.large_eddy_model        = "StrainEddy"
+sim.Cs              = 0.17
+sim.turb_prandtl_num      = 0.33333333333333
+sim.turb_schmidt_num      = 0.33333333333333
+
+sim.startup_mode           = "sounding_file"
+sim.input_profile_file = "input_profile_superdrop"
+
+sim.relax_from_input_sounding = true
+sim.relax_t                   = true
+sim.relax_q                   = false
+sim.relax_u                   = false
+sim.nudging_timescale                 = 5.0
+sim.add_custom_w_subsidence     = true
+sim.add_do_theta_advection      = false
+
+super_droplets_moisture.include_cold_processes    = false
+super_droplets_moisture.include_phase_change      = true
+super_droplets_moisture.num_substeps_phase_change = 10
+super_droplets_moisture.include_coalescence       = true
+super_droplets_moisture.coalescence_kernel        = "geometric"
+super_droplets_moisture.terminal_velocity_model   = DragRegimeRain
+super_droplets_moisture.radius_raindrop           = 40.0e-6
+super_droplets_moisture.use_imposed_w      = true
+super_droplets_moisture.advect_with_flow          = true
+super_droplets_moisture.gravity_transport_enabled       = true
+super_droplets_moisture.dimensionality            = "column_z"
+super_droplets_moisture.density_scaling           = true
+super_droplets_moisture.diagnostics_interval      = 0
+
+super_droplets_moisture.aerosols = NH42SO4
+super_droplets_moisture.num_initializations = 1
+super_droplets_moisture.initial_aerosol_distribution_type_NH42SO4 = "radius_auto_range"
+super_droplets_moisture.initial_aerosol_mean_radius_NH42SO4       = 40.0e-9
+super_droplets_moisture.initial_aerosol_geomstd_radius_NH42SO4    = 1.4
+super_droplets_moisture.initial_number_density = 5.0e7
+super_droplets_moisture.initial_particles_per_cell = 128

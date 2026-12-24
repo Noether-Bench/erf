@@ -1,0 +1,72 @@
+sim.case_tag = "EB Poiseuille"
+
+max_step = 10000
+
+amr.max_grid_size = 256 256 256
+
+eb2.geometry = terrain
+eb2.small_volfrac = 1.e-4
+
+sim.enforce_initial_divergence_free = 0
+
+amrex.fpe_trap_invalid = 1
+
+fabarray.mfiter_tile_size = 1024 1024 1024
+
+geometry.prob_lo     = 0.   0.  0.
+geometry.prob_hi     = 0.4  0.00625  0.1
+amr.n_cell           = 128   2   32
+
+geometry.is_periodic = 0 1 0
+
+xlo.type = Inflow
+xhi.type = Outflow
+xlo.velocity = 1. 0. 0.
+
+zlo.type = "NoSlipWall"
+zhi.type = "NoSlipWall"
+
+sim.boundary_layer_forcing = "None"
+
+sim.stepping_scheme = RK3_NoSubcycle
+sim.cfl              = 0.5
+
+sim.tally_interval   = 1
+sim.v              = 1
+amr.v              = 1
+
+amr.max_level       = 0
+
+sim.check_file      = chk
+sim.check_int       = 1000
+
+sim.plot_file_1     = plt
+sim.plot_int_1      = 400
+sim.plot_vars_1     = density pert_dens masstheta pottemp rhoadv_0 x_velocity y_velocity z_velocity pressure pert_pres scalar volfrac
+
+sim.apply_gravity = false
+sim.apply_coriolis = false
+
+sim.large_eddy_model         = "None"
+sim.transport_coeff_mode   = "Constant"
+sim.shear_viscosity = 1.0
+sim.thermal_diffusivity = 0.0
+sim.scalar_diffusivity = 0.0
+
+sim.startup_mode = "uniform"
+
+sim.terrain_mode = "EB"
+sim.dump_eb_surface = TRUE
+
+prob.terrain_kind = "RaisedFlat"
+prob.height_shift            = .0179687500
+
+prob.ref_density = 100.0
+prob.T_0   = 1.0
+prob.U_0   = 0.0
+prob.A_0 = 1.0
+prob.prob_type = 11
+prob.x_semi_axis = 3.0
+prob.z_semi_axis = 1.5
+prob.center_x_frac = 0.25
+prob.z_center_frac = 0.15

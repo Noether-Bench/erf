@@ -1,0 +1,72 @@
+sim.case_tag = "ABL"
+
+sim.compressibility_mode = BaseDensityWeighted
+sim.fft_enabled = 1
+
+stop_time = 9000.0
+
+amrex.fpe_trap_invalid = 1
+
+fabarray.mfiter_tile_size = 1024 1024 1024
+
+geometry.prob_extent =  5000    5000    2000
+amr.n_cell           =   128     128     128
+
+geometry.is_periodic = 1 1 0
+
+zlo.type      = sfc_layer
+sim.most.z0   = 0.16
+sim.most.pot_surf_temp = 300.0
+sim.most.surf_warm_rate = 1.0
+
+zhi.type        = SlipWall
+zhi.theta_gradient_value  = 0.003
+
+sim.startup_mode           = sounding_file
+sim.input_profile_file = "input_profile_convective_B"
+
+sim.cfl = 0.5
+
+sim.tally_interval   = 1
+sim.v              = 1
+amr.v              = 1
+
+sim.data_log    = surf_hist.dat mean_profiles.dat flux_profiles.dat sfs_profiles.dat
+sim.profile_int = 5
+sim.use_cell_center_profiles = false
+
+amr.max_level       = 0
+
+sim.check_file      = chk
+sim.check_int       = 2400
+
+sim.plot_file_1     = plt
+sim.plot_int_1      = 2400
+sim.plot_vars_1     = density x_velocity y_velocity z_velocity pressure pottemp KE
+
+sim.dynamics_horizontal_scheme   = "Upwind_Quintic"
+sim.dynamics_vertical_scheme    = "Upwind_Order3"
+sim.dry_scalar_horizontal_scheme  = "Upwind_Quintic"
+sim.dry_scalar_vertical_scheme   = "Upwind_Order3"
+
+sim.apply_gravity = true
+sim.apply_coriolis = true
+sim.coriolis_three_d = false
+sim.rotational_time_period = 125663.7061435917
+
+sim.boundary_layer_forcing = "BalancedWind"
+sim.boundary_layer_geo_wind    = 10. 0. 0.
+
+sim.transport_coeff_mode = "None"
+sim.large_eddy_model        = "SubgridTke"
+sim.Ck              = 0.1
+sim.Ce              = 0.7
+sim.wall_dissipation_coeff         = 3.9
+sim.tke_schmidt_num         = 0.5
+sim.theta_ref_scale       = 300.0
+
+prob.disturb_amp_U        = 1.0
+prob.disturb_amp_V        = 1.0
+prob.disturb_cycles_U     = 5.0
+prob.disturb_cycles_V     = 5.0
+prob.disturb_depth    = 100.0

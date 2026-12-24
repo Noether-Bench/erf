@@ -1,0 +1,15 @@
+sim.case_tag = "RadiativeTransfer Timing Comparison"
+
+FILE = common_settings
+
+amr.n_cell = 42 4 42
+
+begin_datetime             = "2010-01-01 18:00:00"
+sim.radiation_model        = "CORRELATED_K"
+sim.rad_freq_in_steps      = 1
+sim.rad_do_subcol_sampling = true
+sim.rad_write_fluxes       = false
+sim.orbit_year       = 2010
+sim.o3vmr                  = 1.0e-7
+
+sim.profile_rad_int        = -1

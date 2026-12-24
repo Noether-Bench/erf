@@ -1,0 +1,81 @@
+sim.case_tag = "ABL"
+
+stop_time = 2.5
+amrex.fpe_trap_invalid = 0
+
+fabarray.mfiter_tile_size = 1024 1024 1024
+
+geometry.prob_extent = 3000 3000 1024
+amr.n_cell           =  8   8   64
+amr.max_grid_size_z = 128
+geometry.is_periodic = 1 1 0
+
+zlo.type = "sfc_layer"
+sim.most.z0   = 0.1
+sim.most.ref_height = 24.0
+sim.most.boundary_temp_flux    = 0.0
+zhi.type = "SlipWall"
+zhi.theta_gradient_value = 0.003
+sim.pinned_dt = 0.5
+
+sim.tally_interval   = 1
+sim.v              = 1
+amr.v              = 1
+
+amr.max_level       = 0
+
+sim.check_file      = chk_ysu_coupling
+sim.check_int       = -1
+
+sim.data_log    = ysu_coupling_hist.dat ysu_coupling_profiles.dat
+sim.profile_int = 10
+
+sim.plot_file_1     = plt_ysu_coupling
+sim.plot_int_1      = 5
+sim.plot_vars_1     = x_velocity y_velocity z_velocity pottemp qsrc_sw qsrc_lw
+
+sim.apply_gravity = true
+
+sim.transport_coeff_mode = "None"
+sim.large_eddy_model        = "None"
+sim.theta_ref_scale = 300.0
+
+sim.startup_mode = "sounding_file"
+sim.sounding_profile_type = Parametric
+
+sim.pbl_scheme = "YSU"
+
+sim.enable_ysu_nonlocal_flux     = true
+sim.enable_ysu_saturation_clamp         = false
+sim.enable_ysu_downward_mix             = true
+sim.enable_ysu_inversion_mix         = true
+sim.enable_ysu_cloud_pbl_depth          = true
+sim.pbl_ysu_inertial_freq          = 1.0e-4
+sim.pbl_ysu_land_critical_richardson             = 0.25
+sim.ysu_cloud_water_thresh           = 1.0e-4
+sim.ysu_moist_mixing                  = false
+
+sim.enable_ysu_rad_tend_clamp    = false
+sim.ysu_rad_tend_bound = 1.0
+
+sim.geo_latitude = 45.0
+
+sim.apply_coriolis = true
+
+sim.boundary_layer_forcing = "BalancedWind"
+
+sim.boundary_layer_geo_wind = 15.0 0.0 0.0
+
+sim.input_profile_file = "sounding_profile_pbl_nonlocal"
+
+sim.radiation_model = "BiStream"
+sim.water_skin_temp = 300.0
+sim.radiativetransfer.shortwave_enabled = true
+sim.radiativetransfer.longwave_enabled = true
+sim.radiativetransfer.optical_depth_per_layer = 0.003125
+sim.radiativetransfer.longwave_depth_per_layer = 1.0
+sim.fixed_zenith_cosine = 0.5
+sim.fixed_solar_constant = 1361.0
+sim.radiativetransfer.v = 1
+sim.radiativetransfer.diagnostic_enable = true
+sim.radiativetransfer.diagnostic_file = "radiation_ysu_coupling_diag.dat"

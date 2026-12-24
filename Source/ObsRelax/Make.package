@@ -1,0 +1,6 @@
+CEXE_sources += AtmSim_ObsRelax.cpp
+CEXE_sources += ATMSIM_ObsRelaxSeries.cpp
+
+CEXE_headers += AtmSim_ObsRelax.H
+CEXE_headers += ATMSIM_ObsRelaxKernel.H
+CEXE_headers += ATMSIM_ObsRelaxSeries.H

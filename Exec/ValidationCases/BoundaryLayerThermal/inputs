@@ -1,0 +1,3 @@
+FILE = params_base
+
+prob.bubble_theta_excess = 0.5

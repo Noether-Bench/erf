@@ -1,0 +1,11 @@
+CEXE_sources += AtmSim_RadiationDiagnostics.cpp
+CEXE_sources += ATMSIM_RadTransferDriver.cpp
+
+CEXE_headers += ATMSIM_RadTransferDriver.H
+CEXE_headers += ATMSIM_ShortwaveSolver.H
+CEXE_headers += ATMSIM_LongwaveSolver.H
+CEXE_headers += ATMSIM_RadiativeColumn.H
+CEXE_headers += ATMSIM_CanopyRadForcing.H
+CEXE_headers += AtmSim_RadiationDiagnostics.H
+CEXE_headers += AtmSim_PrognosticCloudFraction.H
+CEXE_headers += AtmSim_AerosolOpticalDepth.H

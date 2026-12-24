@@ -1,0 +1,22 @@
+CEXE_sources += ATMSIM_ThinBodyForcing.cpp
+CEXE_sources += ATMSIM_Buoyancy.cpp
+CEXE_sources += ATMSIM_PressureGradient.cpp
+CEXE_sources += ATMSIM_MomentumForcing.cpp
+CEXE_sources += ATMSIM_CellForcing.cpp
+CEXE_sources += ATMSIM_AbsorberLayers.cpp
+CEXE_sources += AtmSim_ImmersedForcing.cpp
+CEXE_sources += AtmSim_NumericalDiffusion.cpp
+CEXE_sources += AtmSim_CanopyDrag.cpp
+CEXE_sources += ATMSIM_ForecastRelaxation.cpp
+
+CEXE_headers += AtmSim_NumericalDiffusion.H
+CEXE_headers += AtmSim_ImmersedForcing.H
+CEXE_headers += ATMSIM_ImmersedBuildingMasks.H
+CEXE_headers += ATMSIM_WallStability.H
+CEXE_headers += ATMSIM_SourceTermHeaders.H
+CEXE_headers += AtmSim_BuoyancyUtils.H
+CEXE_headers += AtmSim_CanopyDrag.H
+CEXE_headers += AtmSim_TracerSource.H
+CEXE_headers += AtmSim_CanopyBiophysics.H
+CEXE_headers += AtmSim_CanopyTurbulence.H
+CEXE_headers += AtmSim_ForestUtils.H

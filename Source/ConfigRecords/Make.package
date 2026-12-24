@@ -1,0 +1,16 @@
+CEXE_headers += AtmSim_RefStateParams.H
+CEXE_headers += AtmSim_DampingOptions.H
+CEXE_headers += AtmSim_StateData.H
+CEXE_headers += ATMSIM_TerrainReconstruction.H
+CEXE_headers += AtmSim_CanopyTurbStruct.H
+CEXE_headers += AtmSim_DiffStruct.H
+CEXE_headers += AtmSim_EmbBoundStruct.H
+CEXE_headers += AtmSim_AdvStruct.H
+CEXE_headers += AtmSim_SoundingInput.H
+CEXE_headers += AtmSim_SpongeInput.H
+CEXE_headers += ATMSIM_SpongeStruct.H
+CEXE_headers += ATMSIM_TurbulenceState.H
+CEXE_headers += AtmSim_TurbPerturb.H
+CEXE_headers += AtmSim_RadStruct.H
+CEXE_headers += AtmSim_ForcingData.H
+CEXE_headers += ATMSIM_SubgridTransportStruct.H

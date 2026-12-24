@@ -1,0 +1,60 @@
+sim.case_tag = "ABL"
+
+sim.nan_scan_enabled = 2
+
+max_step = 4000
+
+amrex.fpe_trap_invalid = 1
+
+fabarray.mfiter_tile_size = 1024 1024 1024
+
+geometry.prob_extent =  1024     1024    1024
+amr.n_cell           =    64      64     64
+
+geometry.is_periodic = 1 1 0
+
+zlo.type = "NoSlipWall"
+zhi.type = "SlipWall"
+
+sim.pinned_dt           = 0.1
+
+sim.tally_interval   = 1
+sim.v              = 1
+amr.v                = 1
+
+sim.data_log = my_data_file
+
+sim.sample_point_log = my_sample_point
+sim.sample_point = 6 63 5
+
+sim.sample_line_log = my_sample_line
+sim.sample_line = 63 63 5
+
+amr.max_level       = 0
+
+sim.check_file      = chk
+sim.check_int       = 100
+
+sim.plot_file_1     = plt
+sim.plot_int_1      = 10
+sim.plot_vars_1     = density rhoadv_0 x_velocity y_velocity z_velocity pressure temp pottemp
+
+sim.apply_gravity = false
+
+sim.transport_coeff_mode = "None"
+sim.large_eddy_model        = "StrainEddy"
+sim.Cs              = 0.1
+
+sim.startup_mode = "uniform"
+
+prob.ref_density = 1.0
+prob.A_0 = 1.0
+
+prob.U_0 = 10.0
+prob.V_0 = 0.0
+prob.W_0 = 0.0
+prob.T_0 = 300.0
+
+prob.x_vel_disturb_amp = 0.08
+prob.y_vel_disturb_amp = 0.08
+prob.z_vel_disturb_amp = 0.0

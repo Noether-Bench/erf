@@ -1,0 +1,412 @@
+#ifndef ATMSIM_INTERPOLATE_NONOSCIL_H_
+#define ATMSIM_INTERPOLATE_NONOSCIL_H_
+
+#include "AtmSim_StateData.H"
+
+struct NONOSCIL3
+{
+    AMREX_GPU_HOST_DEVICE
+    AMREX_FORCE_INLINE
+    NONOSCIL3 (const amrex::Array4<const amrex::Real>& phi,
+           const amrex::Real  )
+        : m_scalar_arr(phi) {}
+
+    AMREX_GPU_DEVICE
+    AMREX_FORCE_INLINE
+    void
+    ReconstructInX (const int& i,
+                    const int& j,
+                    const int& k,
+                    const int& quantity_index,
+                    amrex::Real& lo_side_val,
+                    amrex::Real bias_lo) const
+    {
+        if (bias_lo != amrex::Real(0)) bias_lo = (bias_lo > 0) ? amrex::Real(1) : -amrex::Real(1);
+
+        amrex::Real sp1 = m_scalar_arr(i+1, j  , k  , quantity_index);
+        amrex::Real s   = m_scalar_arr(i  , j  , k  , quantity_index);
+        amrex::Real sm1 = m_scalar_arr(i-1, j  , k  , quantity_index);
+        amrex::Real sm2 = m_scalar_arr(i-2, j  , k  , quantity_index);
+
+        amrex::Real Fhi = Evaluate(sm2,sm1,s  );
+        amrex::Real Flo = Evaluate(sp1,s  ,sm1);
+
+        lo_side_val = (amrex::Real(1) + bias_lo)/amrex::Real(2) * Fhi + (amrex::Real(1) - bias_lo)/amrex::Real(2) * Flo;
+    }
+
+    AMREX_GPU_DEVICE
+    AMREX_FORCE_INLINE
+    void
+    ReconstructInY (const int& i,
+                    const int& j,
+                    const int& k,
+                    const int& quantity_index,
+                    amrex::Real& lo_side_val,
+                    amrex::Real bias_lo) const
+    {
+        if (bias_lo != amrex::Real(0)) bias_lo = (bias_lo > 0) ? amrex::Real(1) : -amrex::Real(1);
+
+        amrex::Real sp1 = m_scalar_arr(i  , j+1, k  , quantity_index);
+        amrex::Real s   = m_scalar_arr(i  , j  , k  , quantity_index);
+        amrex::Real sm1 = m_scalar_arr(i  , j-1, k  , quantity_index);
+        amrex::Real sm2 = m_scalar_arr(i  , j-2, k  , quantity_index);
+
+        amrex::Real Fhi = Evaluate(sm2,sm1,s  );
+        amrex::Real Flo = Evaluate(sp1,s  ,sm1);
+
+        lo_side_val = (amrex::Real(1) + bias_lo)/amrex::Real(2) * Fhi + (amrex::Real(1) - bias_lo)/amrex::Real(2) * Flo;
+    }
+
+    AMREX_GPU_DEVICE
+    AMREX_FORCE_INLINE
+    void
+    ReconstructInZ (const int& i,
+                    const int& j,
+                    const int& k,
+                    const int& quantity_index,
+                    amrex::Real& lo_side_val,
+                    amrex::Real bias_lo) const
+    {
+        if (bias_lo != amrex::Real(0)) bias_lo = (bias_lo > 0) ? amrex::Real(1) : -amrex::Real(1);
+
+        amrex::Real sp1 = m_scalar_arr(i  , j  , k+1, quantity_index);
+        amrex::Real s   = m_scalar_arr(i  , j  , k  , quantity_index);
+        amrex::Real sm1 = m_scalar_arr(i  , j  , k-1, quantity_index);
+        amrex::Real sm2 = m_scalar_arr(i  , j  , k-2, quantity_index);
+
+        amrex::Real Fhi = Evaluate(sm2,sm1,s  );
+        amrex::Real Flo = Evaluate(sp1,s  ,sm1);
+
+        lo_side_val = (amrex::Real(1) + bias_lo)/amrex::Real(2) * Fhi + (amrex::Real(1) - bias_lo)/amrex::Real(2) * Flo;
+    }
+
+    AMREX_GPU_DEVICE
+    AMREX_FORCE_INLINE
+    amrex::Real
+    Evaluate (const amrex::Real& sm1,
+              const amrex::Real& s  ,
+              const amrex::Real& sp1) const
+    {
+        amrex::Real b1 = (s - sm1) * (s - sm1);
+        amrex::Real b2 = (sp1 - s) * (sp1 - s);
+
+        amrex::Real w1 = g1 / ( (eps + b1) * (eps + b1) );
+        amrex::Real w2 = g2 / ( (eps + b2) * (eps + b2) );
+
+        amrex::Real wsum = w1 + w2;
+
+        amrex::Real v1 = -sm1 + amrex::Real(3) * s;
+        amrex::Real v2 =  s   + sp1;
+
+        return ( (w1 * v1 + w2 * v2) / (amrex::Real(2) * wsum) );
+    }
+
+private:
+    amrex::Array4<const amrex::Real> m_scalar_arr;
+#ifdef AMREX_USE_FLOAT
+    const amrex::Real eps=amrex::Real(1.0e-12);
+#else
+    const amrex::Real eps=amrex::Real(1.0e-40);
+#endif
+    static constexpr amrex::Real g1=(amrex::Real(1)/amrex::Real(3));
+    static constexpr amrex::Real g2=(amrex::Real(2)/amrex::Real(3));
+};
+
+struct NONOSCIL5
+{
+    AMREX_GPU_HOST_DEVICE
+    AMREX_FORCE_INLINE
+    NONOSCIL5 (const amrex::Array4<const amrex::Real>& phi,
+           const amrex::Real  )
+        : m_scalar_arr(phi) {}
+
+    AMREX_GPU_DEVICE
+    AMREX_FORCE_INLINE
+    void
+    ReconstructInX (const int& i,
+                    const int& j,
+                    const int& k,
+                    const int& quantity_index,
+                    amrex::Real& lo_side_val,
+                    amrex::Real bias_lo) const
+    {
+        if (bias_lo != amrex::Real(0)) bias_lo = (bias_lo > 0) ? amrex::Real(1) : -amrex::Real(1);
+
+        amrex::Real sp2 = m_scalar_arr(i+2, j  , k  , quantity_index);
+        amrex::Real sp1 = m_scalar_arr(i+1, j  , k  , quantity_index);
+        amrex::Real s   = m_scalar_arr(i  , j  , k  , quantity_index);
+        amrex::Real sm1 = m_scalar_arr(i-1, j  , k  , quantity_index);
+        amrex::Real sm2 = m_scalar_arr(i-2, j  , k  , quantity_index);
+        amrex::Real sm3 = m_scalar_arr(i-3, j  , k  , quantity_index);
+
+        amrex::Real Fhi = Evaluate(sm3,sm2,sm1,s  ,sp1);
+        amrex::Real Flo = Evaluate(sp2,sp1,s  ,sm1,sm2);
+
+        lo_side_val = (amrex::Real(1) + bias_lo)/amrex::Real(2) * Fhi + (amrex::Real(1) - bias_lo)/amrex::Real(2) * Flo;
+    }
+
+    AMREX_GPU_DEVICE
+    AMREX_FORCE_INLINE
+    void
+    ReconstructInY (const int& i,
+                    const int& j,
+                    const int& k,
+                    const int& quantity_index,
+                    amrex::Real& lo_side_val,
+                    amrex::Real bias_lo) const
+    {
+        if (bias_lo != amrex::Real(0)) bias_lo = (bias_lo > 0) ? amrex::Real(1) : -amrex::Real(1);
+
+        amrex::Real sp2 = m_scalar_arr(i  , j+2, k  , quantity_index);
+        amrex::Real sp1 = m_scalar_arr(i  , j+1, k  , quantity_index);
+        amrex::Real s   = m_scalar_arr(i  , j  , k  , quantity_index);
+        amrex::Real sm1 = m_scalar_arr(i  , j-1, k  , quantity_index);
+        amrex::Real sm2 = m_scalar_arr(i  , j-2, k  , quantity_index);
+        amrex::Real sm3 = m_scalar_arr(i  , j-3, k  , quantity_index);
+
+        amrex::Real Fhi = Evaluate(sm3,sm2,sm1,s  ,sp1);
+        amrex::Real Flo = Evaluate(sp2,sp1,s  ,sm1,sm2);
+
+        lo_side_val = (amrex::Real(1) + bias_lo)/amrex::Real(2) * Fhi + (amrex::Real(1) - bias_lo)/amrex::Real(2) * Flo;
+    }
+
+    AMREX_GPU_DEVICE
+    AMREX_FORCE_INLINE
+    void
+    ReconstructInZ (const int& i,
+                    const int& j,
+                    const int& k,
+                    const int& quantity_index,
+                    amrex::Real& lo_side_val,
+                    amrex::Real bias_lo) const
+    {
+        if (bias_lo != amrex::Real(0)) bias_lo = (bias_lo > 0) ? amrex::Real(1) : -amrex::Real(1);
+
+        amrex::Real sp2 = m_scalar_arr(i  , j  , k+2, quantity_index);
+        amrex::Real sp1 = m_scalar_arr(i  , j  , k+1, quantity_index);
+        amrex::Real s   = m_scalar_arr(i  , j  , k  , quantity_index);
+        amrex::Real sm1 = m_scalar_arr(i  , j  , k-1, quantity_index);
+        amrex::Real sm2 = m_scalar_arr(i  , j  , k-2, quantity_index);
+        amrex::Real sm3 = m_scalar_arr(i  , j  , k-3, quantity_index);
+
+        amrex::Real Fhi = Evaluate(sm3,sm2,sm1,s  ,sp1);
+        amrex::Real Flo = Evaluate(sp2,sp1,s  ,sm1,sm2);
+
+        lo_side_val = (amrex::Real(1) + bias_lo)/amrex::Real(2) * Fhi + (amrex::Real(1) - bias_lo)/amrex::Real(2) * Flo;
+    }
+
+    AMREX_GPU_DEVICE
+    AMREX_FORCE_INLINE
+    amrex::Real
+    Evaluate (const amrex::Real& sm2,
+              const amrex::Real& sm1,
+              const amrex::Real& s  ,
+              const amrex::Real& sp1,
+              const amrex::Real& sp2) const
+    {
+        amrex::Real b1 = c1 * (sm2 - amrex::Real(2) * sm1 + s) * (sm2 - amrex::Real(2) * sm1 + s) +
+                       amrex::Real(0.25) * (sm2 - amrex::Real(4.0) * sm1 + amrex::Real(3) * s) * (sm2 - amrex::Real(4.0) * sm1 + amrex::Real(3) * s);
+        amrex::Real b2 = c1 * (sm1 - amrex::Real(2) * s + sp1) * (sm1 - amrex::Real(2) * s + sp1) +
+                       amrex::Real(0.25) * (sm1 - sp1) * (sm1 - sp1);
+        amrex::Real b3 = c1 * (s - amrex::Real(2) * sp1 + sp2) * (s - amrex::Real(2) * sp1 + sp2) +
+                       amrex::Real(0.25) * (amrex::Real(3) * s - amrex::Real(4.0) * sp1 + sp2) * (amrex::Real(3) * s - amrex::Real(4.0) * sp1 + sp2);
+
+        amrex::Real w1 = g1 / ( (eps + b1) * (eps + b1) );
+        amrex::Real w2 = g2 / ( (eps + b2) * (eps + b2) );
+        amrex::Real w3 = g3 / ( (eps + b3) * (eps + b3) );
+
+        amrex::Real wsum = w1 + w2 + w3;
+
+        amrex::Real v1 = amrex::Real(2) * sm2 - amrex::Real(7.0) * sm1 + amrex::Real(11.0) * s;
+        amrex::Real v2 = -sm1 + amrex::Real(5.0) * s + amrex::Real(2) * sp1;
+        amrex::Real v3 = amrex::Real(2) * s + amrex::Real(5.0) * sp1 - sp2;
+
+        return ( (w1 * v1 + w2 * v2 + w3 * v3) / (amrex::Real(6.0) * wsum) );
+    }
+
+private:
+    amrex::Array4<const amrex::Real> m_scalar_arr;
+#ifdef AMREX_USE_FLOAT
+    const amrex::Real eps=amrex::Real(1.0e-12);
+#else
+    const amrex::Real eps=amrex::Real(1.0e-40);
+#endif
+    static constexpr amrex::Real c1=(amrex::Real(13.0)/amrex::Real(12.0));
+    static constexpr amrex::Real g1=(amrex::Real(1)/amrex::Real(10.0));
+    static constexpr amrex::Real g2=(amrex::Real(3)/amrex::Real(5.0));
+    static constexpr amrex::Real g3=(amrex::Real(3)/amrex::Real(10.0));
+};
+
+struct NONOSCIL7
+{
+    AMREX_GPU_HOST_DEVICE
+    AMREX_FORCE_INLINE
+    NONOSCIL7 (const amrex::Array4<const amrex::Real>& phi,
+           const amrex::Real  )
+        : m_scalar_arr(phi) {}
+
+    AMREX_GPU_DEVICE
+    AMREX_FORCE_INLINE
+    void
+    ReconstructInX (const int& i,
+                    const int& j,
+                    const int& k,
+                    const int& quantity_index,
+                    amrex::Real& lo_side_val,
+                    amrex::Real bias_lo) const
+    {
+        if (bias_lo != amrex::Real(0)) bias_lo = (bias_lo > 0) ? amrex::Real(1) : -amrex::Real(1);
+
+        amrex::Real sp3 = m_scalar_arr(i+3, j  , k  , quantity_index);
+        amrex::Real sp2 = m_scalar_arr(i+2, j  , k  , quantity_index);
+        amrex::Real sp1 = m_scalar_arr(i+1, j  , k  , quantity_index);
+        amrex::Real s   = m_scalar_arr(i  , j  , k  , quantity_index);
+        amrex::Real sm1 = m_scalar_arr(i-1, j  , k  , quantity_index);
+        amrex::Real sm2 = m_scalar_arr(i-2, j  , k  , quantity_index);
+        amrex::Real sm3 = m_scalar_arr(i-3, j  , k  , quantity_index);
+        amrex::Real sm4 = m_scalar_arr(i-4, j  , k  , quantity_index);
+
+        amrex::Real Fhi = Evaluate(sm4,sm3,sm2,sm1,s  ,sp1,sp2);
+        amrex::Real Flo = Evaluate(sp3,sp2,sp1,s  ,sm1,sm2,sm3);
+
+        lo_side_val = (amrex::Real(1) + bias_lo)/amrex::Real(2) * Fhi + (amrex::Real(1) - bias_lo)/amrex::Real(2) * Flo;
+    }
+
+    AMREX_GPU_DEVICE
+    AMREX_FORCE_INLINE
+    void
+    ReconstructInY (const int& i,
+                    const int& j,
+                    const int& k,
+                    const int& quantity_index,
+                    amrex::Real& lo_side_val,
+                    amrex::Real bias_lo) const
+    {
+        if (bias_lo != amrex::Real(0)) bias_lo = (bias_lo > 0) ? amrex::Real(1) : -amrex::Real(1);
+
+        amrex::Real sp3 = m_scalar_arr(i  , j+3, k  , quantity_index);
+        amrex::Real sp2 = m_scalar_arr(i  , j+2, k  , quantity_index);
+        amrex::Real sp1 = m_scalar_arr(i  , j+1, k  , quantity_index);
+        amrex::Real s   = m_scalar_arr(i  , j  , k  , quantity_index);
+        amrex::Real sm1 = m_scalar_arr(i  , j-1, k  , quantity_index);
+        amrex::Real sm2 = m_scalar_arr(i  , j-2, k  , quantity_index);
+        amrex::Real sm3 = m_scalar_arr(i  , j-3, k  , quantity_index);
+        amrex::Real sm4 = m_scalar_arr(i  , j-4, k  , quantity_index);
+
+        amrex::Real Fhi = Evaluate(sm4,sm3,sm2,sm1,s  ,sp1,sp2);
+        amrex::Real Flo = Evaluate(sp3,sp2,sp1,s  ,sm1,sm2,sm3);
+
+        lo_side_val = (amrex::Real(1) + bias_lo)/amrex::Real(2) * Fhi + (amrex::Real(1) - bias_lo)/amrex::Real(2) * Flo;
+    }
+
+    AMREX_GPU_DEVICE
+    AMREX_FORCE_INLINE
+    void
+    ReconstructInZ (const int& i,
+                    const int& j,
+                    const int& k,
+                    const int& quantity_index,
+                    amrex::Real& lo_side_val,
+                    amrex::Real bias_lo) const
+    {
+        if (bias_lo != amrex::Real(0)) bias_lo = (bias_lo > 0) ? amrex::Real(1) : -amrex::Real(1);
+
+        amrex::Real sp3 = m_scalar_arr(i  , j  , k+3, quantity_index);
+        amrex::Real sp2 = m_scalar_arr(i  , j  , k+2, quantity_index);
+        amrex::Real sp1 = m_scalar_arr(i  , j  , k+1, quantity_index);
+        amrex::Real s   = m_scalar_arr(i  , j  , k  , quantity_index);
+        amrex::Real sm1 = m_scalar_arr(i  , j  , k-1, quantity_index);
+        amrex::Real sm2 = m_scalar_arr(i  , j  , k-2, quantity_index);
+        amrex::Real sm3 = m_scalar_arr(i  , j  , k-3, quantity_index);
+        amrex::Real sm4 = m_scalar_arr(i  , j  , k-4, quantity_index);
+
+        amrex::Real Fhi = Evaluate(sm4,sm3,sm2,sm1,s  ,sp1,sp2);
+        amrex::Real Flo = Evaluate(sp3,sp2,sp1,s  ,sm1,sm2,sm3);
+
+        lo_side_val = (amrex::Real(1) + bias_lo)/amrex::Real(2) * Fhi + (amrex::Real(1) - bias_lo)/amrex::Real(2) * Flo;
+    }
+
+    AMREX_GPU_DEVICE
+    AMREX_FORCE_INLINE
+    amrex::Real
+    Evaluate (const amrex::Real& sm3,
+              const amrex::Real& sm2,
+              const amrex::Real& sm1,
+              const amrex::Real& s  ,
+              const amrex::Real& sp1,
+              const amrex::Real& sp2,
+              const amrex::Real& sp3) const
+    {
+        amrex::Real b1 = ( amrex::Real(547.0) * sm3 * sm3
+                 - amrex::Real(3882.0) * sm3 * sm2
+                 + amrex::Real(4642.0) * sm3 * sm1
+                 - amrex::Real(1854.0) * sm3 * s
+                 + amrex::Real(7043.0) * sm2 * sm2
+                 - amrex::Real(17246.0) * sm2 * sm1
+                 + amrex::Real(7042.0) * sm2 * s
+                 + amrex::Real(11003.0) * sm1 * sm1
+                 - amrex::Real(9402.0) * sm1 * s
+                 + amrex::Real(2107.0) * s * s ) / amrex::Real(240.0);
+        amrex::Real b2 = ( amrex::Real(267.0) * sm2 * sm2
+                 - amrex::Real(1642.0) * sm2 * sm1
+                 + amrex::Real(1602.0) * sm2 * s
+                 - amrex::Real(494.0) * sm2 * sp1
+                 + amrex::Real(2843.0) * sm1 * sm1
+                 - amrex::Real(5966.0) * sm1 * s
+                 + amrex::Real(1922.0) * sm1 * sp1
+                 + amrex::Real(3443.0) * s * s
+                 - amrex::Real(2522.0) * s * sp1
+                 + amrex::Real(547.0) * sp1 * sp1 ) / amrex::Real(240.0);
+        amrex::Real b3 = ( amrex::Real(547.0) * sm1 * sm1
+                 - amrex::Real(2522.0) * sm1 * s
+                 + amrex::Real(1922.0) * sm1 * sp1
+                 - amrex::Real(494.0) * sm1 * sp2
+                 + amrex::Real(3443.0) * s * s
+                 - amrex::Real(5966.0) * s * sp1
+                 + amrex::Real(1602.0) * s * sp2
+                 + amrex::Real(2843.0) * sp1 * sp1
+                 - amrex::Real(1642.0) * sp1 * sp2
+                 + amrex::Real(267.0) * sp2 * sp2 ) / amrex::Real(240.0);
+        amrex::Real b4 = ( amrex::Real(2107.0) * s * s
+                 - amrex::Real(9402.0) * s * sp1
+                 + amrex::Real(7042.0) * s * sp2
+                 - amrex::Real(1854.0) * s * sp3
+                 + amrex::Real(11003.0) * sp1 * sp1
+                 - amrex::Real(17246.0) * sp1 * sp2
+                 + amrex::Real(4642.0) * sp1 * sp3
+                 + amrex::Real(7043.0) * sp2 * sp2
+                 - amrex::Real(3882.0) * sp2 * sp3
+                 + amrex::Real(547.0) * sp3 * sp3 ) / amrex::Real(240.0);
+
+        amrex::Real w1 = g1 / ( (eps + b1) * (eps + b1) );
+        amrex::Real w2 = g2 / ( (eps + b2) * (eps + b2) );
+        amrex::Real w3 = g3 / ( (eps + b3) * (eps + b3) );
+        amrex::Real w4 = g4 / ( (eps + b4) * (eps + b4) );
+
+        amrex::Real wsum = w1 + w2 + w3 + w4;
+
+        amrex::Real v1 = (-amrex::Real(1.0)/amrex::Real(4.0))*sm3 + ( amrex::Real(13.0)/amrex::Real(12.0))*sm2 -
+                 ( amrex::Real(23.0)/amrex::Real(12.0))*sm1 + ( amrex::Real(25.0)/amrex::Real(12.0))*s;
+        amrex::Real v2 = ( amrex::Real(1.0)/amrex::Real(12.0))*sm2 - ( amrex::Real(5.0)/amrex::Real(12.0))*sm1 +
+                 ( amrex::Real(13.0)/amrex::Real(12.0))*s   + ( amrex::Real(1.0)/amrex::Real(4.0))*sp1;
+        amrex::Real v3 = (-amrex::Real(1.0)/amrex::Real(12.0))*sm1 + ( amrex::Real(7.0)/amrex::Real(12.0))*s +
+                 ( amrex::Real(7.0)/amrex::Real(12.0))*sp1 - ( amrex::Real(1.0)/amrex::Real(12.0))*sp2;
+        amrex::Real v4 = ( amrex::Real(1.0)/amrex::Real(4.0))*s + ( amrex::Real(13.0)/amrex::Real(12.0))*sp1 -
+                 ( amrex::Real(5.0)/amrex::Real(12.0))*sp2 + ( amrex::Real(1.0)/amrex::Real(12.0))*sp3;
+
+        return ( (w1 * v1 + w2 * v2 + w3 * v3 + w4 * v4) / (wsum) );
+    }
+
+private:
+    amrex::Array4<const amrex::Real> m_scalar_arr;
+#ifdef AMREX_USE_FLOAT
+    const amrex::Real eps=amrex::Real(1.0e-12);
+#else
+    const amrex::Real eps=amrex::Real(1.0e-40);
+#endif
+    static constexpr amrex::Real g1=( amrex::Real(1.0)/amrex::Real(35.0));
+    static constexpr amrex::Real g2=(amrex::Real(12.0)/amrex::Real(35.0));
+    static constexpr amrex::Real g3=(amrex::Real(18.0)/amrex::Real(35.0));
+    static constexpr amrex::Real g4=( amrex::Real(4.0)/amrex::Real(35.0));
+};
+#endif

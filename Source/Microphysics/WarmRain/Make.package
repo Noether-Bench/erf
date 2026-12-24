@@ -1,0 +1,5 @@
+CEXE_sources += ATMSIM_InitWarmRain.cpp
+CEXE_sources += ATMSIM_UpdateWarmRain.cpp
+CEXE_sources += ATMSIM_WarmRain.cpp
+CEXE_headers += ATMSIM_WarmRain.H
+CEXE_headers += ATMSIM_WarmRainUtils.H

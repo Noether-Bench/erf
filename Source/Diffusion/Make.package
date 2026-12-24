@@ -1,0 +1,21 @@
+CEXE_sources += ATMSIM_MomentumViscousTendency.cpp
+CEXE_sources += ATMSIM_ScalarDiffusionTendency.cpp
+
+CEXE_sources += ATMSIM_DeformationStressFlat.cpp
+CEXE_sources += ATMSIM_DeformationStressTerrain.cpp
+
+CEXE_sources += ATMSIM_ImplicitColumnDiffusion.cpp
+
+CEXE_sources += ATMSIM_EddyCoefficients.cpp
+
+CEXE_headers += ATMSIM_SetupDiff.H
+CEXE_headers += ATMSIM_SetupScalarDiffusion.H
+CEXE_headers += ATMSIM_SetupImplicitDiff.H
+CEXE_headers += AtmSim_Diffusion.H
+CEXE_headers += ATMSIM_ScalarDiffusion.H
+CEXE_headers += ATMSIM_TerrainStressCoeffs.H
+CEXE_headers += AtmSim_NativeScalarDiffusion.H
+CEXE_headers += AtmSim_EddyViscosity.H
+CEXE_headers += ATMSIM_LogShear.H
+CEXE_headers += ATMSIM_TerrainRateBounds.H
+CEXE_headers += ATMSIM_TurbKinEnergySources.H

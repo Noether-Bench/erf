@@ -1,0 +1,82 @@
+# ------------------  INPUTS TO MAIN PROGRAM  -------------------
+stop_time = 32400 # 540 min = 9 h (Cuxart et al. 2006)
+
+amrex.fpe_trap_invalid = 0
+
+fabarray.mfiter_tile_size = 1024 1024 1024
+
+# PROBLEM SIZE & GEOMETRY (Cuxart et al. 2006)
+#geometry.prob_extent = 2048  2048  1024
+#amr.n_cell           =  4   4   256
+geometry.prob_extent = 8000  8000  2709.7466443956678
+amr.n_cell           =  8   8   64
+
+geometry.is_periodic = 1 1 0
+sim.initial_dz = 4.0
+sim.grid_expansion_ratio = 1.06
+
+# SIMILARITY BOUNDARY (DEFAULT IS ADIABATIC FOR POTTEMP)
+zlo.type = "sfc_layer"
+sim.most.z0                 = 0.1  # from Cuxart et al. 2006
+sim.most.pot_surf_temp      = 265.0 # initial value, should match sounding_file
+sim.most.surf_warm_rate  = -0.25 # [K/h] from Cuxart et al. 2006
+sim.most.ref_height = 10.0
+
+zhi.type        = "SlipWall"
+zhi.theta_gradient_value  = 0.01  # [K/m] to match the input snd_profile
+
+# INITIALIZATION (Cuxart et al. 2006)
+sim.startup_mode           = "sounding_file"
+sim.sounding_profile_type = Parametric
+sim.input_profile_file = "nonlocal_stable_profile_case"
+
+# TIME STEP CONTROL
+sim.cfl = 0.25
+sim.substepping_cfl = 0.5
+
+# DIAGNOSTICS & VERBOSITY
+sim.tally_interval    = 1       # timesteps between computing mass
+sim.v               = 1       # verbosity in ATMSIM.cpp
+amr.v               = 1       # verbosity in Amr.cpp
+
+# REFINEMENT / REGRIDDING
+amr.max_level       = 0       # maximum level number allowed
+
+# CHECKPOINT FILES
+sim.check_file      = chk        # root name of checkpoint file
+sim.check_int       = -1         # number of timesteps between checkpoints
+
+# PLOTFILES
+sim.plot_file_1     = plt       # prefix of plotfile name
+sim.plot_int_1      = 25000        # number of timesteps between plotfiles
+sim.plot_vars_1     = density x_velocity y_velocity z_velocity pressure pottemp rhoKE Kmv Khv Lpbl
+
+
+# DATA COLLECTION
+sim.data_log        = surf_hist.dat mean_profiles.dat flux_profiles.dat sfs_profiles.dat
+sim.profile_int     = 10000 # steps
+sim.use_cell_center_profiles = false # output quantities related to w at staggered vertical levels (optional)
+
+# SOLVER CHOICE
+sim.dynamics_vertical_scheme   = "Upwind_Order3"
+sim.dry_scalar_vertical_scheme  = "Upwind_Order3"
+
+sim.transport_coeff_mode = "None"
+
+sim.apply_gravity = true
+
+# Coriolis parameter f = 1.39e-4 s^-1 (Cuxart et al. 2006)
+sim.apply_coriolis = true
+sim.geo_latitude = 73.0
+sim.rotational_time_period = 86455.2516813368
+
+# Geostrophic wind (Cuxart et al. 2006)
+sim.boundary_layer_forcing = "BalancedWind"
+sim.boundary_layer_geo_wind = 8.0 0.0 0.0
+
+# Turbulence closure
+sim.large_eddy_model    = "None"
+sim.pbl_scheme    = "MRF"
+sim.pbl_mrf_inertial_freq = 1.39e-4
+sim.pbl_mrf_critical_richardson = 0.5 
+

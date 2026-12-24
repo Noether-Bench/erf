@@ -1,0 +1,109 @@
+sim.case_tag = "ABL"
+
+stop_time = 10800.0
+max_step  = 1000000
+amrex.fpe_trap_invalid = 1
+fabarray.mfiter_tile_size = 1024 1024 1024
+
+geometry.prob_extent = 640 640 1000
+amr.n_cell           = 32  32  100
+geometry.is_periodic = 1 1 0
+amr.max_grid_size_x  = 16
+amr.max_grid_size_y  = 16
+amr.max_grid_size_z  = 100
+
+amr.max_level = 1
+amr.ref_ratio_vect = 2 2 1
+amr.n_error_buf = 0
+amr.blocking_factor = 2
+amr.refine_whole_domain_dir = 2
+sim.tag_indicator_names = city
+sim.city.max_level = 1
+sim.city.in_box_lo = 160.0 160.0
+sim.city.in_box_hi = 480.0 480.0
+
+sim.pinned_dt = 1.0
+sim.substepping_cfl = 1.0
+sim.tally_interval = -1
+sim.v = 0
+amr.v = 0
+
+zlo.type = "sfc_layer"
+zhi.type = "SlipWall"
+sim.most.z0 = 0.1
+sim.most.pot_surf_temp = 300.0
+
+sim.startup_mode = "sounding_file"
+sim.input_profile_file = "sounding_file"
+sim.apply_gravity = true
+sim.transport_coeff_mode = "None"
+sim.large_eddy_model = "StrainEddy"
+sim.Cs = 0.17
+prob.temp_disturb_amp = 0.1
+sim.seed_is_pinned = true
+
+sim.apply_coriolis = true
+sim.geo_latitude = 40.0
+sim.boundary_layer_forcing = "BalancedWind"
+sim.boundary_layer_geo_wind = 5.0 0.0 0.0
+
+begin_datetime = "2024-08-05 15:00:00"
+sim.radiation_ref_latitude = 40.0
+sim.radiation_ref_longitude = -100.0
+
+sim.radiation_model = "BiStream"
+sim.water_skin_temp = 300.0
+sim.radiativetransfer.optical_depth_per_layer    = 0.002
+sim.radiativetransfer.longwave_depth_per_layer = 0.032
+sim.radiativetransfer.diagnostic_enable = true
+sim.radiativetransfer.diagnostic_csv_enable = true
+sim.radiativetransfer.diagnostic_stdout_enable = false
+sim.radiativetransfer.diagnostic_callsite_mode = pre_only
+sim.radiativetransfer.diagnostic_file = "radiation_diag.csv"
+
+sim.radiativetransfer.ebal_prognostic_enable = true
+sim.radiativetransfer.ebal_use_radiation_fluxes = true
+sim.radiativetransfer.ebal_turbulent_flux_source = sfc_layer
+sim.radiativetransfer.ebal_surface_layer_uses_skin = true
+sim.radiativetransfer.surface_albedo_shortwave = 0.21
+sim.radiativetransfer.surface_emissivity_longwave = 0.994
+sim.radiativetransfer.ebal_t_deep_default = 290.0
+sim.radiativetransfer.ebal_surface_heat_capacity = 2.0e5
+
+sim.buildings_repr_type = BodyForcing
+FILE = params_buildings
+sim.immersed_forcing_subcycle = true
+eb2.small_volfrac = 0.005
+sim.immersed_use_most = true
+sim.immersed_z0 = 0.01
+sim.immersed_snap_partial_cells = true
+
+sim.ibebal.enable = true
+sim.ibebal.evolve_temp = true
+sim.ibebal.csv_int = 60
+sim.ibebal.report_path = "ibseb_buildings.csv"
+sim.ibebal.face_dump_prefix = "faces/set"
+sim.ibebal.face_dump_tag_step = true
+sim.ibebal.T_surface_init = 300.0
+sim.ibebal.T_room = 295.0
+sim.ibebal.slab_layer_count = 10
+sim.ibebal.material_path = "materials.csv"
+sim.ibebal.rough_wall = 0.01
+sim.ibebal.rough_wall_heat = 0.001
+sim.ibebal.view_az_bins = 16
+sim.ibebal.view_el_bins = 8
+sim.ibebal.stab_corr_on = true
+sim.ibebal.w_star_mode = "subgridtke"
+sim.ibebal.mix_depth_mode = "bulk_ri"
+sim.ibebal.solar_mode = "two_stream"
+sim.ibebal.radiativetransfer = "two_stream"
+
+sim.check_file = chk
+sim.check_int = -1
+sim.plot_file_1 = plt
+sim.plot_int_1 = -1
+sim.plot_per_1 = 1800.0
+sim.plot_vars_1 = pottemp temp x_velocity y_velocity z_velocity terrain_IB_mask ibebal_nfaces ibebal_tskin ibseb_sw_abs ibseb_shadow ibebal_H
+sim.snap2d_prefix_1 = plt2d
+sim.plot2d_per_1 = 600.0
+sim.plot2d_vars_1 = ebal_t_sfc ebal_hfx sensible_heat_flux temp_surf ebal_sw_net ibseb_ground_shadow

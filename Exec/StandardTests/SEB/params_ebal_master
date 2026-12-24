@@ -1,0 +1,56 @@
+sim.radiation_model = "BiStream"
+
+sim.radiativetransfer.ebal_enable              = false
+sim.radiativetransfer.ebal_use_radiation_fluxes = false
+sim.radiativetransfer.ebal_shortwave_flux_default     = 0.0
+sim.radiativetransfer.ebal_longwave_flux_default     = 0.0
+sim.radiativetransfer.ebal_ground_flux_default      = 0.0
+
+sim.radiativetransfer.ebal_turbulent_flux_source = sfc_layer
+sim.radiativetransfer.ebal_sensible_default         = 0.0
+sim.radiativetransfer.ebal_latent_default          = 0.0
+
+sim.radiativetransfer.ebal_diagnostic_enable   = false
+sim.radiativetransfer.ebal_prognostic_enable   = false
+sim.water_skin_temp                         = 300.0
+sim.radiativetransfer.ebal_t_deep_default      = 300.0
+sim.radiativetransfer.ebal_surface_heat_capacity = 2.0e4
+sim.radiativetransfer.ebal_restore_timescale_s = 86400.0
+sim.radiativetransfer.ebal_q_surface_default       = 0.0
+sim.radiativetransfer.ebal_q_deep_default      = 0.0
+sim.radiativetransfer.ebal_moisture_layer_depth_m = 0.1
+sim.radiativetransfer.ebal_moisture_restore_timescale_s = 86400.0
+sim.radiativetransfer.ebal_prognostic_t_min_k  = 200.0
+sim.radiativetransfer.ebal_prognostic_t_max_k  = 340.0
+sim.radiativetransfer.ebal_prognostic_q_min    = 0.0
+sim.radiativetransfer.ebal_prognostic_q_max    = 1.0
+
+sim.radiativetransfer.surface_albedo_shortwave       = 0.3
+sim.radiativetransfer.surface_albedo_shortwave_diffuse = -1.0
+sim.radiativetransfer.surface_emissivity_longwave   = 0.99
+
+sim.radiativetransfer.ebal_surface_layer_uses_skin = false
+sim.radiativetransfer.ebal_init_t_deep_from_file = false
+sim.radiativetransfer.ebal_init_skin_from_file = false
+sim.radiativetransfer.ebal_init_soil_moisture_from_file = false
+sim.radiativetransfer.ebal_albedo_from_file = false
+sim.radiativetransfer.ebal_emissivity_from_file = false
+sim.radiativetransfer.ebal_surface_layer_uses_moisture = false
+
+zlo.type           = "sfc_layer"
+sim.most.z0        = 0.1
+sim.most.pot_surf_temp = 300.0
+sim.most.surf_q_value = 0.010
+
+sim.radiativetransfer.ebal_soil_moisture_wilting  = 0.066
+sim.radiativetransfer.ebal_soil_moisture_field_capacity    = 0.329
+sim.radiativetransfer.ebal_soil_type           = 0
+
+sim.radiativetransfer.ebal_vegetation_type     = 0
+sim.radiativetransfer.ebal_vegetation_fraction = 1.0
+sim.radiativetransfer.ebal_leaf_area_index     = 2.0
+
+sim.plot2d_vars_1 = ebal_t_sfc ebal_q_sfc ebal_hfx ebal_lh temp_surf surface_moisture sensible_heat_flux latent_heat_flux
+sim.radiativetransfer.diagnostic_enable     = true
+sim.radiativetransfer.diagnostic_csv_enable = true
+sim.radiativetransfer.diagnostic_file       = "radiation_diag.dat"

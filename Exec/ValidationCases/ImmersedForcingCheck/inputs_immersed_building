@@ -1,0 +1,61 @@
+stop_time = 1800
+
+amrex.fpe_trap_invalid = 1
+
+fabarray.mfiter_tile_size = 1024 1024 1024
+    
+geometry.prob_extent =  640     640    640
+amr.n_cell           =  128     128    128
+
+geometry.is_periodic = 1 1 0
+
+zlo.type = "NoSlipWall"
+zhi.type = "SlipWall"
+
+sim.pinned_dt           = 0.125
+sim.substepping_cfl    = 0.5
+
+sim.tally_interval   = 1
+sim.v              = 1
+amr.v              = 1
+
+amr.max_level       = 0
+
+sim.data_log    = surf_hist.dat mean_profiles.dat covar_profiles.dat sfs_profiles.dat
+sim.profile_int = 60
+sim.use_cell_center_profiles = false
+
+sim.check_file      = chk
+sim.check_int       = -1
+
+sim.plot_file_1     = plt
+sim.plot_int_1      = 60
+sim.plot_vars_1     = z_phys_mf density terrain_IB_mask rhoadv_0 x_velocity y_velocity z_velocity pressure temp pottemp
+
+sim.apply_gravity = true
+
+sim.transport_coeff_mode = "None"
+sim.large_eddy_model        = "StrainEddy"
+sim.Cs              = 0.17
+
+sim.damp_x_velocity = true
+sim.damp_y_velocity = true
+sim.damp_z_velocity = true
+sim.damp_temperature = true
+prob.damp_strength = 0.2
+prob.zdamp_len = 300.
+
+sim.startup_mode           = "sounding_file"
+sim.input_profile_file = "sounding_profile_convective_bl"
+
+sim.buildings_repr_type = BodyForcing
+sim.buildings_file_name = tower_5m_128x128.txt
+sim.immersed_forcing_subcycle = true
+eb2.small_volfrac = 0.005
+
+sim.apply_coriolis = true
+sim.geo_latitude = 40.0
+sim.rotational_time_period = 86400.0
+
+sim.boundary_layer_forcing = "BalancedWind"
+sim.boundary_layer_geo_wind = 8.0 0.0 0.0

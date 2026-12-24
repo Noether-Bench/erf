@@ -1,0 +1,5 @@
+CEXE_headers += AtmSim_RefineRule.H
+
+CEXE_sources += ATMSIM_RefineBox.cpp
+CEXE_sources += ATMSIM_RefineHurricane.cpp
+CEXE_sources += ATMSIM_RefinementFlags.cpp

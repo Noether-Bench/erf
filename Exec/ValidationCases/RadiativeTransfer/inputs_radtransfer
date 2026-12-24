@@ -1,0 +1,65 @@
+sim.case_tag = "RadiativeTransfer Test"
+
+max_step  = 100
+stop_time = 100.0
+
+fabarray.mfiter_tile_size = 1024 1024 1024
+
+geometry.prob_lo     =      0.   0.     0.
+geometry.prob_hi     =  15000. 400. 50000.
+amr.n_cell           =     42    4     42
+
+geometry.is_periodic = 1 1 0
+zlo.type = "SlipWall"
+zhi.type = "SlipWall"
+
+sim.pinned_dt       = 1.0
+sim.pinned_fast_dt  = 0.25
+
+sim.tally_interval   = 1
+sim.v              = 1
+amr.v              = 1
+
+amr.max_level       = 0
+
+sim.check_file      = chk
+sim.check_int       = 10000
+
+sim.plot_file_1     = plt
+sim.plot_int_1      = 1
+sim.plot_vars_1     = density masstheta rhoQ1 rhoQ2 x_velocity y_velocity z_velocity pressure pottemp temp qv qc
+
+sim.apply_gravity     = true
+sim.apply_coriolis    = false
+sim.humidity_treatment  = "SaturationAdjust"
+sim.transport_coeff_mode = "Constant"
+sim.shear_viscosity = 0.0
+sim.thermal_diffusivity = 0.0
+sim.scalar_diffusivity = 0.0
+sim.startup_mode = "sounding_file"
+sim.input_profile_file = "sounding_profile_moist"
+sim.sounding_profile_type = Parametric
+    
+begin_datetime             = "2010-01-01 18:00:00"
+sim.radiation_model        = "CORRELATED_K"
+sim.rad.datalog            = "radiativetransfer"
+sim.profile_rad_int        = 1
+sim.rad_freq_in_steps      = 1
+sim.rad_do_subcol_sampling = true
+sim.rad_write_fluxes       = false
+sim.orbit_year       = 2010
+sim.radiation_ref_latitude           =  40.0
+sim.radiation_ref_longitude           = -99.0
+sim.water_skin_temp              = 305.0
+sim.co2vmr                 = 0.00036
+sim.o3vmr                  = 3.0e-8 3.0e-8 3.0e-8 3.0e-8 3.0e-8 3.0e-8 3.0e-8 3.0e-8 3.0e-8 3.0e-8 3.0e-8 3.0e-8 3.0e-8 3.0e-8 4.0e-8 4.25e-8 4.5e-8 4.9e-8 5.4e-8 6.0e-8 6.9e-8 8.0e-8 9.25e-8 1.07e-7 1.25e-7 1.63e-7 2.7e-7 5.4e-7 1.0e-6 1.7e-6 2.6e-6 4.0e-6 5.75e-6 7.5e-6 9.0e-6 9.6e-6 9.34e-6 7.83e-6 5.4e-6 3.3e-6 1.9e-6 9.1e-7 
+sim.n2ovmr                 = 3.2e-7
+sim.covmr                  = 1.5e-7
+sim.ch4vmr                 = 1.7e-6
+sim.o2vmr                  = 0.209
+sim.n2vmr                  = 0.7906 
+sim.rrtmgp_file_path       = .
+sim.rrtmgp_coeffs_sw       = correlated_k-gas-sw-g112.nc 
+sim.rrtmgp_coeffs_lw       = correlated_k-gas-lw-g128.nc 
+sim.rrtmgp_cloud_optics_sw = correlated_k-condensevapor-optics-coeffs-sw.nc
+sim.rrtmgp_cloud_optics_lw = correlated_k-condensevapor-optics-coeffs-lw.nc

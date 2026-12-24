@@ -1,0 +1,30 @@
+CEXE_sources += ATMSIM_StableDt.cpp
+CEXE_sources += ATMSIM_LevelStep.cpp
+CEXE_sources += ATMSIM_LevelSubcycle.cpp
+CEXE_sources += ATMSIM_DynamicsStep.cpp
+CEXE_sources += ATMSIM_PhysicsStep.cpp
+CEXE_sources += ATMSIM_RadiativeHeatingStep.cpp
+CEXE_sources += ATMSIM_FastTermSetup.cpp
+CEXE_sources += ATMSIM_StressTerms.cpp
+CEXE_sources += ATMSIM_ImplicitFluxRegisters.cpp
+CEXE_sources += ATMSIM_StageTendencies.cpp
+CEXE_sources += ATMSIM_StageUpdate.cpp
+CEXE_sources += ATMSIM_AcousticFlat.cpp
+CEXE_sources += ATMSIM_InterfaceHistory.cpp
+CEXE_sources += ATMSIM_AcousticTerrain.cpp
+CEXE_sources += ATMSIM_AcousticMovingTerrain.cpp
+
+CEXE_headers += ATMSIM_ImplicitPre.H
+CEXE_headers += ATMSIM_ImplicitPost.H
+CEXE_headers += ATMSIM_ScalarLimitPost.H
+
+CEXE_headers += ATMSIM_StageSlowFns.H
+CEXE_headers += ATMSIM_StageFastFns.H
+CEXE_headers += ATMSIM_Integrator_fast_headers.H
+CEXE_headers += ATMSIM_Integrator_slow_headers.H
+CEXE_headers += ATMSIM_StageHelpers.H
+CEXE_headers += ATMSIM_FixedDtCFLLimit.H
+CEXE_headers += ATMSIM_CoarseFineZInterfaces.H
+CEXE_headers += AtmSim_BetaSStabilityLimit.H
+
+CEXE_headers += ATMSIM_MultirateStepper.H

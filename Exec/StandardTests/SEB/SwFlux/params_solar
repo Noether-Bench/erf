@@ -1,0 +1,9 @@
+FILE = params_base
+
+sim.ibebal.solar_mode = "solar"
+sim.ibebal.site_latitude_deg = 40.0
+sim.ibebal.site_east_deg = -105.0
+sim.ibebal.start_year_day = 172
+sim.ibebal.utc_start_s = 68400.0
+sim.ibebal.report_path = "ibseb_solar.csv"
+sim.ibebal.face_dump_prefix = "faces_solar"

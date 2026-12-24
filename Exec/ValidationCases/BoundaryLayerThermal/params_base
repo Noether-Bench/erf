@@ -1,0 +1,54 @@
+geometry.prob_lo     =   0.0   0.0   0.0
+geometry.prob_hi     = 320.0 320.0 116.00666947929889
+amr.n_cell           =  16    16    12
+geometry.is_periodic =   1     1     0
+amr.max_level        = 0
+fabarray.mfiter_tile_size = 1024 1024 1024
+amrex.fpe_trap_invalid = 1
+
+sim.terrain_mode          = StaticConforming
+sim.initial_dz            = 4.0
+sim.grid_expansion_ratio = 1.15
+
+zlo.type = "sfc_layer"
+zhi.type = "SlipWall"
+sim.sfc_layer.flux_method = "bulk_transfer"
+sim.most.Cd             = 0.002
+sim.most.Cq             = 0.0
+sim.most.surf_theta_value      = 300.0
+sim.most.surf_q_value     = 0.0
+sim.most.boundary_temp_flux = 0.24
+
+sim.transport_coeff_mode   = "ThermalDiffusivity"
+sim.shear_viscosity = 0.0
+sim.thermal_diffusivity           = 0.0
+sim.scalar_diffusivity           = 0.0
+sim.large_eddy_model          = "None"
+
+sim.case_tag   = "ABL"
+sim.startup_mode   = "ThetaUniform"
+sim.apply_gravity = true
+prob.ref_density = 1.0
+prob.T_0   = 300.0
+prob.U_0   = 0.0
+prob.V_0   = 0.0
+prob.A_0   = 0.0
+
+prob.bubble_center_x = 160.0
+prob.bubble_center_y = 150.0
+prob.bubble_center_z = 30.0
+prob.bubble_radius_x = 80.0
+prob.bubble_radius_y = 60.0
+prob.bubble_radius_z = 20.0
+
+sim.pinned_dt = 0.05
+max_step     = 10
+stop_time    = 1000.0
+
+sim.v = 1
+amr.v = 0
+sim.tally_interval = -1
+sim.check_int    = -1
+sim.plot_file_1  = plt
+sim.plot_int_1   = 10
+sim.plot_vars_1  = density pottemp dens_hse pert_pres z_phys_mf

@@ -1,0 +1,65 @@
+sim.case_tag = "Flow over Witch of Agnesi hill"
+
+stop_time = 18000.
+
+amrex.fpe_trap_invalid = 0
+
+fabarray.mfiter_tile_size = 1024 1024 1024
+
+geometry.prob_lo     = -72000. 0.     0. 
+geometry.prob_hi     =  72000. 1. 30000.
+amr.n_cell           =   720  1   150
+
+geometry.is_periodic = 0 1 0
+
+xlo.type = "Inflow"
+xhi.type = "Outflow"
+
+xlo.velocity = 10. 0. 0.
+    
+zlo.type = "SlipWall"
+zhi.type = "Outflow"
+
+sim.pinned_dt           = 1.0
+sim.substepping_cfl    = 0.5
+
+sim.tally_interval   = 1
+sim.v              = 1
+amr.v              = 1
+
+amr.max_level       = 0
+
+sim.check_file      = chk
+sim.check_int       = 6000
+
+sim.plot_file_1     = plt
+sim.plot_int_1      = 600
+sim.plot_vars_1     = density x_velocity y_velocity z_velocity pressure pottemp pert_pres pert_dens
+
+sim.apply_gravity = true
+sim.apply_coriolis = false
+
+sim.transport_coeff_mode = "None"
+sim.large_eddy_model = "None"
+
+sim.damp_z_velocity = true
+sim.rayleigh_zlen = 6000.0
+sim.damp_rate = 0.008
+
+sim.sponge_mode = "sponge_file"
+sim.input_relax_file = "sponge_bell_hill.txt"
+sim.sponge_damping_coeff = 0.008
+sim.use_xlo_damping = true
+sim.use_xhi_damping = true
+sim.xlo_zone_edge   = 6000.0
+sim.x_high_sponge_start = 6000.0
+
+sim.startup_mode = "sounding_file"
+sim.sounding_profile_type = Parametric
+
+sim.terrain_mode = StaticConforming
+sim.smooth_flag = 2
+
+prob.terrain_kind = "WoA"
+prob.hmax                = 1.0
+prob.L                   = 1000.0

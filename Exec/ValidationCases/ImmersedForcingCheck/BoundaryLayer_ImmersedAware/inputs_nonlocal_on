@@ -1,0 +1,5 @@
+FILE = params_base
+
+sim.pbl_scheme = "YSU"
+sim.pbl_immersed_aware = true
+sim.plot_file_1 = plt_ysunew_on

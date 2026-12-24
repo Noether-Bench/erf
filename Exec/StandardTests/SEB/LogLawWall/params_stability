@@ -1,0 +1,8 @@
+FILE = params_base
+
+sim.ibebal.stab_corr_on = true
+sim.ibebal.w_star_mode = "subgridtke"
+sim.ibebal.mix_depth_mode = "fixed"
+sim.ibebal.z_i = 1000.0
+sim.ibebal.report_path = "ibseb_stability.csv"
+sim.ibebal.face_dump_prefix = "faces_stability"

@@ -1,0 +1,61 @@
+sim.case_tag = "Turbulent Inflow"
+
+stop_time = 180.0
+
+sim.compressibility_mode = BaseDensityWeighted
+amrex.fpe_trap_invalid = 1
+fabarray.mfiter_tile_size = 1024 1024 1024
+
+geometry.prob_extent =  20     5     10
+amr.n_cell           =  64    16     32
+
+geometry.is_periodic = 0 1 0
+
+xlo.type = "Inflow"
+xhi.type = "Outflow"
+zhi.type = "SlipWall"
+
+zlo.type = "sfc_layer"
+sim.sfc_layer.flux_method = "user_spec"
+sim.most.ustar  = 0.0395
+sim.most.temp_star  = 0.
+sim.most.moist_star  = 0.
+
+xlo.dirichlet_data_path = "input_ReTau395Ana_inflow.txt"
+xlo.pottemp   = 300.0
+
+sim.cfl = 0.5
+
+sim.seed_is_pinned  = 1
+
+sim.tally_interval   = 0
+sim.disturb_interval  = 1
+sim.v              = 0
+amr.v              = 0
+
+amr.max_level       = 0
+
+sim.plot_file_1     = plt
+sim.plot_per_1      = 0.1
+sim.plot_vars_1     = density rhoadv_0 x_velocity y_velocity z_velocity pressure temp pottemp
+
+sim.transport_coeff_mode = "None"
+sim.large_eddy_model        = "StrainEddy"
+sim.Cs              = 0.1
+sim.apply_gravity     = true
+sim.buoyancy_formulation   = 2
+
+sim.perturbation_type = "source"
+sim.perturbation_direction = 1 0 0 0 0 0
+sim.perturbation_layers = 3
+sim.perturbation_offset = 5
+
+sim.perturbation_box_dims =  8 8 4
+sim.perturbation_nondimensional = 0.1
+sim.perturbation_T_infinity = 300.0
+
+sim.startup_mode = "sounding_file"
+sim.input_profile_file = "input_ReTau395Ana_sounding.txt"
+
+prob.ref_density = 1.0
+prob.T_0 = 300.0

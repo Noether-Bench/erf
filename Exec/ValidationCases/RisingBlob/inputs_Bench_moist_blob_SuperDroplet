@@ -1,0 +1,75 @@
+sim.case_tag = "RisingBlob"
+
+sim.startup_mode = MoistHydrostatic
+
+max_step  = 2000
+stop_time = 3600.0
+
+amrex.fpe_trap_invalid = 1
+
+fabarray.mfiter_tile_size = 1024 1024 1024
+
+geometry.prob_extent = 20000.0 400.0  10000.0
+amr.n_cell           = 200     4      100
+geometry.is_periodic = 0 1 0
+xlo.type = "SlipWall"
+xhi.type = "SlipWall"
+zlo.type = "SlipWall"
+zhi.type = "SlipWall"
+
+sim.pinned_dt = 0.5
+sim.pinned_mri_dt_ratio = 4
+
+sim.tally_interval   = 1
+sim.v              = 1
+amr.v              = 1
+
+amr.max_level       = 0
+
+sim.check_file      = chk
+sim.check_int       = -1
+
+sim.plot_file_1     = plt
+sim.plot_int_1      = 100
+sim.plot_vars_1     = density masstheta rhoQ1 rhoQ2 rhoadv_0 x_velocity y_velocity z_velocity pressure pottemp scalar temp pres_hse dens_hse pert_pres pert_dens equiv_theta qt qv qc qrain rain_precip_sum accum_NaCl
+particles.disable_plt = true
+
+sim.apply_gravity          = true
+sim.apply_coriolis         = false
+
+sim.dynamics_horizontal_scheme    = "Upwind_Order3"
+sim.dynamics_vertical_scheme     = "Upwind_Order3"
+sim.dry_scalar_horizontal_scheme   = "Upwind_Order3"
+sim.dry_scalar_vertical_scheme    = "Upwind_Order3"
+sim.moist_scalar_horizontal_scheme = "Upwind_Order3"
+sim.moist_scalar_vertical_scheme  = "Upwind_Order3"
+
+sim.large_eddy_model        = "None"
+sim.pbl_scheme        = "None"
+sim.humidity_treatment  = "LagrangianDroplets"
+
+sim.transport_coeff_mode  = "ThermalDiffusivity"
+sim.transport_ref_density       = 1.0
+sim.thermal_diffusivity          = 0.0
+sim.scalar_diffusivity          = 0.0
+
+super_droplets_moisture.distribution_type = "uniform"
+super_droplets_moisture.diagnostics_interval = 100
+super_droplets_moisture.coalescence_kernel = "efficiency_collision_kernel"
+super_droplets_moisture.aerosols = NaCl
+super_droplets_moisture.initial_aerosol_distribution_type_NaCl = "mass_decay"
+super_droplets_moisture.initial_aerosol_min_mass_NaCl = 1.0e-22
+super_droplets_moisture.initial_aerosol_mean_mass_NaCl = 1.0e-19
+super_droplets_moisture.initial_number_density = 1.0e7
+super_droplets_moisture.initial_particles_per_cell = 256
+
+prob.x_c    = 10000.0
+prob.z_c    =  2000.0
+prob.x_r    =  2000.0
+prob.z_r    =  2000.0
+prob.T_0    =   300.0
+
+prob.use_moist_bubble = true
+prob.bubble_theta_peak  = 2.0
+prob.total_water_init     = 0.02
+prob.equiv_theta = 320.0

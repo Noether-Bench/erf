@@ -1,0 +1,53 @@
+max_step = 999999
+stop_time = 270.0
+
+amrex.fpe_trap_invalid = 1
+fabarray.mfiter_tile_size = 1024 1024 1024
+
+geometry.prob_lo     =  0.   0.   0.
+geometry.prob_hi     =  100. 100. 100.
+amr.n_cell           =  4    4    4
+geometry.is_periodic =  1 1 1
+
+sim.case_tag = "RisingBlob"
+
+sim.pinned_dt = 1.0
+sim.stepping_scheme = "RK3_NoSubcycle"
+
+sim.startup_mode = "uniform"
+
+sim.tally_interval = 1
+sim.v            = 1
+amr.v            = 1
+amr.max_level    = 0
+
+sim.check_file = chk
+sim.check_int  = -1
+sim.plot_file_1 = plt
+sim.plot_int_1  = -1
+sim.plot_vars_1 = density
+
+sim.apply_gravity = false
+
+sim.humidity_treatment = "LagrangianDroplets"
+
+super_droplets_moisture.initial_distribution_type = "uniform"
+super_droplets_moisture.diagnostics_interval = 90
+super_droplets_moisture.include_phase_change   = false
+super_droplets_moisture.advect_with_flow       = false
+super_droplets_moisture.gravity_transport_enabled    = false
+super_droplets_moisture.include_coalescence     = true
+super_droplets_moisture.use_brownian_kernel = false
+super_droplets_moisture.coalescence_bin_size    = 4 4 4
+super_droplets_moisture.multiplicity_type       = "constant"
+
+super_droplets_moisture.aerosols = NaCl
+super_droplets_moisture.initial_aerosol_distribution_type_NaCl = "mass_fixed"
+super_droplets_moisture.initial_aerosol_mean_mass_NaCl = 1.0e-22
+
+super_droplets_moisture.initial_species_distribution_type_ice = "mass_decay"
+super_droplets_moisture.initial_species_mean_mass_ice = 1.19047619e-9
+super_droplets_moisture.ice_apparent_density = 100.0
+
+super_droplets_moisture.initial_number_density   = 8.4e5
+super_droplets_moisture.initial_particles_per_cell = 128

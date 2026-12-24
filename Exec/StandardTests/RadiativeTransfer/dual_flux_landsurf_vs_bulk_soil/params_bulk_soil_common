@@ -1,0 +1,17 @@
+FILE = params_common
+
+sim.radiativetransfer.ebal_prognostic_enable = true
+sim.radiativetransfer.ebal_use_radiation_fluxes = true
+sim.radiativetransfer.ebal_turbulent_flux_source = sfc_layer
+sim.radiativetransfer.ebal_surface_layer_uses_skin = true
+sim.radiativetransfer.ebal_t_deep_default = 290.0
+sim.radiativetransfer.diagnostic_file = "radiation_diag_force_restore.csv"
+
+sim.radiativetransfer.ebal_surface_layer_uses_moisture = true
+sim.radiativetransfer.ebal_soil_type = 8
+sim.radiativetransfer.ebal_moisture_layer_depth_m = 0.1
+
+sim.most.pot_surf_temp = 300.0
+sim.most.surf_q_value = 0.014
+
+sim.plot2d_vars_1 = ebal_t_sfc ebal_q_sfc ebal_hfx ebal_lh sensible_heat_flux latent_heat_flux temp_surf surface_moisture bl_height

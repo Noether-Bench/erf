@@ -1,0 +1,4 @@
+FILE = params_base
+
+max_step = 4
+sim.ibebal.report_path = "ibseb_straight.csv"

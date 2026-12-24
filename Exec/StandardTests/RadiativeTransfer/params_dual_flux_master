@@ -1,0 +1,107 @@
+sim.radiation_model = "BiStream"
+
+sim.radiativetransfer.shortwave_enabled              = true
+sim.radiativetransfer.longwave_enabled              = true
+sim.radiativetransfer.optical_depth_per_layer           = 0.05
+sim.radiativetransfer.longwave_depth_per_layer        = 1.0
+sim.fixed_zenith_cosine          = 0.7071067811865476
+sim.fixed_solar_constant      = 1361.0
+sim.radiativetransfer.optical_depth_model               = "layered_tau"
+sim.radiativetransfer.shortwave_dry_absorb             = 4.0e-6
+sim.radiativetransfer.shortwave_dry_scatter            = 3.0e-6
+sim.radiativetransfer.shortwave_vapor_absorb           = 4.0e-3
+sim.radiativetransfer.shortwave_cloud_extinct           = 150.0
+sim.radiativetransfer.shortwave_cloud_scatter_ratio          = 0.9999
+sim.radiativetransfer.shortwave_cloud_asymmetry              = 0.85
+sim.radiativetransfer.longwave_mass_absorb_enable = false
+sim.radiativetransfer.longwave_dry_absorb             = 1.0e-4
+sim.radiativetransfer.longwave_vapor_absorb           = 0.1
+sim.radiativetransfer.longwave_cloud_absorb           = 158.0
+sim.radiativetransfer.surface_albedo_shortwave       = 0.3
+sim.radiativetransfer.surface_albedo_shortwave_diffuse = -1.0
+sim.radiativetransfer.surface_emissivity_longwave   = 0.99
+sim.water_skin_temp                         = 300.0
+
+sim.radiativetransfer.v                         = 0
+sim.radiativetransfer.diagnostic_file                 = "radiation_diag.dat"
+sim.radiativetransfer.diagnostic_enable               = false
+sim.radiativetransfer.diagnostic_stdout_enable        = true
+sim.radiativetransfer.diagnostic_tagged_enable        = true
+sim.radiativetransfer.diagnostic_regtest_line_enable  = true
+sim.radiativetransfer.diagnostic_csv_enable           = true
+sim.radiativetransfer.diagnostic_callsite_mode        = "both"
+sim.radiativetransfer.diagnostic_dedup_tolerance            = 1.0e-12
+
+sim.radiativetransfer.optical_depth_profile_type       = "constant"
+sim.radiativetransfer.cloud_floor_height_m    = 500.0
+sim.radiativetransfer.cloud_ceiling_height_m     = 1000.0
+sim.radiativetransfer.cloud_optical_depth_per_layer    = 0.5
+sim.radiativetransfer.cloud_coverage         = 0.0
+
+sim.radiativetransfer.scatter_ratio       = 0.0
+sim.radiativetransfer.phase_asymmetry               = 0.0
+sim.radiativetransfer.cloud_scatter_ratio = 0.0
+sim.radiativetransfer.cloud_phase_asymmetry         = 0.0
+
+sim.radiativetransfer.shortwave_depth_dynamic_enable = false
+sim.radiativetransfer.longwave_depth_dynamic_enable = false
+sim.radiativetransfer.shortwave_depth_vapor_coef       = 0.0
+sim.radiativetransfer.shortwave_depth_cloud_water_coef       = 0.0
+sim.radiativetransfer.longwave_depth_vapor_coef       = 0.0
+sim.radiativetransfer.longwave_depth_cloud_water_coef       = 0.0
+
+sim.radiativetransfer.cloud_coverage_prognostic_enable   = false
+sim.radiativetransfer.cloud_coverage_humidity_min        = 0.0
+sim.radiativetransfer.cloud_coverage_humidity_max        = 1.0
+sim.radiativetransfer.cloud_coverage_water_scale      = 1.0e-3
+
+sim.radiativetransfer.aerosol_active         = false
+sim.radiativetransfer.aerosol_shape_type   = "constant"
+sim.radiativetransfer.aerosol_optical_depth_per_layer  = 0.0
+sim.radiativetransfer.aerosol_optical_depth_surface    = 0.0
+sim.radiativetransfer.aerosol_decay_length_m = 2000.0
+
+sim.radiation_ref_latitude                            = 39.809860
+sim.radiation_ref_longitude                            = -98.555183
+sim.orbit_year                        = -9999
+sim.orbit_eccentricity                = -9999.0
+sim.orbit_axial_tilt                   = -9999.0
+sim.orbit_perihelion_angle                       = -9999.0
+
+sim.radiativetransfer.ebal_enable            = false
+sim.radiativetransfer.ebal_use_radiation_fluxes = false
+sim.radiativetransfer.ebal_shortwave_flux_default   = 0.0
+sim.radiativetransfer.ebal_longwave_flux_default   = 0.0
+sim.radiativetransfer.ebal_turbulent_flux_source = sfc_layer
+sim.radiativetransfer.ebal_surface_layer_uses_skin = false
+sim.radiativetransfer.ebal_init_t_deep_from_file = false
+sim.radiativetransfer.ebal_init_skin_from_file = false
+sim.radiativetransfer.ebal_init_soil_moisture_from_file = false
+sim.radiativetransfer.ebal_albedo_from_file = false
+sim.radiativetransfer.ebal_emissivity_from_file = false
+sim.radiativetransfer.ebal_surface_layer_uses_moisture = false
+sim.radiativetransfer.ebal_soil_moisture_wilting  = 0.066
+sim.radiativetransfer.ebal_soil_moisture_field_capacity    = 0.329
+sim.radiativetransfer.ebal_soil_type           = 0
+sim.radiativetransfer.ebal_vegetation_type     = 0
+sim.radiativetransfer.ebal_vegetation_fraction = 1.0
+sim.radiativetransfer.ebal_leaf_area_index     = 2.0
+sim.radiativetransfer.ebal_sensible_default       = 0.0
+sim.radiativetransfer.ebal_latent_default        = 0.0
+sim.radiativetransfer.ebal_ground_flux_default    = 0.0
+sim.radiativetransfer.ebal_q_surface_default     = 0.0
+sim.radiativetransfer.ebal_t_deep_default    = 300.0
+sim.radiativetransfer.ebal_q_deep_default    = 0.0
+
+sim.radiativetransfer.ebal_diagnostic_enable = false
+
+sim.radiativetransfer.ebal_prognostic_enable             = false
+sim.radiativetransfer.ebal_surface_heat_capacity         = 2.0e4
+sim.radiativetransfer.ebal_restore_timescale_s           = 86400.0
+sim.radiativetransfer.ebal_moisture_layer_depth_m        = 0.1
+sim.radiativetransfer.ebal_moisture_restore_timescale_s  = 86400.0
+sim.radiativetransfer.ebal_prognostic_t_min_k            = 200.0
+sim.radiativetransfer.ebal_prognostic_t_max_k            = 340.0
+sim.radiativetransfer.ebal_prognostic_q_min              = 0.0
+sim.radiativetransfer.ebal_prognostic_q_max              = 1.0
+

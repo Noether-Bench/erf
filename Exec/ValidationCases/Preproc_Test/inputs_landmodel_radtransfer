@@ -1,0 +1,108 @@
+max_step = 1
+
+sim.case_tag        = WPS
+prob.PERT_ENERGY            = 0.4
+prob.kin_energy_decay_height = 1000.
+prob.kin_energy_decay_order  = 3
+
+begin_datetime = "2024-08-05 00:00:00"
+end_datetime  = "2024-08-10 00:00:00"
+
+geometry.prob_extent = 2500000.0 2500000.0 10000.0
+amr.n_cell           = 100 100 79
+
+geometry.is_periodic = 0 0 0
+
+amr.max_level      = 0
+
+xlo.type = "Outflow"
+xhi.type = "Outflow"
+
+ylo.type = "Outflow"
+yhi.type = "Outflow"
+
+zlo.type = "sfc_layer"
+zhi.type = "Slipwall"
+
+sim.most.z0   = 0.1
+sim.most.ref_height = 10.0
+sim.most.average_policy = 1
+sim.most.radius = 0
+
+sim.dynamics_horizontal_scheme  = Upwind_Quintic
+sim.dynamics_vertical_scheme   = Upwind_Order3
+
+sim.dry_scalar_horizontal_scheme = NONOSCIL5
+sim.dry_scalar_vertical_scheme  = NONOSCIL5
+
+sim.pinned_dt = 5.0
+sim.pinned_mri_dt_ratio = 6
+
+sim.use_file_driven_bcs   = true
+sim.forcing_width     = 5
+sim.startup_mode      = "MESOInput"
+sim.nc_init_file_0 = "mesoinput_d01"
+sim.lateral_bdy_path    = "mesobdy_d01"
+
+sim.terrain_scheme  = limited4
+sim.smooth_flag        = 1
+sim.use_meso_bdy_density      = true
+sim.boundary_moisture_nudge_kind     = 1
+sim.boundary_nudge_weight         = 10.0
+
+sim.humidity_treatment = MoistVaporOnly
+sim.buoyancy_formulation  = 1
+
+sim.large_eddy_model = "PlanarSmagorinsky"
+sim.Cs       = 0.1
+
+sim.pbl_scheme = "TWOHALF"
+
+sim.land_surface_model = "MULTIPHYS"
+
+sim.terrain_mode = StaticConforming
+
+sim.implicit_before_subcycle     = true
+sim.implicit_thermal_mixing  = true
+sim.implicit_moisture_mixing = true
+sim.implicit_momentum_mixing = true
+sim.vert_implicit_factor           = 1. 1. 0.
+
+sim.apply_coriolis      = true
+sim.coriolis_var_on = true
+sim.coriolis_three_d       = true
+
+sim.damping_method = AcousticImplicit
+sim.damp_z_velocity   = true
+sim.rayleigh_zlen    = 5000.0
+sim.damp_rate = 0.2
+
+sim.radiation_model        = "CORRELATED_K"
+sim.rad_freq_in_steps      = 100
+sim.rad_do_subcol_sampling = true
+sim.rad_write_fluxes       = false
+sim.water_skin_temp              = 290.0
+sim.co2vmr                 = 0.00036
+sim.o3vmr                  = 3.0e-8
+sim.n2ovmr                 = 3.2e-7
+sim.covmr                  = 1.5e-7
+sim.ch4vmr                 = 1.7e-6
+sim.o2vmr                  = 0.209
+sim.n2vmr                  = 0.7906
+sim.rrtmgp_file_path       = .
+sim.rrtmgp_coeffs_sw       = correlated_k-gas-sw-g112.nc
+sim.rrtmgp_coeffs_lw       = correlated_k-gas-lw-g128.nc
+sim.rrtmgp_cloud_optics_sw = correlated_k-condensevapor-optics-coeffs-sw.nc
+sim.rrtmgp_cloud_optics_lw = correlated_k-condensevapor-optics-coeffs-lw.nc
+
+amr.v = 1
+sim.v = 1
+sim.tally_interval = 1
+
+sim.check_file = chk
+sim.check_int  = -1
+
+sim.plot_file_1 = plt
+sim.plot_int_1  = 1
+
+sim.plot_vars_1 = density x_velocity y_velocity z_velocity pottemp temp qv qc z_phys_mf KE Kmh Kmv

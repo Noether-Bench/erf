@@ -1,0 +1,8 @@
+FILE = params_base
+
+sim.input_profile_file = "sounding_profile_capped"
+sim.ibebal.w_star_mode = "subgridtke"
+sim.ibebal.mix_depth_mode = "bulk_ri"
+sim.ibebal.richardson_crit = 0.25
+sim.ibebal.report_path = "ibseb_bulkri.csv"
+sim.ibebal.face_dump_prefix = "faces_bulkri"

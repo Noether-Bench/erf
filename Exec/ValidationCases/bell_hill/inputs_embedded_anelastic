@@ -1,0 +1,81 @@
+sim.case_tag = "Flow over Witch of Agnesi hill" 
+
+sim.startup_mode = HomogeneousDensity
+
+max_step = 16000
+
+amrex.fpe_trap_invalid=1
+amrex.fpe_trap_zero=1
+amrex.fpe_trap_overrange=1
+
+fabarray.mfiter_tile_size = 1024 1024 1024
+
+eb2.geometry = terrain
+eb2.small_volfrac = 1.e-4
+
+geometry.prob_lo     = 0.   0.   0. 
+geometry.prob_hi     = 600.0  24.0  600.
+amr.n_cell           = 200  8  200
+
+geometry.is_periodic = 1 1 0
+
+zlo.type = "SlipWall"
+zhi.type = "SlipWall"
+
+sim.pinned_dt           = 0.01   
+
+sim.tally_interval   = 1
+sim.v              = 1
+amr.v              = 1
+
+amr.max_level = 0
+amr.ref_ratio_vect = 2 2 2
+sim.tag_indicator_names = box1
+sim.box1.max_level = 1
+sim.box1.in_box_lo = 4.  0.
+sim.box1.in_box_hi = 6.  0.4
+sim.coupling_mode  = "Unilateral"
+sim.iface_fill_width = 0
+sim.iface_fill_set_width = 0
+    
+sim.check_file      = chk
+sim.check_int       = -57600
+
+sim.plot_file_1     = plt
+sim.plot_int_1      = 100
+sim.plot_vars_1     = density x_velocity y_velocity z_velocity pressure pottemp pert_pres pert_dens
+
+sim.apply_gravity = true
+sim.apply_coriolis = false
+sim.large_eddy_model = "None"
+
+sim.compressibility_mode = BaseDensityWeighted
+sim.mg_v = 2
+sim.enforce_initial_divergence_free = 1
+
+sim.terrain_mode = "EB"
+sim.dump_eb_surface = TRUE
+sim.smooth_flag = 0
+sim.eb_wall_condition = "NoSlipWall"
+
+sim.transport_coeff_mode   = "Constant"
+sim.shear_viscosity = 60.0
+sim.thermal_diffusivity           = 0.0
+sim.theta_ref_scale = 300.0
+sim.eb_diffusion_restrict_y = true
+
+sim.boundary_layer_forcing = "PressureDriven"
+sim.boundary_layer_pressure_grad = -0.02 0. 0.
+
+sim.damp_z_velocity = true
+sim.rayleigh_zlen = 50.0
+sim.damp_rate = 0.25
+
+prob.terrain_kind = "WoA"
+prob.dir   = 0
+prob.T_0   = 300.0
+prob.U_0   = 0.0
+prob.V_0   = 0.0
+prob.ref_density = 1.16
+prob.hmax  = 100.0
+prob.L     = 100.0

@@ -1,0 +1,25 @@
+CEXE_sources += AtmSimTracers.cpp
+CEXE_sources += AtmSimPCInitializations.cpp
+CEXE_sources += AtmSimPCEvolve.cpp
+CEXE_sources += AtmSimPCUtils.cpp
+CEXE_sources += ATMSIM_DropInitialization.cpp
+CEXE_sources += ATMSIM_SuperDropletPCAddParticles.cpp
+CEXE_sources += ATMSIM_SuperDropletPCAdvection.cpp
+CEXE_sources += ATMSIM_SuperDropletPCBoundaries.cpp
+CEXE_sources += ATMSIM_DropCoalescenceKernels.cpp
+CEXE_sources += ATMSIM_DropPCDiagnostics.cpp
+CEXE_sources += ATMSIM_SuperDropletSetup.cpp
+CEXE_sources += ATMSIM_SuperDropletPhaseExchange.cpp
+CEXE_sources += AtmSim_SuperDropletPCReplenish.cpp
+CEXE_sources += ATMSIM_SuperDropletPCUtils.cpp
+
+CEXE_headers += AtmSim_ParticleRegistry.H
+CEXE_headers += ATMSIMPC.H
+CEXE_headers += AtmSimPCParticleToMesh.H
+CEXE_headers += ATMSIM_DropInitialization.H
+CEXE_headers += ATMSIM_DropMacInterpolate.H
+CEXE_headers += ATMSIM_CloudDropPC.H
+CEXE_headers += ATMSIM_DropPCDefinitions.H
+CEXE_headers += ATMSIM_DropCoalescenceKernels.H
+CEXE_headers += ATMSIM_SuperDropletPhaseExchange.H
+CEXE_headers += AtmSim_SuperDropletPCProcess.H

@@ -1,0 +1,5 @@
+CEXE_headers += AtmSim_RadiationIface.H
+CEXE_headers += AtmSim_OrbCosZenith.H
+CEXE_headers += ATMSIM_RRTMGP_SurfaceTemperature.H
+CEXE_headers += AtmSim_TerrainShading.H ATMSIM_TerrainShadeKernels.H
+CEXE_sources += AtmSim_TerrainShading.cpp

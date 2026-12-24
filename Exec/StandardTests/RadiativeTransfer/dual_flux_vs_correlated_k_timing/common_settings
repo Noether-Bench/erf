@@ -1,0 +1,62 @@
+# Shared configuration for the two-stream / CORRELATED_K timing comparison.
+#
+# Both solvers run from this same block; the only difference between
+# params_dual_flux and params_correlated_k is which solver is selected. Anything
+# that would bias a timing comparison is pinned here:
+#
+#   - identical grid, timestep, step count and snd_profile;
+#   - the same humidity_in model, since CORRELATED_K needs cond_amount and gas
+#     concentrations and running two-stream without it would compare
+#     different physics configurations;
+#   - radiativetransfer called on every slow step for both, so the comparison is
+#     per step and not an artifact of update frequency;
+#   - the same sun and surface temperature, through the inputs the two
+#     solvers share (sim.fixed_zenith_cosine, sim.fixed_solar_constant,
+#     sim.water_skin_temp);
+#   - plotfiles and per-solver diagnostic logs switched off, so file I/O
+#     does not land in the measured region;
+#   - MFIter tiling pinned, so neither solver is measured with a different
+#     box decomposition.
+
+max_step  = 20
+stop_time = 1000.0
+
+fabarray.mfiter_tile_size = 1024 1024 1024
+
+geometry.prob_lo     =      0.   0.     0.
+geometry.prob_hi     =  15000. 400. 50000.
+geometry.is_periodic = 1 1 0
+zlo.type = "SlipWall"
+zhi.type = "SlipWall"
+
+amr.max_level        = 0
+amr.max_grid_size_z  = 1024
+
+sim.pinned_dt       = 1.0
+sim.pinned_fast_dt  = 0.25
+
+sim.tally_interval   = -1
+sim.v              = 0
+amr.v              = 0
+
+sim.check_int       = -1
+sim.plot_int_1      = -1
+
+sim.apply_gravity     = true
+sim.apply_coriolis    = false
+sim.humidity_treatment  = "SaturationAdjust"
+sim.transport_coeff_mode = "Constant"
+sim.shear_viscosity = 0.0
+sim.thermal_diffusivity = 0.0
+sim.scalar_diffusivity = 0.0
+sim.startup_mode = "sounding_file"
+sim.input_profile_file = "sounding_profile_moist"
+sim.sounding_profile_type = Parametric
+
+amrex.tiny_profile = 1
+
+# Sun and surface temperature: both solvers read these same inputs, so the
+# lower boundary and the incident sw_flux are identical by construction.
+sim.water_skin_temp                    = 300.0
+sim.fixed_zenith_cosine     = 0.5      # cos(60 deg)
+sim.fixed_solar_constant = 1361.0

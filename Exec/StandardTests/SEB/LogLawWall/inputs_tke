@@ -1,0 +1,7 @@
+FILE = params_base
+
+sim.ibebal.w_star_mode = "subgridtke"
+sim.ibebal.mix_depth_mode = "fixed"
+sim.ibebal.z_i = 1000.0
+sim.ibebal.report_path = "ibseb_deardorff.csv"
+sim.ibebal.face_dump_prefix = "faces_deardorff"

@@ -1,0 +1,77 @@
+sim.case_tag = "Density Current"
+
+sim.startup_mode = ThetaUniform
+
+stop_time = 900.0
+
+amr.blocking_factor_x = 16
+amr.blocking_factor_y = 1
+amr.blocking_factor_z = 16
+
+sim.compressibility_mode = DensityEvolving BaseDensityWeighted
+sim.fft_enabled = true
+sim.mg_v = 1
+
+sim.dt_ref_ratio = 1
+
+sim.buoyancy_formulation = 2
+sim.coupling_mode = Unilateral
+
+amrex.fpe_trap_invalid = 1
+
+fabarray.mfiter_tile_size = 1024 1024 1024
+
+geometry.prob_lo     =      0.   0.    0.
+geometry.prob_hi     =  25600. 100.  6400.
+
+xlo.type = "Symmetry"
+xhi.type = "Outflow"
+
+zlo.type = "SlipWall"
+zhi.type = "SlipWall"
+
+geometry.is_periodic = 0 1 0
+
+amr.max_level       = 1
+
+amr.n_cell         = 256   1      64
+sim.pinned_dt       = 1.0
+sim.pinned_fast_dt  = 0.25
+sim.check_int      =-100
+
+sim.tally_interval   =-1
+sim.v              = 1
+amr.v              = 1
+
+sim.check_file  = chk
+sim.plot_file_1 = plth
+sim.plot_int_1  = 50
+sim.plot_vars_1 = density x_velocity y_velocity z_velocity pressure pottemp pert_pres pert_dens dpdx
+
+sim.apply_gravity  = true
+sim.apply_coriolis = false
+
+sim.large_eddy_model         = "None"
+sim.transport_coeff_mode   = "ThermalDiffusivity"
+sim.shear_viscosity = 75.0
+sim.thermal_diffusivity           = 75.0
+
+sim.c_p = 1004.0
+
+prob.T_0 = 300.0
+prob.U_0 = 0.0
+
+sim.terrain_z_levels = 0. 100. 200. 300. 400. 500. 600. 700. 800. 900. 1000. 1100. 1200. 1300. 1400. 1500. 1600. 1700. 1800. 1900. 2000. 2100. 2200. 2300. 2400. 2500. 2600. 2700. 2800. 2900. 3000. 3100. 3200. 3300. 3400. 3500. 3600. 3700. 3800. 3900. 4000. 4100. 4200. 4300. 4400. 4500. 4600. 4700. 4800. 4900. 5000. 5100. 5200. 5300. 5400. 5500. 5600. 5700. 5800. 5900. 6000. 6100. 6200. 6300. 6400.
+
+amr.ref_ratio_vect = 2 1 2
+
+sim.regrid_int = 10
+
+sim.tag_indicator_names = lo_theta
+
+sim.lo_theta.max_level     = 1
+sim.lo_theta.sampled_var_name    = pottemp
+sim.lo_theta.value_less    = 299.0
+
+amr.n_error_buf  = 6 6
+amr.grid_eff     = 0.8

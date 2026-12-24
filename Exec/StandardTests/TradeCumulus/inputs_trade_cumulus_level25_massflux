@@ -1,0 +1,86 @@
+sim.case_tag = "BOMEX"
+stop_time = 21600
+
+amrex.fpe_trap_invalid = 0
+fabarray.mfiter_tile_size = 1024 1024 1024
+
+geometry.prob_extent = 8000 8000 4000
+amr.n_cell           =    4    4  100
+geometry.is_periodic = 1 1 0
+
+zlo.type = "sfc_layer"
+sim.sfc_layer.flux_method = "moeng"
+sim.most.boundary_temp_flux  = 8.0e-3
+sim.most.boundary_moist_flux = 5.2e-5
+sim.most.z0   = 0.1
+sim.most.ref_height = 20.0
+sim.on_land   = 0
+
+zhi.type = "SlipWall"
+
+sim.pinned_dt           = 5.0
+sim.pinned_mri_dt_ratio = 4
+
+sim.tally_interval = 60
+sim.v            = 1
+amr.v            = 0
+sim.data_log     = surf.dat mean.dat
+sim.profile_int  = 60
+
+amr.max_level = 0
+sim.check_int = -1
+
+sim.plot_file_1 = plt
+sim.plot_int_1  = -1
+sim.plot_per_1  = 1800
+sim.plot_vars_1 = density x_velocity y_velocity z_velocity pottemp qv qc qt rhoKE Kmv Khv Lturb bl_height mynn_cldfrac mynn_qc_bl mynn_edmf_a mynn_edmf_w mynn_edmf_qt mynn_edmf_thl mynn_edmf_qc mynn_uw mynn_vw mynn_wthl mynn_wqv mynn_ztop mynn_maxmf
+
+sim.apply_gravity  = true
+sim.apply_coriolis = true
+sim.coriolis_three_d  = false
+sim.geo_latitude     = 14.982176712702886
+
+sim.dynamics_horizontal_scheme    = Upwind_Order3
+sim.dynamics_vertical_scheme     = Upwind_Order3
+sim.dry_scalar_horizontal_scheme   = Upwind_Order3
+sim.dry_scalar_vertical_scheme    = Upwind_Order3
+sim.moist_scalar_horizontal_scheme = Upwind_Order3
+sim.moist_scalar_vertical_scheme  = Upwind_Order3
+
+sim.humidity_treatment = "SAM"
+sim.buoyancy_formulation  = 1
+
+sim.transport_coeff_mode = "None"
+sim.large_eddy_model        = "None"
+sim.pbl_scheme        = "TWOHALF_EDMF"
+sim.twohalf_edmf.coupling    = update_field
+sim.twohalf_edmf.diagnostics = true
+
+sim.startup_mode     = "sounding_file"
+sim.sounding_profile_type = Parametric
+
+sim.add_custom_rhotheta_forcing    = true
+sim.add_custom_moisture_forcing    = true
+sim.add_custom_geostrophic_profile = true
+sim.add_custom_w_subsidence        = true
+sim.custom_forcing_uses_primitive_vars = true
+
+prob.x_vel_disturb_amp  = 0.0
+prob.y_vel_disturb_amp  = 0.0
+prob.z_vel_disturb_amp  = 0.0
+prob.temp_disturb_amp  = 0.0
+prob.qv_disturb_amp = 0.0
+
+prob.heating_source_rate   = -2.3148E-5
+prob.source_ceiling            = 1500.0
+prob.source_cutoff_transition = 1500.0
+
+prob.moisture_source_rate           = -1.2E-8
+prob.moisture_source_cutoff            = 300.0
+prob.moisture_source_cutoff_transition = 200.0
+
+prob.subsidence_peak    = -0.0065
+prob.subsidence_ramp_base = 1500.0
+prob.subsidence_ramp_top = 2100.0
+
+prob.use_custom_tke = true

@@ -1,0 +1,53 @@
+sim.case_tag = "ABL"
+
+max_step = 1
+
+amrex.fpe_trap_invalid = 1
+
+fabarray.mfiter_tile_size = 1024 1024 1024
+
+geometry.prob_extent =  2048     2048    1024
+amr.n_cell           =    64       64      32
+
+geometry.is_periodic = 1 1 0
+
+zlo.type = "SlipWall"
+zhi.type = "SlipWall"
+
+sim.cfl      = 0.5
+
+sim.tally_interval   = 1
+sim.v              = 1
+amr.v              = 1
+
+amr.max_level       = 0
+
+sim.check_file      = chk
+sim.check_int       = 512
+
+sim.plot_file_1     = plt
+sim.plot_int_1      = 512
+sim.plot_vars_1     = density rhoadv_0 x_velocity y_velocity z_velocity pressure temp pottemp terrain_IB_mask
+
+sim.apply_gravity = false
+
+sim.transport_coeff_mode = "None"
+sim.large_eddy_model        = "StrainEddy"
+sim.Cs              = 0.1
+
+sim.startup_mode = "uniform"
+
+sim.terrain_mode      = BodyForcing
+sim.terrain_file_name = atmsim_terrain_def
+
+prob.ref_density = 1.0
+prob.A_0 = 1.0
+
+prob.U_0 = 10.0
+prob.V_0 = 0.0
+prob.W_0 = 0.0
+prob.T_0 = 300.0
+
+prob.x_vel_disturb_amp = 0.0
+prob.y_vel_disturb_amp = 0.0
+prob.z_vel_disturb_amp = 0.0

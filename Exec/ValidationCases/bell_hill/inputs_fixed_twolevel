@@ -1,0 +1,62 @@
+sim.case_tag = "Flow over Witch of Agnesi hill" 
+
+sim.startup_mode = ThetaUniform
+
+max_step = 1
+
+amrex.fpe_trap_invalid = 1
+
+fabarray.mfiter_tile_size = 1024 1024 1024
+
+geometry.prob_lo     = 0.   0.   0. 
+geometry.prob_hi     = 10.  0.4  5.
+
+amr.n_cell           = 200  8    100
+
+geometry.is_periodic = 1 1 0
+    
+zlo.type = "NoSlipWall"
+zhi.type = "SlipWall"
+
+sim.stepping_scheme = RK3_NoSubcycle
+sim.pinned_dt           = 1E-5     
+
+sim.tally_interval   = 1
+sim.v              = 1
+amr.v              = 1
+
+amr.max_level = 1
+amr.ref_ratio_vect = 3 3 1
+sim.tag_indicator_names = box1
+sim.box1.max_level = 1
+sim.box1.in_box_lo = 4.  0.
+sim.box1.in_box_hi = 6.  0.4
+sim.coupling_mode  = "Unilateral"
+sim.iface_fill_width = 0
+sim.iface_fill_set_width = 0
+    
+sim.check_file      = chk
+sim.check_int       = -57600
+
+sim.plot_file_1     = plt
+sim.plot_int_1      = 1
+sim.plot_vars_1     = density x_velocity y_velocity z_velocity pressure pottemp pres_hse dens_hse pert_pres pert_dens z_phys_mf detJ dpdx dpdy pres_hse_x pres_hse_y
+
+sim.apply_gravity = true
+sim.apply_coriolis = false
+sim.large_eddy_model = "None"
+
+sim.terrain_mode = StaticConforming
+sim.smooth_flag = 0
+
+sim.transport_coeff_mode   = "Constant"
+sim.shear_viscosity = 1.0
+sim.thermal_diffusivity           = 0.0
+
+sim.boundary_layer_forcing = "PressureDriven"
+sim.boundary_layer_pressure_grad = -0.2 0. 0.
+
+prob.terrain_kind = "WoA"
+prob.T_0   = 300.0
+prob.U_0   = 0.0
+prob.ref_density = 1.16

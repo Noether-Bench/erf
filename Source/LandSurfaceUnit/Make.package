@@ -1,0 +1,2 @@
+CEXE_headers += AtmSim_LandSurface.H
+CEXE_headers += ATMSIM_SurfaceKindInterp.H

@@ -1,0 +1,12 @@
+FILE = params_base
+
+sim.ibebal.sun_zen_angle_deg = 120.0
+sim.ibebal.ext_flux_uniform = 3000.0
+sim.ibebal.T_surface_max = 700.0
+sim.ibebal.slab_depth = 0.05
+sim.ibebal.vol_heat_cap = 1.0e4
+sim.ibebal.conduct_coef = 0.5
+sim.ibebal.report_path = "ibseb_qext.csv"
+sim.ibebal.face_dump_prefix = "faces_qext"
+sim.ibebal.face_dump_tag_step = true
+max_step = 100

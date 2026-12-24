@@ -1,0 +1,2 @@
+CEXE_sources += ATMSIM_ScreenLevelDiagnostics.cpp
+CEXE_sources += ATMSIM_MslPressure.cpp

@@ -1,0 +1,83 @@
+stop_time = 300
+
+amrex.fpe_trap_invalid = 1
+
+fabarray.mfiter_tile_size = 1024 1024 1024
+
+sim.nan_scan_enabled = 1
+
+geometry.prob_lo     =  -720.0 -360 0    0.0
+geometry.prob_hi     =   720.0  360.0  800.0  
+amr.n_cell           =     288    144    160 
+
+geometry.is_periodic = 0 0 0
+
+xlo.type = "Inflow"
+xhi.type = "Outflow"
+xlo.dirichlet_data_path = "NBL.txt"
+
+ylo.type = "SlipWall"
+yhi.type = "SlipWall"
+
+zlo.type                    = "sfc_layer"
+sim.most.z0                 = 0.1
+sim.most.k_arr_in = 0
+
+zhi.type = "SlipWall"
+zhi.theta_gradient_value = 0.003
+
+sim.cfl                = 0.4
+
+sim.tally_interval   = 1
+sim.v              = 1
+amr.v              = 1
+
+amr.max_level = 0
+
+sim.buildings_repr_type = BodyForcing
+sim.immersed_forcing_subcycle = false
+sim.immersed_cd_momentum = 50.0
+sim.immersed_cd_scalar   =  5.0
+sim.immersed_stability_correction = false
+sim.immersed_use_most = true
+sim.immersed_z0 = 2.49
+sim.immersed_ws_floor = 0.001
+sim.immersed_damp_alpha = 0.75
+sim.immersed_init_surf_temp = 305.0
+sim.immersed_surf_heating_rate = 1.0
+
+eb2.geometry = "box"
+eb2.small_volfrac = 1.e-4
+eb2.box_lo =   -0.25 -60.25 -1.0
+eb2.box_hi =  120.25  60.25 120.25
+
+sim.check_file      = chk
+sim.check_int       = -1
+
+sim.time_avg_velocity    = true
+sim.plot_file_1     = plt
+sim.plot_int_1      = 100
+sim.plot_vars_1     = terrain_IB_mask x_velocity y_velocity z_velocity pressure pottemp u_t_avg v_t_avg w_t_avg umag_t_avg
+
+sim.compressibility_mode = BaseDensityWeighted
+sim.fft_enabled   = true
+
+sim.large_eddy_model        = "StrainEddy"
+sim.Cs              = 0.17
+
+sim.apply_gravity = true
+
+sim.startup_mode           = "sounding_file"
+sim.input_profile_file = "snd_profile.txt"
+
+prob.temp_disturb_amp    = 0.5
+prob.disturb_depth = 500.
+
+sim.perturbation_type = "CPM"
+sim.perturbation_direction = 1 0 0 0 0 0
+sim.perturbation_layers = 3
+sim.perturbation_offset = 5
+sim.perturbation_box_dims = 8 8 3
+sim.fluct_k_lo    = 1
+sim.fluct_k_hi    = 100
+sim.perturbation_Ug = 10.0

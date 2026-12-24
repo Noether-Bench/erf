@@ -1,0 +1,95 @@
+
+# IDE files
+.idea
+.vscode
+
+# macOS files
+.DS_Store
+
+# Log files
+datlog
+log.*
+
+# Temporary files
+*/Testing/Temporary
+.*.swp
+
+# External clones
+/external/*
+
+/Exec/WORK/*
+ic.txt
+plt*
+chk*
+tmp_build_dir
+.ccls-cache
+*.ex
+AMReX_buildInfo*.cpp
+cmake-build*
+cmake_build*
+cmake*ser*
+cmake*par*
+.idea
+*.ipynb
+job_info
+
+# CMake build artifacts
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+CTestTestfile.cmake
+DartConfiguration.tcl
+Makefile
+compile_commands.json
+Testing/
+_deps/
+
+# Project-specific generated files
+ERFConfig.cmake
+*.pc
+git-state.txt
+
+# Build outputs
+lib*.a
+lib*.so
+bin/
+*uild*/Exec/
+*uild*/Submodules/
+*uild*/Tests/
+*uild*/cmake_packages/
+externals/
+
+# Build and install directories
+build_*/
+install_*/
+
+# Log files
+build_*.log
+
+# Editor backups
+*~
+\#*\#
+.#*
+
+# Python cache
+__pycache__
+
+# Development scratch and run artifacts
+Source/ImmersedBoundaryEbal/IBSEB_DEVELOPMENT.md
+Exec/.DevTests/
+Exec/StandardTests/RadiativeTransfer/RAD_DEVELOPMENT.md
+Exec/StandardTests/RadiativeTransfer/RAD_MPI_SKILLS.md
+Exec/StandardTests/RadiativeTransfer/**/radiation_*.dat
+Exec/StandardTests/RadiativeTransfer/dual_flux_vs_correlated_k_timing/radiation_timing_table.png
+Exec/StandardTests/RadiativeTransfer/dual_flux_benchmark_suite/_runs/
+Exec/StandardTests/RadiativeTransfer/**/*_hist.dat
+Exec/StandardTests/RadiativeTransfer/**/*_profiles.dat
+Exec/StandardTests/RadiativeTransfer/dual_flux_benchmark_suite/benchmark_summary.json
+Exec/StandardTests/RadiativeTransfer/dual_flux_benchmark_suite/benchmark_summary.md
+*.log
+diffs_*/
+Backtrace.*
+
+# Build trees next to the source (build/, build-cuda/, ...), at any depth
+build/
+build-*/

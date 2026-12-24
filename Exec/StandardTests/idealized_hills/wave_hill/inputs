@@ -1,0 +1,73 @@
+sim.case_tag = "Flow over Schar Mountain" 
+
+max_step = 20000
+
+amrex.fpe_trap_invalid = 0
+
+fabarray.mfiter_tile_size = 1024 1024 1024
+
+geometry.prob_lo     = -25000. 0.     0. 
+geometry.prob_hi     =  25000. 1. 21000.
+amr.n_cell           =    100  1     70
+
+geometry.is_periodic = 0 1 0
+
+xlo.type = "Inflow"
+xlo.velocity = 10. 0. 0.
+
+xhi.type = "Outflow"
+
+zlo.type = "SlipWall"
+zhi.type = "Outflow"
+
+sim.use_xlo_damping = false
+sim.use_xhi_damping = true
+sim.use_zhi_damping = false
+sim.sponge_damping_coeff   =      0.05
+sim.x_high_sponge_start  =  20000.0
+sim.sponge_reference_u =     10.0
+sim.sponge_reference_v =      0.0
+sim.sponge_reference_w =      0.0
+
+        
+sim.pinned_mri_dt_ratio = 6
+sim.pinned_dt           = 1.0 
+    
+sim.tally_interval   = 1
+sim.v              = 1
+amr.v              = 1
+
+amr.max_level       = 0
+
+sim.check_file      = chk
+sim.check_int       = 10000
+
+sim.plot_file_1     = plt
+sim.plot_int_1      = 1000
+sim.plot_vars_1     = density x_velocity y_velocity z_velocity pressure pottemp pert_pres pert_dens z_phys_mf
+    
+sim.apply_gravity  = true
+sim.apply_coriolis = false
+
+sim.large_eddy_model = "None"
+sim.transport_coeff_mode = "None"
+
+sim.damp_z_velocity   = true
+sim.rayleigh_zlen    = 5000.0
+sim.damp_rate = 0.2
+
+sim.startup_mode = "sounding_file"
+sim.sounding_profile_type = Parametric
+
+sim.dynamics_horizontal_scheme    = Central_Order4
+sim.dynamics_vertical_scheme     = Central_Order4
+sim.dry_scalar_horizontal_scheme   = Central_Order4
+sim.dry_scalar_vertical_scheme    = Central_Order4
+    
+sim.terrain_mode = StaticConforming
+sim.smooth_flag = 0
+
+prob.terrain_kind = "wave_hill"
+prob.a      = 5000.0
+prob.hm     = 250.0
+prob.lambda = 4000.0

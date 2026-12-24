@@ -1,0 +1,18 @@
+CEXE_sources += ATMSIM_BoundarySetup.cpp
+CEXE_sources += ATMSIM_CaseStateSetup.cpp
+CEXE_sources += ATMSIM_CaseTerrain.cpp
+CEXE_sources += ATMSIM_InitFromCustomBinary.cpp
+CEXE_sources += ATMSIM_HydrostaticBase.cpp
+CEXE_sources += ATMSIM_SoundingState.cpp
+CEXE_sources += ATMSIM_GeostrophicSetup.cpp
+CEXE_sources += ATMSIM_NestedGridBase.cpp
+CEXE_sources += ATMSIM_DampingLayers.cpp
+CEXE_sources += ATMSIM_ColumnProfiles.cpp
+CEXE_sources += ATMSIM_SeedPerturbations.cpp
+CEXE_headers += AtmSim_PerturbationWind.H
+CEXE_headers += ATMSIM_MesoSurfaceFields.H
+CEXE_sources += ATMSIM_MesoSurfaceFields.cpp
+CEXE_sources += ATMSIM_InitImmersedForcing.cpp
+CEXE_sources += ATMSIM_InitForEnsemble.cpp
+
+CEXE_sources += ATMSIM_TurbineSetup.cpp

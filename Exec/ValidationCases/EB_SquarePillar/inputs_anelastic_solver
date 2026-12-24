@@ -1,0 +1,90 @@
+sim.case_tag = "EB Square Cylinder"
+
+max_step = 100
+
+amrex.fpe_trap_invalid = 1
+
+fabarray.mfiter_tile_size = 1024 1024 1024
+
+geometry.prob_lo     = -6.06480 -7.98000 0.00000
+geometry.prob_hi     = 18.03480 7.98000 7.98000
+amr.n_cell           = 151 100 50
+
+geometry.is_periodic = 0 0 0
+
+xlo.type = "Inflow"
+xhi.type = "Outflow"
+xlo.velocity = 1. 0. 0.
+
+ylo.type = "SlipWall"
+yhi.type = "SlipWall"
+zlo.type = "NoSlipWall"
+zhi.type = "SlipWall"
+
+sim.cfl                = 0.1
+
+sim.tally_interval   = 1
+sim.v              = 1
+amr.v              = 1
+
+amr.max_level = 4
+amr.ref_ratio = 2 2 2 2
+sim.tag_indicator_names = box1 box2 box3 box4
+
+sim.box1.max_level = 1
+sim.box1.in_box_lo_indices = 44	50	0
+sim.box1.in_box_hi_indices = 301 149 49
+
+sim.box2.max_level = 2
+sim.box2.in_box_lo_indices = 100	124	0
+sim.box2.in_box_hi_indices = 453	275	87
+
+sim.box3.max_level = 3
+sim.box3.in_box_lo_indices = 232	328	0
+sim.box3.in_box_hi_indices = 379	475	149
+
+sim.box4.max_level = 4
+sim.box4.in_box_lo_indices = 512	704	0
+sim.box4.in_box_hi_indices = 707	899	251
+
+sim.coupling_mode  = "Feedback"
+sim.iface_fill_width = 0
+sim.iface_fill_set_width = 0
+
+sim.terrain_mode = "EB"
+sim.dump_eb_surface = TRUE
+sim.smooth_flag = 0
+
+eb2.geometry = "box"
+eb2.small_volfrac = 1.e-4
+eb2.box_lo = -0.5 -0.5 -1.0
+eb2.box_hi = 0.5 0.5 2.0
+
+sim.check_file      = chk
+sim.check_int       = 200
+
+sim.plot_file_1     = plt
+sim.plot_int_1      = 200
+sim.plot_vars_1     = density x_velocity y_velocity z_velocity volfrac pottemp
+
+sim.compressibility_mode = BaseDensityWeighted
+sim.mg_v = 2
+
+sim.apply_gravity     = false
+
+sim.thermal_diffusivity = 0.0
+sim.scalar_diffusivity = 0.0
+
+sim.large_eddy_model          = "None"
+sim.transport_coeff_mode   = "Constant"
+sim.shear_viscosity = 0.004
+
+sim.apply_coriolis = false
+sim.boundary_layer_forcing = "None"
+
+sim.startup_mode = "uniform"
+sim.enforce_initial_divergence_free = 1
+
+prob.T_0   = 300.0
+prob.U_0   = 1.0
+prob.ref_density = 1.0

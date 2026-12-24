@@ -1,0 +1,4 @@
+FILE = inputs
+
+sim.basedensityweighted = 1
+sim.fft_enabled   = true

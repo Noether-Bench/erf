@@ -1,0 +1,54 @@
+geometry.prob_lo     =   0.   0.   0.
+geometry.prob_hi     = 2000. 2000. 1000.
+amr.n_cell           =  40   40   40
+
+geometry.is_periodic = 1 1 0
+
+zlo.type = "NoSlipWall"
+zhi.type = "SlipWall"
+
+sim.cfl               = 0.5
+sim.pinned_mri_dt_ratio = 4
+
+max_step = 200
+
+sim.tally_interval = 10
+sim.v            = 1
+amr.v            = 1
+
+amr.max_level = 0
+
+sim.check_file = chk
+sim.check_int  = 200
+
+sim.plot_file_1  = plt
+sim.plot_int_1   = 20
+sim.plot_vars_1  = density x_velocity y_velocity z_velocity pressure pottemp \
+                   pert_pres pert_dens z_phys_mf
+
+sim.startup_mode = ThetaUniform
+sim.case_tag = "bellforest"
+
+prob.T_0   = 300.0
+prob.U_0   = 5.0
+
+sim.apply_gravity  = true
+sim.apply_coriolis = false
+sim.large_eddy_model     = "None"
+
+sim.transport_coeff_mode   = "Constant"
+sim.shear_viscosity = 1.5e-5
+sim.thermal_diffusivity           = 0.0
+sim.theta_ref_scale         = 300.0
+
+sim.boundary_layer_forcing  = "None"
+
+sim.terrain_mode       = StaticConforming
+sim.smooth_flag  = 2
+sim.terrain_file_name_nc = terrain_bell.nc
+
+sim.canopy_lai_file    = forest_lai_bell.nc
+sim.canopy_top_path = forest_height_bell.nc
+sim.forest_cd          = 0.15
+sim.canopy_tree_kind   = 2
+sim.canopy_laimax      = 0.6

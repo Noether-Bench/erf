@@ -1,0 +1,5 @@
+FILE = params_base
+
+max_step = 1
+sim.ibebal.stab_corr_on = true
+sim.ibebal.stab_method = "dyer"

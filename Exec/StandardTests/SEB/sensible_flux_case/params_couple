@@ -1,0 +1,5 @@
+FILE = params_base
+
+sim.ibebal.heat_coupled = true
+sim.ibebal.report_path = "ibseb_couple.csv"
+sim.ibebal.face_dump_prefix = "faces_couple"

@@ -1,0 +1,7 @@
+FILE = params_common
+
+sim.land_surface_model = "MULTIPHYS"
+sim.radiativetransfer.ebal_diagnostic_enable = true
+sim.radiativetransfer.diagnostic_file = "radiation_diag_landmodel.csv"
+
+sim.plot2d_vars_1 = t_sfc_mf sav sag fira soil_heat_flux shortwave_refl sfc_emis sw_flux_down lw_flux_down sensible_heat_flux latent_heat_flux temp_surf bl_height

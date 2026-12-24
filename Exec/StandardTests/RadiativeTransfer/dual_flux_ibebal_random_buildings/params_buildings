@@ -1,0 +1,2 @@
+sim.buildings_file_name = building_mask.txt
+sim.ibebal.material_per_building = 3 3 2 2 1 3 3 2

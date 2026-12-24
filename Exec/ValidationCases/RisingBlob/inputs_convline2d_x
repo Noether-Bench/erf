@@ -1,0 +1,58 @@
+sim.case_tag = "RisingBlob"
+
+max_step  = 10
+stop_time = 3600.0
+
+amrex.fpe_trap_invalid = 1
+
+fabarray.mfiter_tile_size = 1024 1024 1024
+
+geometry.prob_extent = 50250.0 1000.0 20000.0
+amr.n_cell           = 201 4 80
+geometry.is_periodic = 0 1 0
+xlo.type = "Outflow"
+xhi.type = "Outflow"
+zlo.type = "SlipWall"
+zhi.type = "SlipWall"
+
+sim.pinned_dt       = 3.0
+sim.pinned_fast_dt  = 0.75
+
+sim.tally_interval   = 1
+sim.v              = 1
+amr.v              = 1
+
+amr.max_level       = 0
+
+sim.check_file      = chk
+sim.check_int       = 9000
+
+sim.plot_file_1     = plt
+sim.plot_int_1      = 10
+sim.plot_vars_1     = density x_velocity y_velocity z_velocity pressure pottemp pres_hse
+
+sim.apply_gravity = true
+sim.apply_coriolis = true
+sim.geo_latitude = 40.0
+sim.rotational_time_period = 86400.0
+
+sim.large_eddy_model        = "SubgridTke"
+sim.pbl_scheme        = "None"
+sim.humidity_treatment  = "SAM"
+sim.theta_ref_scale = 300.0
+
+sim.transport_coeff_mode   = "Constant"
+sim.shear_viscosity = 0.0
+sim.thermal_diffusivity           = 0.0
+
+sim.startup_mode           = "sounding_file"
+sim.input_profile_file = "input_sounding_convline2d"
+sim.sounding_profile_type = Parametric
+
+prob.bubble_temp_amp = 3.0
+prob.x_c    = 0.0
+prob.z_c    = 1500.0
+prob.x_r    = 4000.0
+prob.z_r    = 1500.0
+prob.T_0    = 0.0
+prob.PERT_ENERGY   = 0.1

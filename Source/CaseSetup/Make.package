@@ -1,0 +1,49 @@
+CEXE_headers += ATMSIM_InitDensityHSE.H
+CEXE_headers += ATMSIM_CloudChamberTempProfile.H
+CEXE_headers += ATMSIM_IsoTurbAnelastic.H
+CEXE_headers += ATMSIM_InitDisturbance.H
+CEXE_headers += ATMSIM_InitRayleighDamping.H
+CEXE_headers += ATMSIM_MoistPerturbation.H
+
+CEXE_headers += ATMSIM_InitCustomPert_AcousticEnergy.H
+CEXE_headers += ATMSIM_InitCustomPert_Bomex.H
+CEXE_headers += ATMSIM_InitCustomPert_SLAND.H
+CEXE_headers += ATMSIM_InitCustomPert_Bubble.H
+CEXE_headers += ATMSIM_InitCustomPert_DensityCurrent.H
+CEXE_headers += ATMSIM_InitCustomPert_EB_Poiseuille.H
+CEXE_headers += ATMSIM_InitCustomPert_FlowInABox.H
+CEXE_headers += ATMSIM_InitCustomPert_IsentropicVortex.H
+CEXE_headers += ATMSIM_InitCustomPert_KE.H
+CEXE_headers += ATMSIM_InitCustomPert_MovingTerrain.H
+CEXE_headers += ATMSIM_InitCustomPert_MultiSpeciesBubble.H
+CEXE_headers += ATMSIM_InitCustomPert_ParticleTests.H
+CEXE_headers += ATMSIM_InitCustomPert_RICO.H
+CEXE_headers += ATMSIM_InitCustomPert_ScalarAdvDiff.H
+CEXE_headers += ATMSIM_InitCustomPert_SDMCongestus3D.H
+CEXE_headers += ATMSIM_InitCustomPert_SquallLine.H
+CEXE_headers += ATMSIM_InitCustomPert_StokesSecondProblem.H
+CEXE_headers += ATMSIM_InitCustomPert_SuperCell.H
+CEXE_headers += ATMSIM_InitCustomPert_TaylorGreenVortex.H
+CEXE_headers += ATMSIM_InitCustomPert_TurbulentInflow.H
+CEXE_headers += ATMSIM_InitCustomPert_UserDefined.H
+
+CEXE_headers += ATMSIM_InitCustomPertVels_AcousticEnergy.H
+CEXE_headers += ATMSIM_InitCustomPertVels_Bomex.H
+CEXE_headers += ATMSIM_InitCustomPertVels_ConstantU.H
+CEXE_headers += ATMSIM_InitCustomPertVels_CouettePoiseuille.H
+CEXE_headers += ATMSIM_InitCustomPertVels_DensityCurrent.H
+CEXE_headers += ATMSIM_InitCustomPertVels_IsentropicVortex.H
+CEXE_headers += ATMSIM_InitCustomPertVels_MovingTerrain.H
+CEXE_headers += ATMSIM_InitCustomPertVels_ParticleTests.H
+CEXE_headers += ATMSIM_InitCustomPertVels_RICO.H
+CEXE_headers += ATMSIM_InitCustomPertVels_ScalarAdvDiff.H
+CEXE_headers += ATMSIM_InitCustomPertVels_SDMCongestus3D.H
+CEXE_headers += ATMSIM_InitCustomPertVels_SquallLine.H
+CEXE_headers += ATMSIM_InitCustomPertVels_StokesSecondProblem.H
+CEXE_headers += ATMSIM_InitCustomPertVels_TaylorGreenVortex.H
+CEXE_headers += ATMSIM_InitCustomPertVels_TurbulentInflow.H
+CEXE_headers += ATMSIM_InitCustomPertVels_UserDefined.H
+
+CEXE_headers += ATMSIM_UpdateSources.H
+
+CEXE_headers += ATMSIM_UpdateGeostrophicProfile_Bomex.H 

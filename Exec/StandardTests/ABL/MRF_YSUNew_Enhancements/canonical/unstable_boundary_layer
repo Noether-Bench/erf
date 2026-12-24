@@ -1,0 +1,104 @@
+# Moeng-Sullivan Unstable ABL
+# u* ~ 0.56 m/s
+# L ~ -56 m 
+# MRF
+# u* ~ 0.54 m/s
+# L ~  -50 m 
+
+sim.case_tag = "ABL"
+
+stop_time = 9000
+amrex.fpe_trap_invalid = 0
+
+fabarray.mfiter_tile_size = 1024 1024 1024
+
+geometry.prob_extent = 4800 4800 2048 
+amr.n_cell           =  8   8   128
+amrex.max_grid_size_z = 256
+geometry.is_periodic = 1 1 0
+
+
+zlo.type = "sfc_layer"
+sim.most.z0   = 0.1      # rough_len length [m]
+sim.most.ref_height = 24.0     # reference height [m]
+sim.most.boundary_temp_flux    = 0.24
+zhi.type = "SlipWall"
+zhi.theta_gradient_value = 0.003  # adiabatic upper boundary
+sim.pinned_dt = 0.5  # time step [s]
+
+# DIAGNOSTICS & VERBOSITY
+sim.tally_interval   = 1       # timesteps between computing mass
+sim.v              = 1       # verbosity in ATMSIM.cpp
+amr.v              = 1       # verbosity in Amr.cpp
+
+# REFINEMENT / REGRIDDING
+amr.max_level       = 0       # maximum level number allowed
+
+# CHECKPOINT FILES
+sim.check_file      = chk_unstable     # root name of checkpoint file
+sim.check_int       = -1             # number of timesteps between checkpoints
+
+# DATA COLLECTION
+sim.data_log    = unstable_hist.dat unstable_profiles.dat
+sim.profile_int = 10
+
+# PLOTFILES
+sim.plot_file_1     = plt_unstable      # prefix of plotfile name
+sim.plot_int_1      = 1000             # number of timesteps between plotfiles
+sim.plot_vars_1     = x_velocity y_velocity z_velocity pottemp
+
+# SOLVER CHOICE
+sim.apply_gravity = true
+
+sim.transport_coeff_mode = "None"
+# When using a PBL model, LES closure should be disabled
+sim.large_eddy_model        = "None"
+sim.Cs = 0.11
+sim.theta_ref_scale = 300.0
+
+# INITIALIZATION - from snd_profile file
+sim.startup_mode = "sounding_file"
+sim.sounding_profile_type = Parametric
+sim.input_profile_file = "profile_unstable_boundary_layer"
+
+# PBL CONFIGURATION - Baseline MRF (unstable case)
+sim.pbl_scheme = "MRF"
+
+# MRF PBL PARAMETERS (for MRF model)
+sim.enable_mrf_cloud_correction = false
+sim.enable_mrf_nonlocal_flux = true
+sim.enable_mrf_unclamped_perturb = false
+sim.pbl_mrf_critical_richardson = 0.5
+sim.pbl_mrf_stab_const = 7.8
+sim.pbl_mrf_inertial_freq = 1.0e-4
+sim.pbl_mrf_fine_bounds = false
+sim.pbl_mrf_scale_factor = 0.1
+sim.pbl_mrf_alt_extent_index = false
+
+# ============================================================
+# YSU PBL PARAMETERS (uncomment to use YSU model)
+# For YSU model:
+#   1. Comment out the MRF parameters above
+#   2. Uncomment the following YSU parameters
+#   3. Change 'sim.pbl_scheme = "MRF"' to 'sim.pbl_scheme = "YSU"'
+# ============================================================
+# sim.enable_ysu_cloud_pbl_depth = true
+# sim.enable_ysu_nonlocal_flux = true
+# sim.enable_ysu_inversion_mix = true
+# sim.enable_ysu_saturation_clamp = false
+# sim.enable_ysu_downward_mix = true
+# sim.pbl_ysu_inertial_freq = 1.0e-4
+# sim.pbl_ysu_land_critical_richardson = 0.25
+# sim.pbl_ysu_use_consistent_inertial = false
+# sim.pbl_ysurevised_fine_bounds = false
+# sim.ysu_moist_mixing = false
+# sim.ysu_cloud_water_thresh = 1.0e-4
+
+# CORIOLIS EFFECT
+sim.geo_latitude = 45.0  # mid-geo_latitude (f = 1.0e-4 s^-1)
+
+sim.apply_coriolis = true
+
+sim.boundary_layer_forcing = "BalancedWind"
+
+sim.boundary_layer_geo_wind = 10.0 0.0 0.0

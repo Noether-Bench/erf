@@ -1,0 +1,60 @@
+sim.case_tag = "ABL"
+
+max_step = 100
+
+amrex.fpe_trap_invalid = 0
+
+fabarray.mfiter_tile_size = 1024 1024 1024
+
+geometry.prob_extent = 4000  4000  2000
+amr.n_cell           =  4   4   64
+geometry.is_periodic = 1 1 0
+
+zlo.type = "sfc_layer"
+sim.most.z0   = 0.1
+sim.most.ref_height = 15.625
+sim.most.pot_surf_temp = 265.0
+sim.most.surf_warm_rate = -0.25
+
+zhi.type = "SlipWall"
+zhi.theta_gradient_value = 0.01
+
+sim.pinned_dt = 0.05
+
+sim.tally_interval   = 1
+sim.v              = 1
+amr.v              = 1
+
+sim.data_log    = stable_hist.dat stable_profiles.dat stable_covar.dat
+sim.profile_int = 20
+
+amr.max_level       = 0
+
+sim.check_file      = chk_stable
+sim.check_int       = 1200
+
+sim.plot_file_1     = plt_stable
+sim.plot_int_1      = 15
+sim.plot_vars_1     = density rhoadv_0 rhoadv_1 x_velocity y_velocity z_velocity pressure temp pottemp
+
+sim.apply_gravity = true
+
+sim.transport_coeff_mode = "None"
+sim.large_eddy_model        = "None"
+sim.theta_ref_scale = 300.0
+
+sim.startup_mode = "sounding_file"
+sim.sounding_profile_type = Parametric
+sim.input_profile_file = "input_profile_nonlocal_stable"
+
+sim.pbl_scheme = "YSU"
+sim.pbl_ysu_land_critical_richardson = 0.25
+sim.enable_ysu_nonlocal_flux = false
+sim.enable_ysu_inversion_mix = false
+
+sim.ysu_moist_mixing = false
+
+sim.geo_latitude = 73.3
+sim.apply_coriolis = true
+sim.boundary_layer_forcing = "BalancedWind"
+sim.boundary_layer_geo_wind = 8.0 0.0 0.0

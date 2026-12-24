@@ -1,0 +1,4 @@
+FILE = params_base
+
+sim.ibebal.report_path = "ibseb_neutral.csv"
+sim.ibebal.face_dump_prefix = "faces_neutral"

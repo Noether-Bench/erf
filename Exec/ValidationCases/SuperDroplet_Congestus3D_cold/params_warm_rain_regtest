@@ -1,0 +1,70 @@
+sim.case_tag = "SuperDroplet_Congestus3D_cold"
+
+stop_time = 8500
+max_step = 120
+
+amrex.fpe_trap_invalid = 1
+
+fabarray.mfiter_tile_size = 1024 1024 1024
+
+geometry.prob_extent    =   6400.  6400.  10000.
+amr.n_cell              =   128   128    200
+
+amrex.async_out = 1
+
+geometry.is_periodic = 1 1 0
+zhi.type = "SlipWall"
+
+zlo.type = "sfc_layer"
+sim.sfc_layer.flux_method = "user_spec"
+sim.most.ustar  = 0.28
+sim.most.temp_star  = 0.0
+sim.most.moist_star  = 0.0
+sim.most.z0     = 0.1
+sim.most.ref_height   = 25.0
+
+sim.startup_mode = sounding_file
+
+sim.pinned_dt = 0.5
+sim.pinned_fast_dt = 0.1
+
+amr.v               = 1
+sim.v               = 1
+sim.tally_interval    = 1
+
+amr.max_level       = 0
+
+sim.check_file      = chk
+sim.check_int       = -1
+
+sim.plot_file_1     = plt
+sim.plot_int_1      = 120
+sim.plot_vars_1     = density masstheta x_velocity y_velocity z_velocity pressure pottemp temp rhoQ1 qt qv qc qp saturation_mix qrain rain_precip_sum
+
+sim.apply_gravity = true
+sim.apply_coriolis = false
+
+sim.humidity_treatment  = "WarmRain"
+sim.buoyancy_formulation   = 1
+
+sim.transport_coeff_mode = "None"
+sim.large_eddy_model        = "StrainEddy"
+sim.Cs              = 0.17
+
+sim.add_custom_rhotheta_forcing = true
+sim.add_custom_moisture_forcing = true
+sim.spatial_rhotheta_source = true
+sim.spatial_moisture_source = true
+sim.custom_forcing_uses_primitive_vars = true
+prob.heating_source_rate   = 3e-3
+prob.moisture_source_rate  = 1e-6
+
+prob.heating_source_base   = 1e-3
+prob.moisture_source_base  = 4e-7
+
+prob.disturb_amp_U = 0.1
+prob.disturb_amp_V = 0.1
+prob.disturb_amp_T = 0.01
+prob.pert_qv_increment = 2.5e-5
+prob.disturb_cycles_T = 10.0
+prob.pert_qv_cycles = 10.0

@@ -1,0 +1,4 @@
+CEXE_sources += ATMSIM_InitSaturationAdjust.cpp
+CEXE_sources += ATMSIM_UpdateSaturationAdjust.cpp
+CEXE_sources += ATMSIM_SaturationAdjust.cpp
+CEXE_headers += ATMSIM_SaturationAdjust.H

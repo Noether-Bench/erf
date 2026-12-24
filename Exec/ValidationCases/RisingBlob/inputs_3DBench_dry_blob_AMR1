@@ -1,0 +1,109 @@
+sim.case_tag = "RisingBlob"
+
+max_step  = 1000
+stop_time = 3600.0
+
+amrex.fpe_trap_invalid = 1
+
+fabarray.mfiter_tile_size = 1024 1024 1024
+
+geometry.prob_extent = 20000.0 20000.0  9600.0
+amr.n_cell           = 100     100      48
+geometry.is_periodic = 0 0 0
+xlo.type = "SlipWall"
+xhi.type = "SlipWall"    
+ylo.type = "SlipWall"
+yhi.type = "SlipWall"    
+zlo.type = "SlipWall"
+zhi.type = "SlipWall"
+
+sim.pinned_dt = 1.0
+sim.pinned_mri_dt_ratio = 4
+
+sim.tally_interval   = 1
+sim.v              = 1
+amr.v              = 1
+
+sim.check_file      = chk
+sim.check_int       = -1
+
+sim.plot_file_1     = plt
+sim.plot_int_1      = 50
+sim.plot_vars_1     = density \
+                      masstheta \
+                      rhoadv_0 \
+                      x_velocity \
+                      y_velocity \
+                      z_velocity \
+                      pressure \
+                      pottemp \
+                      scalar \
+                      temp \
+                      pres_hse \
+                      dens_hse \
+                      pert_pres \
+                      pert_dens \
+                      super_droplets_moisture_number_density \
+                      super_droplets_moisture_sd_number_density \
+                      super_droplets_moisture_mass_density
+particles.disable_plt = false
+
+sim.apply_gravity          = true
+
+sim.dynamics_horizontal_scheme    = "Upwind_Quintic"
+sim.dynamics_vertical_scheme     = "Upwind_Quintic"
+sim.dry_scalar_horizontal_scheme   = "Upwind_Quintic"
+sim.dry_scalar_vertical_scheme    = "Upwind_Quintic"     
+
+sim.large_eddy_model        = "None"
+sim.pbl_scheme        = "None"
+sim.startup_mode       = ThetaUniform
+
+sim.transport_coeff_mode   = "ThermalDiffusivity"
+sim.shear_viscosity = 0.0
+sim.thermal_diffusivity           = 0.0
+sim.scalar_diffusivity           = 0.0
+
+prob.bubble_temp_amp =     2.0
+prob.x_c    = 10000.0
+prob.y_c    = 10000.0
+prob.z_c    =  2000.0
+prob.x_r    =  2000.0
+prob.y_r    =  2000.0
+prob.z_r    =  2000.0
+prob.T_0    =   300.0
+prob.use_moist_bubble = false    
+prob.offset_is_air_temp = false
+
+sim.humidity_treatment  = "LagrangianDroplets"
+super_droplets_moisture.initial_distribution_type = "risingblob"
+super_droplets_moisture.particle_bubble_center = 10000 10000 2000
+super_droplets_moisture.particle_bubble_radius = 1000  1000  1000
+super_droplets_moisture.diagnostics_interval = -1
+super_droplets_moisture.include_phase_change = false
+super_droplets_moisture.include_coalescence = false
+super_droplets_moisture.gravity_transport_enabled = false
+super_droplets_moisture.multiplicity_type = "constant"
+super_droplets_moisture.recycle_particles = false
+super_droplets_moisture.aerosols = NaCl
+super_droplets_moisture.initial_aerosol_distribution_type_NaCl = "mass_decay"
+super_droplets_moisture.initial_aerosol_min_mass_NaCl = 1.0e-22
+super_droplets_moisture.initial_aerosol_mean_mass_NaCl = 1.0e-19
+super_droplets_moisture.initial_aerosol_max_mass_NaCl = 1.0e-18
+super_droplets_moisture.initial_number_density = 1.0e7
+super_droplets_moisture.initial_particles_per_cell = 64
+
+amr.max_level       = 1
+amr.ref_ratio       = 2
+amr.n_error_buf     = 5
+amr.grid_eff        = 0.3
+amr.blocking_factor = 4 
+sim.regrid_int      = 10
+sim.coupling_mode   = "Unilateral"
+
+sim.tag_indicator_names = sdm_count_refine
+sim.sdm_count_refine.max_level = 1
+sim.sdm_count_refine.sampled_var_name = super_droplets_moisture_count
+sim.sdm_count_refine.value_greater = 1.0e-4
+sim.sdm_count_refine.start_time = 0.0
+

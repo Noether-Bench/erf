@@ -1,0 +1,31 @@
+CEXE_sources += ATMSIM_InflowProfileBCs.cpp
+CEXE_sources += AtmSim_InflowProfile.cpp
+CEXE_sources += ATMSIM_WindComponentBCs.cpp
+CEXE_sources += ATMSIM_CellStateBCs.cpp
+CEXE_sources += AtmSim_EdgeBaseFill.cpp
+CEXE_sources += AtmSim_EdgeRegionFill.cpp
+CEXE_sources += ATMSIM_BoundaryConditionsRealbdy.cpp
+
+CEXE_headers += AtmSim_SurfaceFluxLayer.H
+CEXE_sources += AtmSim_SurfaceFluxLayer.cpp
+
+CEXE_sources += ATMSIM_LevelGhostFill.cpp
+CEXE_sources += ATMSIM_LevelInterpFill.cpp
+CEXE_sources += AtmSim_FillPatcher.cpp
+
+CEXE_sources += AtmSim_PhysBCFunctor.cpp
+CEXE_headers += AtmSim_PhysBCFunctor.H
+CEXE_headers += AtmSim_InflowProfile.H
+CEXE_headers += AtmSim_FillPatcher.H
+
+CEXE_headers += ATMSIM_TimeInterpolatedData.H
+
+CEXE_headers += ATMSIM_SurfaceRefAverager.H
+CEXE_sources += ATMSIM_SurfaceRefAverager.cpp
+
+CEXE_headers += AtmSim_MOSTUtils.H
+CEXE_headers += AtmSim_MOSTStress.H
+
+CEXE_headers += AtmSim_SurfaceForcer.H
+CEXE_sources += AtmSim_SurfaceForcer.cpp
+CEXE_headers += AtmSim_EdgePlaneSample.H

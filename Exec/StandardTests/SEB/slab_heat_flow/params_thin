@@ -1,0 +1,9 @@
+FILE = params_base
+
+sim.ibebal.conduct_coef = 1.0
+sim.ibebal.vol_heat_cap = 1.0e5
+sim.ibebal.slab_depth = 0.02
+sim.ibebal.slab_layer_count = 4
+sim.ibebal.report_path = "ibseb_thin.csv"
+sim.ibebal.face_dump_prefix = "faces_thin"
+max_step = 400

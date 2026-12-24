@@ -1,0 +1,80 @@
+sim.case_tag = "ABL"
+stop_time = 54720.
+
+amrex.fpe_trap_invalid = 1
+
+fabarray.mfiter_tile_size = 1024 1024 1024
+
+geometry.prob_extent    = 2400.   2400.   1200.
+amr.n_cell              =   160      160   240
+geometry.is_periodic = 1 1 0
+
+zlo.type = "sfc_layer"
+sim.most.z0   = 0.05
+sim.most.ref_height = 2.5
+sim.most.boundary_temp_flux = 0.0
+
+zhi.type = "SlipWall"
+zhi.theta_gradient_value   = 0.003
+
+sim.damp_x_velocity = true
+sim.damp_y_velocity = true
+sim.damp_z_velocity = true
+sim.damp_temperature = true
+sim.damp_rate = 0.003
+sim.rayleigh_zlen    = 400.
+
+sim.boundary_layer_forcing = "BalancedWind"
+sim.boundary_layer_geo_wind    = 6.5  0.0  0.0
+
+sim.pinned_dt        = 0.2
+sim.substepping_cfl = 0.5
+
+sim.tally_interval    = 1
+sim.v               = 1
+amr.v               = 1
+
+amr.max_level       = 0
+
+sim.check_file      = chk
+sim.check_int       = 10000
+
+sim.plot_file_1     = plt
+sim.plot_int_1      = 100000
+sim.plot_vars_1     = density x_velocity y_velocity z_velocity pressure pottemp
+
+sim.dynamics_horizontal_scheme    = "Upwind_Quintic"
+sim.dynamics_vertical_scheme     = "Upwind_Order3"
+sim.apply_gravity = true
+sim.apply_coriolis = true
+sim.geo_latitude = 33.5
+sim.rotational_time_period = 86400.0
+
+sim.transport_coeff_mode = "None"
+sim.large_eddy_model = "StrainEddy"
+sim.Cs       = 0.17
+
+sim.startup_mode = "sounding_file"
+sim.sounding_profile_type = Parametric
+sim.input_profile_file = "input_profile_neutral"
+
+prob.ref_density = 0.0
+prob.T_0 = 0.0
+prob.A_0 = 0.0
+prob.U_0 = 0.0
+prob.V_0 = 0.0
+prob.W_0 = 0.0
+
+prob.disturb_depth = 500.0
+prob.x_vel_disturb_amp = 0.65
+prob.y_vel_disturb_amp = 0.65
+prob.z_vel_disturb_amp = 0.0
+prob.disturb_cycles_U = 12
+prob.disturb_cycles_V = 12
+prob.disturb_amp_U = 1.0
+prob.disturb_amp_V = 1.0
+
+sim.data_log    = surf_hist.dat mean_profiles.dat covar_profiles.dat sfs_profiles.dat
+sim.profile_int = 1200
+sim.use_cell_center_profiles = true
+

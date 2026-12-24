@@ -1,0 +1,71 @@
+sim.case_tag = "Terrain - 2D Cylinder"
+
+max_step = 6000
+
+amrex.fpe_trap_invalid = 1
+
+fabarray.mfiter_tile_size = 1024 1024 1024
+
+geometry.prob_lo     =  0   0.  0. 
+geometry.prob_hi     =  30.0   1. 10.0
+
+amr.n_cell           = 512  4 256
+
+geometry.is_periodic = 0 1 0
+
+xlo.type = "Outflow"
+xhi.type = "Outflow"
+    
+zlo.type = "SlipWall"
+zhi.type = "Outflow"
+
+sim.sponge_damping_coeff = 10000.0
+sim.use_xlo_damping = true
+sim.xlo_zone_edge = 4.0
+sim.use_xhi_damping = true
+sim.x_high_sponge_start = 26.0
+sim.use_zhi_damping = true
+sim.z_high_sponge_start = 8.0 
+
+sim.sponge_reference_density = 1.2
+sim.sponge_reference_u = 10.0
+sim.sponge_reference_v = 0.0
+sim.sponge_reference_w = 0.0
+
+sim.stepping_scheme = RK3_NoSubcycle
+sim.cfl = 0.3 
+
+sim.tally_interval   = 1
+sim.v              = 1
+amr.v              = 1
+
+sim.check_file      = chk
+sim.check_int       = 100
+
+sim.plot_file_1     = plt
+sim.plot_int_1      = 100
+sim.plot_vars_1     = density x_velocity y_velocity z_velocity pressure pottemp pres_hse dens_hse pert_pres pert_dens z_phys_mf detJ dpdx dpdy pres_hse_x pres_hse_y
+
+sim.apply_gravity = true
+sim.apply_coriolis = false
+sim.large_eddy_model = "None"
+
+amr.max_level = 0
+amr.ref_ratio_vect = 2 2 1
+
+sim.tag_indicator_names = box1
+sim.box1.max_level = 1
+sim.box1.in_box_lo =  2. 0.25
+sim.box1.in_box_hi =  8. 0.75
+
+sim.terrain_mode = StaticConforming
+sim.smooth_flag = 0
+
+sim.transport_coeff_mode   = "ThermalDiffusivity"
+sim.shear_viscosity = 0.0
+sim.thermal_diffusivity           = 0.0
+
+prob.terrain_kind = "HalfCylinder"
+prob.T_0   = 300.0
+prob.U_0   = 10.0
+prob.ref_density = 1.16

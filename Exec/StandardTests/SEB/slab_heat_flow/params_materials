@@ -1,0 +1,8 @@
+FILE = params_base
+
+sim.ibebal.material_path = "materials.csv"
+sim.ibebal.material_per_building = 1 2
+sim.ibebal.slab_layer_count = 4
+sim.ibebal.report_path = "ibseb_materials.csv"
+sim.ibebal.face_dump_prefix = "faces_materials"
+max_step = 20

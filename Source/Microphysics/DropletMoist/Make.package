@@ -1,0 +1,6 @@
+CEXE_headers += ATMSIM_SuperDroplets.H
+CEXE_sources += ATMSIM_DropletMoistAdvance.cpp
+CEXE_sources += ATMSIM_SuperDropletsMoistProbes.cpp
+CEXE_sources += ATMSIM_DropletMoistInit.cpp
+CEXE_sources += ATMSIM_SuperDropletsMoistPhaseChange.cpp
+CEXE_sources += ATMSIM_SuperDropletsMoistUtils.cpp

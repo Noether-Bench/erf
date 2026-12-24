@@ -1,0 +1,76 @@
+sim.case_tag = "ABL"
+
+sim.compressibility_mode = BaseDensityWeighted
+sim.fft_enabled   = true
+
+stop_time = 21600.0
+
+geometry.prob_extent    = 400   400   400 
+amr.n_cell              = 128   128   128
+
+geometry.is_periodic = 1 1 0
+
+zlo.type                    = "sfc_layer"
+sim.most.z0                 = 0.1
+sim.most.pot_surf_temp      = 265.0
+sim.most.surf_warm_rate  = -0.25
+
+zhi.type        = "SlipWall"
+zhi.theta_gradient_value  = 0.01
+
+sim.cfl             = 0.5
+
+sim.tally_interval    = 1
+sim.v               = 1
+amr.v               = 1
+
+sim.data_log        = surf_hist.dat mean_profiles.dat covar_profiles.dat sfs_profiles.dat
+sim.profile_int     = 10
+sim.use_cell_center_profiles = false
+  
+amr.max_level       = 0
+
+sim.check_file      = chk
+sim.check_int       = 10000
+
+sim.plot_file_1     = plt
+sim.plot_int_1      = 1000
+sim.plot_vars_1     = pottemp x_velocity y_velocity z_velocity 
+
+sim.dynamics_horizontal_scheme  = "Upwind_Quintic"
+sim.dynamics_vertical_scheme   = "Upwind_Order3"
+sim.dry_scalar_horizontal_scheme = "Upwind_Quintic"
+sim.dry_scalar_vertical_scheme  = "Upwind_Order3"
+
+sim.apply_gravity = true
+
+sim.apply_coriolis = true
+sim.coriolis_three_d = 0
+sim.geo_latitude = 73.0
+sim.rotational_time_period = 86455.2516813368
+
+sim.fixed_massflux_layer_bottom = 25.5
+sim.fixed_massflux_layer_top = 152.5
+sim.fixed_massflux_u = 8.0
+sim.fixed_massflux_relax_time = 3600.0
+
+sim.transport_coeff_mode = "None"
+sim.large_eddy_model  = "SubgridTke"
+sim.Ck        = 0.1
+sim.Ce        = 0.7
+sim.wall_dissipation_coeff   = 3.9
+sim.tke_schmidt_num   = 0.5
+sim.theta_ref_scale = 300.0
+
+sim.startup_mode = "sounding_file"
+sim.sounding_profile_type = Parametric
+
+sim.damp_z_velocity   = true
+sim.damp_rate = 0.2
+sim.rayleigh_zlen    = 100.
+
+prob.PERT_ENERGY            = 0.4
+prob.kin_energy_decay_height = 250.
+prob.kin_energy_decay_order  = 1
+prob.temp_disturb_amp    = 0.1
+prob.disturb_depth = 50.

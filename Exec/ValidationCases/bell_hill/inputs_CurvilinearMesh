@@ -1,0 +1,61 @@
+sim.case_tag = "Flow over Witch of Agnesi hill" 
+
+sim.startup_mode = ThetaUniform
+
+max_step = 4000
+
+amrex.fpe_trap_invalid = 0
+
+fabarray.mfiter_tile_size = 1024 1024 1024
+
+geometry.prob_lo     = 0.   0.   0. 
+geometry.prob_hi     = 600.0  20.0  600.
+amr.n_cell           = 172  4   172
+
+geometry.is_periodic = 1 1 0
+
+    
+zlo.type = "NoSlipWall"
+zhi.type = "SlipWall"
+
+sim.stepping_scheme = RK3_NoSubcycle
+sim.cfl = 0.5
+
+sim.tally_interval   = 1
+sim.v              = 1
+amr.v              = 1
+
+amr.max_level       = 0
+
+sim.check_file      = chk
+sim.check_int       = 10000
+
+sim.plot_file_1     = plt
+sim.plot_int_1      = 100
+sim.plot_vars_1     = density x_velocity y_velocity z_velocity pressure pottemp pert_pres pert_dens z_phys_mf
+
+sim.apply_gravity = true
+sim.apply_coriolis = false
+sim.large_eddy_model = "None"
+
+sim.transport_coeff_mode   = "Constant"
+sim.shear_viscosity = 60.0
+sim.thermal_diffusivity           = 0.0
+sim.theta_ref_scale = 300.0
+
+sim.boundary_layer_forcing = "PressureDriven"
+sim.boundary_layer_pressure_grad = -0.02 0. 0.
+
+sim.damp_z_velocity = true
+sim.rayleigh_zlen = 50.0
+sim.damp_rate = 0.25
+
+sim.terrain_mode = StaticConforming
+sim.smooth_flag = 2
+
+prob.terrain_kind = "WoA"
+prob.T_0   = 300.0
+prob.U_0   = 0.0
+prob.ref_density = 1.16
+prob.hmax = 100.0
+prob.L = 100.0

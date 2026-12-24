@@ -1,0 +1,77 @@
+sim.case_tag = "Density Current"
+
+sim.startup_mode = ThetaUniform
+
+stop_time = 900.0
+max_step  = 1
+
+amr.blocking_factor_z = 32
+
+amr.max_grid_size_x = 32
+
+sim.compressibility_mode = BaseDensityWeighted
+sim.fft_enabled     = 1
+sim.check_file  = chk
+sim.plot_file_1 = plt
+
+sim.mg_v = 1
+sim.elliptic_rel_tol = 1.e-12
+sim.elliptic_abs_tol = 1.e-12
+
+sim.buoyancy_formulation = 2
+
+amrex.fpe_trap_invalid = 1
+
+fabarray.mfiter_tile_size = 1024 1024 1024
+
+geometry.prob_lo     = -12800.   0.    0.
+geometry.prob_hi     =  12800. 100.  6400.
+
+xlo.type = Outflow
+xhi.type = Outflow
+
+zlo.type = SlipWall
+zhi.type = SlipWall
+
+geometry.is_periodic = 0 1 0
+
+amr.max_level       = 1
+
+amr.n_cell         = 128   1      32
+
+sim.pinned_dt       = 2.0
+sim.plot_int_1     = 150
+sim.check_int      = 150
+
+sim.tally_interval   =-1
+sim.v              = 1
+amr.v              = 1
+
+sim.plotfile_type   = amrex
+sim.plot_vars_1     = density x_velocity y_velocity z_velocity pressure pottemp pres_hse dens_hse pert_pres pert_dens
+
+sim.apply_gravity  = true
+sim.apply_coriolis = false
+
+sim.large_eddy_model         = "None"
+sim.transport_coeff_mode   = "ThermalDiffusivity"
+sim.shear_viscosity = 75.0
+sim.thermal_diffusivity           = 75.0
+
+sim.c_p = 1004.0
+
+prob.T_0 = 300.0
+prob.U_0 = 0.0
+
+amr.ref_ratio_vect = 2 1 2
+
+sim.regrid_int = 10
+
+sim.tag_indicator_names = lo_theta
+
+sim.lo_theta.max_level     = 1
+sim.lo_theta.sampled_var_name    = pottemp
+sim.lo_theta.value_less    = 299.0
+
+amr.n_error_buf  = 6 6
+amr.grid_eff     = 0.9

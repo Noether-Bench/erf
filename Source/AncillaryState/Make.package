@@ -1,0 +1,12 @@
+CEXE_sources += ATMSIM_AuxiliaryCoupling.cpp
+CEXE_sources += ATMSIM_AuxiliaryMappedTransport.cpp
+CEXE_sources += ATMSIM_AuxiliaryStage.cpp
+CEXE_sources += ATMSIM_AncillaryInertTracer.cpp
+CEXE_sources += ATMSIM_AncillaryDiffusion.cpp
+CEXE_headers += AtmSim_AncillaryStateLayout.H
+CEXE_headers += ATMSIM_AuxiliaryCoupling.H
+CEXE_headers += ATMSIM_AuxiliaryMappedTransport.H
+CEXE_headers += ATMSIM_AuxiliaryStage.H
+CEXE_headers += ATMSIM_AncillaryInertTracer.H
+CEXE_headers += ATMSIM_AncillaryDiffusion.H
+CEXE_headers += ATMSIM_AncillaryDiffusionFace.H

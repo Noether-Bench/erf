@@ -1,0 +1,82 @@
+sim.compressibility_mode = BaseDensityWeighted
+sim.stepping_scheme = MidPoint
+
+stop_time = 600.0
+
+amrex.fpe_trap_invalid = 0
+
+fabarray.mfiter_tile_size = 1024 1024 1024
+
+geometry.prob_lo        = -3000  -3000.  0.
+geometry.prob_hi        =  3000   3000.  440.
+amr.n_cell              =  300    300    18
+
+sim.grid_expansion_ratio = 1.08
+sim.initial_dz = 20.0
+
+geometry.is_periodic    =  0      0      0
+
+sim.terrain_mode            = StaticConforming
+sim.terrain_file_name       = "hill_field_data.txt"
+sim.smooth_flag = 0
+sim.wall_distance_method    = terrain_height
+
+zlo.type              = "sfc_layer"
+sim.most.z0           = 0.03
+sim.most.pot_surf_temp = 300.0
+
+zhi.type              = "SlipWall"
+
+xlo.type = "Inflow"
+ylo.type = "Inflow"
+xlo.dirichlet_data_path = "inflow_shear_profile.txt"
+ylo.dirichlet_data_path = "inflow_shear_profile.txt"
+
+xhi.type = "Outflow"
+yhi.type = "Outflow"
+
+sim.startup_mode = "sounding_file"
+sim.input_profile_file = "sounding_shear_profile.txt"
+
+sim.cfl = 0.45
+
+sim.tally_interval    = 10
+sim.v               = 1
+amr.v               = 1
+sim.mg_v            = 1
+
+amr.max_level       = 1
+amr.ref_ratio_vect  = 2 2 1
+sim.tag_indicator_names = box1
+sim.box1.max_level  = 1
+sim.box1.in_box_lo_indices_crse = 100 100  0
+sim.box1.in_box_hi_indices_crse = 199 199 17
+
+sim.check_file      = chk
+sim.check_int       = 1000
+
+sim.plot_file_1     = "plt_"
+sim.plot_per_1      = 60.0
+sim.plot_vars_1     = x_velocity y_velocity z_velocity pottemp z_phys_mf wall_dist_mf KE Kmh Kmv
+
+sim.snap2d_prefix_1   = "plt2d_"
+sim.plot2d_int_1    = 10
+sim.plot2d_vars_1   = u_scale
+
+sim.dynamics_horizontal_scheme  = "Upwind_Quintic"
+sim.dynamics_vertical_scheme   = "Upwind_Order3"
+sim.dry_scalar_horizontal_scheme = "Upwind_Quintic"
+sim.dry_scalar_vertical_scheme  = "Upwind_Order3"
+
+sim.transport_coeff_mode = "None"
+
+sim.apply_gravity = true
+
+sim.rans_model       = "tkeTransport"
+sim.k_fixed_value_bc     = true
+sim.tke_schmidt_num         = 1.0
+sim.max_geom_lscale = 30.0
+
+sim.damp_z_velocity = true
+sim.damp_rate = 0.2
+sim.rayleigh_zlen = 250.

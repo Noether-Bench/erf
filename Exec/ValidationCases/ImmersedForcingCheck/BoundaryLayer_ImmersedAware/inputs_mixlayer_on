@@ -1,0 +1,6 @@
+FILE = params_base
+
+sim.pbl_scheme = "MRF"
+sim.pbl_immersed_aware = true
+sim.plot_file_1 = plt_mrf_on
+amrex.fpe_trap_invalid = 0

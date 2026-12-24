@@ -1,0 +1,48 @@
+sim.case_tag = "ABL"
+
+stop_time = 3600.0
+
+geometry.prob_extent =  40   40  1009.2145750784537
+amr.n_cell           =   4    4    51
+
+geometry.is_periodic = 1 1 0
+
+sim.initial_dz = 10.0
+sim.grid_expansion_ratio = 1.025
+
+zhi.type        = "SlipWall"
+zhi.theta_gradient_value  = 0.003
+
+zlo.type        = "sfc_layer"
+sim.most.z0     = 0.1
+sim.most.ref_height   = 10.0
+    
+sim.startup_mode          = "sounding_file"
+
+sim.pinned_mri_dt_ratio = 4
+
+sim.vert_implicit_factor  = 1.0
+sim.pinned_dt           = 60.0
+
+sim.tally_interval    = 1
+sim.v               = 1
+amr.v               = 1
+
+amr.max_level       = 0
+
+sim.check_file      = chk
+sim.check_int       = -1
+
+sim.plot_file_1     = plt
+sim.plot_per_1      = 300
+sim.plot_vars_1     = density pottemp
+
+sim.transport_coeff_mode   = "Constant"
+sim.thermal_diffusivity           = 75.0
+sim.shear_viscosity = 75.0
+    
+sim.apply_gravity = true
+sim.apply_coriolis = false
+
+sim.large_eddy_model    = "None"
+sim.pbl_scheme    = "None"

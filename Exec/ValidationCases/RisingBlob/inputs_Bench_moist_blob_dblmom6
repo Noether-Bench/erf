@@ -1,0 +1,4 @@
+FILE = inputs_Bench_moist_blob
+
+sim.humidity_treatment = DBLMOM6
+

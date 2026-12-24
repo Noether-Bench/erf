@@ -1,0 +1,59 @@
+sim.case_tag = "WPS"
+
+max_step = 1
+
+fabarray.mfiter_tile_size = 1024 1024 1024
+
+geometry.prob_extent = 3750000. 	3750000. 	16500.
+amr.n_cell           = 200   		200   		176
+
+geometry.is_periodic = 0 0 0
+
+zhi.type = "SlipWall"
+
+zlo.type = "sfc_layer"
+sim.most.average_policy = 1
+sim.most.radius     = 0
+sim.most.ref_height       = 10.0
+sim.most.z0         = 0.1
+sim.most.pot_surf_temp = 300.0
+sim.most.surf_q_value = 0.0
+
+sim.pinned_dt           = 0.5
+    
+sim.tally_interval   = 1
+sim.v              = 1
+amr.v              = 1
+
+amr.max_level       = 0
+
+sim.check_file      = chk
+sim.check_int       = -1
+
+sim.plot_file_1     = plt
+sim.plot_int_1      = 1
+sim.plot_vars_1     = density rhoQ1 x_velocity y_velocity z_velocity pressure temp pottemp pres_hse z_phys_mf qt qp qv qc KE Kmh Kmv
+
+sim.apply_gravity = true
+
+sim.terrain_mode = StaticConforming
+
+sim.humidity_treatment = "WarmRain"
+
+sim.transport_coeff_mode = "None"
+sim.large_eddy_model        = "StrainEddy"
+sim.Cs              = 0.005
+    
+sim.apply_coriolis = true
+sim.boundary_layer_forcing = "BalancedWind"
+sim.geo_latitude = 90.
+sim.boundary_layer_geo_wind = 15.0 0.0 0.0
+sim.rotational_time_period = 86164.0900027328
+
+prob.ref_density = 1.0
+prob.T_0   = 300.0
+
+sim.forcing_width     = 1
+sim.startup_mode      = "MESOInput"
+sim.nc_init_file_0 = "mesoinput_chisholmview_d01"
+sim.lateral_bdy_path    = "mesobdy_chisholmview_d01_width1"

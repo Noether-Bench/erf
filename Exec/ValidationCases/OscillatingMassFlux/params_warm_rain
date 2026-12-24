@@ -1,0 +1,81 @@
+sim.case_tag = "SinusoidalMassFlux"
+stop_time = 3600
+
+amrex.fpe_trap_invalid = 1
+
+fabarray.mfiter_tile_size = 1024 1024 1024
+
+geometry.prob_lo     =  0.   0.    0.
+geometry.prob_hi     =  400. 400. 3260.
+amr.n_cell           =  4    4    50
+
+geometry.is_periodic = 1 1 0
+
+zlo.type = "Outflow"
+zhi.type = "Outflow"
+
+sim.pinned_dt = 0.5
+sim.pinned_fast_dt = 0.5
+
+sim.tally_interval   = 1
+sim.v              = 1
+amr.v              = 1
+sim.data_log       = "surf" "mean" "flux" "partial_cell"
+sim.profile_int    = 200
+
+amr.max_level       = 0
+
+sim.check_file      = chk
+sim.check_int       = 2000
+
+sim.plot_file_1     = plt
+sim.plot_int_1      = 10
+sim.plot_vars_1     = density masstheta x_velocity y_velocity z_velocity pressure temp pottemp qt qp qv qc saturation_mix qrain
+
+sim.apply_gravity = true
+
+sim.apply_coriolis    = false
+
+sim.dynamics_horizontal_scheme    = Upwind_Order3
+sim.dynamics_vertical_scheme     = Upwind_Order3
+sim.dry_scalar_horizontal_scheme   = Upwind_Order3
+sim.dry_scalar_vertical_scheme    = Upwind_Order3
+sim.moist_scalar_horizontal_scheme = NONOSCIL5
+sim.moist_scalar_vertical_scheme  = NONOSCIL5
+
+sim.humidity_treatment  = "WarmRain"
+sim.buoyancy_formulation   = 2
+
+sim.transport_coeff_mode = "None"
+
+sim.large_eddy_model        = "StrainEddy"
+sim.Cs              = 0.17
+
+sim.turb_prandtl_num      = 0.33333333333333
+sim.turb_schmidt_num      = 0.33333333333333
+
+sim.startup_mode = "sounding_file"
+
+sim.add_custom_rhotheta_forcing        = true
+sim.add_custom_moisture_forcing        = true
+sim.add_custom_geostrophic_profile     = true
+sim.add_custom_w_subsidence            = true
+sim.custom_forcing_uses_primitive_vars = true
+
+prob.x_vel_disturb_amp = 0.0
+prob.y_vel_disturb_amp = 0.0
+prob.z_vel_disturb_amp = 0.0
+
+prob.disturb_depth = 1600.0
+prob.temp_disturb_amp    = 0.0
+prob.qv_disturb_amp   = 0.0
+
+prob.heating_source_rate   = 0.0
+prob.source_ceiling            = 1500.0
+prob.source_cutoff_transition = 1500.0
+
+prob.moisture_source_rate            = 0.0
+prob.moisture_source_cutoff            	= 300.0
+prob.moisture_source_cutoff_transition 	= 200.0
+
+prob.use_custom_tke      = true

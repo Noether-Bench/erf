@@ -1,0 +1,60 @@
+sim.case_tag = "Advecting ThetaUniform Vortex"
+
+sim.startup_mode = Uniform
+
+max_step = 800
+
+amrex.fpe_trap_invalid = 1
+
+fabarray.mfiter_tile_size = 1024 1024 1024
+
+geometry.prob_lo     = -12  -12  -1
+geometry.prob_hi     =  12   12   1
+amr.n_cell           =  96   96   4
+
+geometry.is_periodic = 1 1 0
+
+zlo.type = "SlipWall"
+zhi.type = "SlipWall"
+
+sim.stepping_scheme = RK3_NoSubcycle
+sim.pinned_dt         = 0.000125
+
+sim.tally_interval    = 1
+sim.v               = 1
+amr.v               = 1
+
+amr.max_level = 2
+amr.ref_ratio_vect = 2 2 1 2 2 1
+
+sim.coupling_mode = "Feedback"
+sim.regrid_int = 2
+
+sim.tag_indicator_names = lo_scalar
+
+sim.lo_scalar.max_level     = 2
+sim.lo_scalar.sampled_var_name    = scalar
+sim.lo_scalar.value_greater = 0.1
+
+amr.n_error_buf  = 5 5
+amr.grid_eff     = 0.8
+
+sim.check_file      = chk
+sim.check_int       = 100
+
+sim.plot_file_1     = plt
+sim.plot_int_1      = 10
+sim.plot_vars_1     = density x_velocity y_velocity z_velocity pressure pottemp temp scalar vorticity
+
+sim.apply_gravity = false
+
+sim.large_eddy_model         = "None"
+sim.transport_coeff_mode  = "None"
+
+prob.far_field_pressure = 1e5
+prob.temp_inf = 300.
+prob.mach_inf = 1.1952286093343936
+prob.alpha = 0.7853981633974483
+prob.beta  = 1.1088514254079065
+prob.R     = 1.0
+prob.sigma = 1.0

@@ -1,0 +1,53 @@
+sim.case_tag = "ABL"
+
+stop_time = 3600.0
+
+geometry.is_periodic = 1 1 0
+
+geometry.prob_extent =  40   40   500
+amr.n_cell           =   4    4    50
+    
+
+    
+zlo.type        = "sfc_layer"
+sim.sfc_layer.flux_method = "user_spec"
+sim.most.ustar  = 0.0
+sim.most.temp_star  = 0.1
+sim.most.moist_star  = 0.001
+sim.most.ref_height   = 5.0
+
+zhi.type        = "SlipWall"
+
+sim.startup_mode          = "sounding_file"
+sim.input_profile_file = "input_profile_wind0"
+
+sim.stepping_scheme = RK3_NoSubcycle
+
+sim.vert_implicit_factor  = 1.0 1.0 0.0
+sim.pinned_dt           = 60.0
+
+sim.tally_interval    = 1
+sim.v               = 1
+amr.v               = 1
+
+amr.max_level       = 0
+
+sim.check_file      = chk
+sim.check_int       = -1
+
+sim.plot_file_1     = plt
+sim.plot_per_1      = 300
+sim.plot_vars_1     = density pottemp
+
+sim.humidity_treatment = SaturationAdjust
+    
+sim.transport_coeff_mode = "Constant"
+sim.thermal_diffusivity         = 10.0
+sim.scalar_diffusivity         = 10.0
+sim.shear_viscosity = 10.0
+
+sim.apply_gravity = true
+sim.apply_coriolis = false
+
+sim.large_eddy_model    = "None"
+sim.pbl_scheme    = "None"

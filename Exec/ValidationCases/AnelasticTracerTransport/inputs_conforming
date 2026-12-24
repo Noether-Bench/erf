@@ -1,0 +1,52 @@
+sim.case_tag = "Scalar Advection/Diffusion"
+sim.compressibility_mode = BaseDensityWeighted
+
+max_step  = 50
+stop_time = 1000.0
+amrex.fpe_trap_invalid = 1
+fabarray.mfiter_tile_size = 1024 1024 1024
+
+geometry.prob_lo     =    0.    0.   0.
+geometry.prob_hi     = 1000. 1000. 791.6
+amr.n_cell           =   32    32   12
+geometry.is_periodic =    1     1    0
+amr.max_level        = 0
+
+sim.terrain_mode          = StaticConforming
+sim.smooth_flag     = 0
+sim.initial_dz            = 20.0
+sim.grid_expansion_ratio = 1.2
+prob.terrain_kind  = "WoA"
+prob.hmax                 = 1.0e-6
+prob.L                    = 300.0
+
+sim.terrain_elliptic_method = mlmg
+
+zlo.type = "SlipWall"
+zhi.type = "SlipWall"
+
+sim.pinned_dt = 1.0
+sim.v = 1
+amr.v = 0
+sim.check_int   = -1
+sim.plot_file_1 = plt
+sim.plot_int_1  = 50
+sim.plot_vars_1 = density scalar x_velocity z_velocity z_phys_mf
+
+sim.dynamics_horizontal_scheme    = "Upwind_Order3"
+sim.dynamics_vertical_scheme     = "Upwind_Order3"
+sim.dry_scalar_horizontal_scheme   = "Upwind_Order3"
+sim.dry_scalar_vertical_scheme    = "Upwind_Order3"
+
+sim.apply_gravity     = false
+sim.large_eddy_model        = "None"
+sim.transport_coeff_mode = "None"
+
+sim.startup_mode = "uniform"
+prob.ref_density = 1.0
+prob.T_0   = 300.0
+prob.A_0   = 1.0
+prob.U_0   = 10.0
+prob.V_0   = 0.0
+prob.radius_frac = 0.25
+prob.prob_type = 11

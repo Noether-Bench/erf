@@ -1,0 +1,13 @@
+FILE = params_base
+
+amr.max_grid_size = 32
+sim.ibebal.solar_mode = "fixed"
+sim.ibebal.sun_zen_angle_deg = 20.0
+sim.ibebal.solar_azimuth_deg = 270.0
+sim.ibebal.beam_normal = 800.0
+sim.ibebal.diffuse_horiz = 100.0
+sim.ibebal.view_az_bins = 2
+sim.ibebal.view_el_bins = 1
+sim.ibebal.solar_min_elev_deg = 60.0
+sim.ibebal.report_path = "ibseb_zen20_halo.csv"
+sim.ibebal.face_dump_prefix = "faces_zen20_halo"

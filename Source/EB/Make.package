@@ -1,0 +1,22 @@
+CEXE_sources += ATMSIM_EMBBOUND.cpp
+CEXE_sources += ATMSIM_CutCellSourceState.cpp
+CEXE_sources += AtmSim_EmbBoundAux.cpp
+CEXE_sources += AtmSim_EmbBoundCutCell.cpp
+CEXE_sources += ATMSIM_EBInit.cpp
+CEXE_sources += AtmSim_EmbBoundRedistribute.cpp
+CEXE_sources += ATMSIM_EBDeformationStress.cpp
+CEXE_sources += ATMSIM_EBDiffusionTendency.cpp
+CEXE_sources += ATMSIM_EBMomentumTransport.cpp
+
+CEXE_headers += ATMSIM_EMBBOUND.H
+CEXE_headers += AtmSim_EmbBoundAdvection.H
+CEXE_headers += AtmSim_EmbBoundAdvectionSrcForMom.H
+CEXE_headers += AtmSim_EmbBoundAdvectionSrcForScalars.H
+CEXE_headers += AtmSim_EmbBoundAux.H
+CEXE_headers += AtmSim_EmbBoundCutCell.H
+CEXE_headers += ATMSIM_EBStlSdf.H
+CEXE_headers += AtmSim_EmbBoundIFTerrain.H
+CEXE_headers += ATMSIM_EBMOSTStress.H
+CEXE_headers += ATMSIM_EBPolygon.H
+CEXE_headers += AtmSim_EmbBoundRedistribute.H
+CEXE_headers += AtmSim_EmbBoundSlopes.H

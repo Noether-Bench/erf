@@ -1,0 +1,8 @@
+CEXE_sources += ATMSIM_MomentumTransportFlat.cpp
+CEXE_sources += ATMSIM_MomentumTransportTerrain.cpp
+CEXE_sources += ATMSIM_CellTransportTendency.cpp
+
+CEXE_headers += AtmSim_Advection.H
+CEXE_headers += AtmSim_MomentumFaceFluxes.H
+CEXE_headers += AtmSim_AdvectionSrcForScalars.H
+CEXE_headers += AtmSim_Interpolation.H

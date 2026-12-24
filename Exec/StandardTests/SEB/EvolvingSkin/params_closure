@@ -1,0 +1,7 @@
+FILE = params_base
+
+sim.ibebal.report_path = "ibseb_closure.csv"
+sim.ibebal.face_dump_prefix = "faces_closure"
+sim.ibebal.face_dump_tag_step = true
+sim.plot_int_1 = 100
+max_step = 200

@@ -1,0 +1,2 @@
+CEXE_sources += AtmSim_RadiationSimple.cpp
+CEXE_headers += AtmSim_RadiationSimple.H

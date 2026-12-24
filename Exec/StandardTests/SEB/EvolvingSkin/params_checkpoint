@@ -1,0 +1,5 @@
+FILE = params_base
+
+sim.ibebal.report_path = "ibseb_chk.csv"
+sim.check_int = 100
+max_step = 100

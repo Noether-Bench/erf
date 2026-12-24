@@ -1,0 +1,18 @@
+CEXE_sources += ATMSIM_LocalTkeClosure.cpp
+CEXE_sources += ATMSIM_StabilityFnClosure.cpp
+CEXE_sources += ATMSIM_NonlocalMixing.cpp
+CEXE_sources += ATMSIM_KProfileClosure.cpp
+
+CEXE_headers += ATMSIM_PBLModels.H
+CEXE_headers += ATMSIM_PBLHeight.H
+CEXE_headers += ATMSIM_PBLRibCrossing.H
+CEXE_headers += AtmSim_PblClosureStruct.H
+CEXE_headers += ATMSIM_PBLScaleAwareBlending.H
+
+include $(ATMSIM_PBL_DIR)/TkeClosure/Make.package
+VPATH_LOCATIONS   += $(ATMSIM_PBL_DIR)/TkeClosure
+INCLUDE_LOCATIONS += $(ATMSIM_PBL_DIR)/TkeClosure
+
+include $(ATMSIM_PBL_DIR)/TWOHALF_EDMF/Make.package
+VPATH_LOCATIONS   += $(ATMSIM_PBL_DIR)/TWOHALF_EDMF
+INCLUDE_LOCATIONS += $(ATMSIM_PBL_DIR)/TWOHALF_EDMF

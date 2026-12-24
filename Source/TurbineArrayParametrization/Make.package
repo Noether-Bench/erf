@@ -1,0 +1,2 @@
+CEXE_headers += ATMSIM_WindPark.H
+CEXE_sources += ATMSIM_WindPark.cpp

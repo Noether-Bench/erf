@@ -1,0 +1,83 @@
+sim.case_tag = "ABL"
+
+stop_time = 2700.0
+
+amrex.fpe_trap_invalid = 0
+
+fabarray.mfiter_tile_size = 1024 1024 1024
+
+geometry.prob_lo =   600    0    0
+geometry.prob_hi =  1600 2000   300
+amr.n_cell        = 200   400    60
+
+geometry.is_periodic = 1 0 0
+
+ylo.type = "Inflow"
+yhi.type = "Outflow"
+ylo.dirichlet_data_path = "stratified_inflow.txt"
+    
+zlo.type                    = "sfc_layer"
+sim.most.z0                 = 0.29 
+sim.most.k_arr_in = 0 0
+sim.most.pot_surf_temp      = 306.0
+sim.most.surf_warm_rate  = -1.0
+
+zhi.type = "SlipWall"
+zhi.theta_gradient_value = 0.0016666667
+
+sim.sponge_mode = "sponge_file"
+sim.input_relax_file = "stratified_damping.txt"
+sim.sponge_damping_coeff = 2.5
+sim.use_yhi_damping = true
+sim.y_high_sponge_start = 1950
+
+sim.cfl = 10.0 
+sim.substepping_cfl = 0.5
+
+sim.tally_interval   = 1
+sim.v              = 1
+amr.v              = 1
+
+amr.max_level       = 0
+
+sim.check_file      = chk
+sim.check_int       = -1
+
+sim.plot_file_1     = plt
+sim.plot_int_1      = 10
+sim.plot_vars_1     = nut scalar density x_velocity y_velocity z_velocity pressure pottemp pert_pres pert_dens
+
+sim.dynamics_horizontal_scheme  = "Upwind_Order3"
+sim.dynamics_vertical_scheme   = "Upwind_Order3"
+sim.dry_scalar_horizontal_scheme = NONOSCIL3
+sim.dry_scalar_vertical_scheme  = NONOSCIL3
+sim.apply_gravity = true
+sim.apply_coriolis = false
+
+sim.transport_coeff_mode = "None"
+sim.large_eddy_model = "SubgridTke"
+sim.Ck       = 0.1
+sim.Ce       = 0.7
+sim.wall_dissipation_coeff  = 3.9
+sim.tke_schmidt_num  = 0.5
+sim.theta_ref_scale = 300.0
+
+sim.damp_x_velocity = true
+sim.damp_y_velocity = true
+sim.damp_z_velocity = true
+sim.damp_temperature = true
+sim.rayleigh_zlen =  50.0
+sim.damp_rate = 0.2
+
+sim.startup_mode = "sounding_file"
+sim.sounding_profile_type = Parametric
+sim.input_profile_file = "stratified_profile.txt"
+
+sim.perturbation_type = "BUOYANT_W"
+sim.perturbation_direction = 0 1 0 0 0 0
+sim.perturbation_layers = 3
+sim.perturbation_offset = 5
+sim.perturbation_box_dims = 8 8 3
+sim.perturbation_w_amp = 1.5
+sim.fluct_k_lo = 1
+sim.fluct_k_hi = 40

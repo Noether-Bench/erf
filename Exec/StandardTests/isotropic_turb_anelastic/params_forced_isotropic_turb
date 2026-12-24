@@ -1,0 +1,61 @@
+max_step = 400
+stop_time = 20.0
+
+amrex.fpe_trap_invalid = 1
+
+geometry.prob_lo     = 0.0 0.0 0.0
+geometry.prob_hi     = 6.2831853071795865 6.2831853071795865 6.2831853071795865
+amr.n_cell           = 96 96 96
+amr.max_grid_size    = 48
+amr.no_box_split_dir = -1
+
+geometry.is_periodic = 1 1 1
+
+sim.cfl                  = 0.5
+sim.compressibility_mode = "BaseDensityWeighted"
+sim.stepping_scheme    = "RK2"
+sim.apply_gravity          = false
+sim.fft_enabled              = true
+
+sim.tally_interval = 20
+sim.v            = 1
+amr.v            = 1
+
+amr.max_level    = 0
+
+sim.check_file   = chk
+sim.check_int    = -1
+sim.plot_file_1  = plt
+sim.plot_int_1   = 100
+sim.plot_vars_1  = density pottemp scalar x_velocity y_velocity z_velocity vorticity_x vorticity_y vorticity_z divU
+
+sim.dynamics_horizontal_scheme  = "Symmetric_6th"
+sim.dynamics_vertical_scheme   = "Symmetric_6th"
+sim.dry_scalar_horizontal_scheme = "Symmetric_6th"
+sim.dry_scalar_vertical_scheme  = "Symmetric_6th"
+sim.transport_passive       = true
+
+sim.large_eddy_model          = "None"
+sim.pbl_scheme          = "None"
+sim.transport_coeff_mode   = "ThermalDiffusivity"
+sim.shear_viscosity = 0.008568
+sim.thermal_diffusivity           = 0.0072
+sim.scalar_diffusivity           = 0.0072
+sim.transport_ref_density        = 1.184644
+
+sim.add_custom_momentum_forcing = true
+sim.add_custom_scalar_forcing   = true
+
+sim.case_tag          = "hit_anelastic"
+sim.startup_mode          = "Uniform"
+prob.case_kind         = "forced_hit"
+prob.reference_pressure_pa             = 98000.0
+prob.ambient_temp             = 288.15
+prob.V_0               = 0.28
+prob.high_k_amp_fraction  = 0.35
+prob.theta_amp    = 0.08
+prob.scalar_amp   = 0.08
+prob.target_dissipation        = 3.2e-4
+prob.theta_forcing_sigma  = 0.015
+prob.scalar_forcing_sigma = 0.015
+prob.target_correlation       = 0.50

@@ -1,0 +1,15 @@
+CEXE_sources += ATMSIM_PblEddyMfCoupling.cpp
+
+CEXE_headers += ATMSIM_PblEddyMfColumn.H
+CEXE_headers += ATMSIM_PblEddyMfCondensation.H
+CEXE_headers += ATMSIM_MYNNEDMFDriver.H
+CEXE_headers += ATMSIM_MYNNEDMFInitialize.H
+CEXE_headers += ATMSIM_MYNNEDMFLength.H
+CEXE_headers += ATMSIM_MYNNEDMFLevel2.H
+CEXE_headers += ATMSIM_MYNNEDMFMassFlux.H
+CEXE_headers += ATMSIM_MYNNEDMFPredict.H
+CEXE_headers += ATMSIM_MYNNEDMFState.H
+CEXE_headers += ATMSIM_MYNNEDMFTendencies.H
+CEXE_headers += ATMSIM_MYNNEDMFTopdown.H
+CEXE_headers += ATMSIM_MYNNEDMFTurbulence.H
+CEXE_headers += ATMSIM_MYNNEDMFUtils.H

@@ -1,0 +1,6 @@
+CEXE_sources += ATMSIM_SixClassInit.cpp
+CEXE_sources += ATMSIM_StepWDM6.cpp
+CEXE_sources += ATMSIM_SixClassUpdate.cpp
+CEXE_headers += ATMSIM_SixClassScheme.H
+CEXE_headers += ATMSIM_TWOMOMENT_Fortran_Iface.H
+

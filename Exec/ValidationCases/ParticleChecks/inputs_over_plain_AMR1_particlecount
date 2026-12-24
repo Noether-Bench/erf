@@ -1,0 +1,76 @@
+sim.case_tag = "Particles Over Flat Ground"
+
+sim.startup_mode = ThetaUniform
+
+max_step =  400
+
+amrex.fpe_trap_invalid = 1
+
+fabarray.mfiter_tile_size = 1024 1024 1024
+
+geometry.prob_lo     = 0.   0.  0. 
+geometry.prob_hi     = 10.  1.  2.
+
+amr.n_cell           = 256  8   64
+
+geometry.is_periodic = 0 1 0
+
+xlo.type = "Inflow"
+xhi.type = "Outflow"
+xlo.velocity = 10. 0. 0.
+xlo.density  = 1.16
+xlo.pottemp    = 300.
+xlo.scalar   = 0.
+xlo.suppress_reflections = true
+    
+zlo.type = "SlipWall"
+zhi.type = "SlipWall"
+
+sim.use_tracer_particles = 1
+tracer_particles.initial_distribution_type = box
+tracer_particles.seed_region_lo = 2.95 -1.0 -1.0
+tracer_particles.seed_region_hi = 3.00  2.0  1.0
+tracer_particles.jitter_in_cell = false
+tracer_particles.verbose = 1
+
+sim.pinned_dt           = 1E-3
+sim.pinned_mri_dt_ratio = 12
+
+sim.tally_interval   = 1
+sim.v              = 1
+amr.v              = 1
+
+sim.check_file      = chk
+sim.check_int       = -1
+
+sim.plot_file_1     = plt
+sim.plot_int_1      = 20
+sim.plot_vars_1     = density x_velocity y_velocity z_velocity pressure pottemp pres_hse dens_hse pert_pres pert_dens z_phys_mf detJ dpdx dpdy pres_hse_x pres_hse_y tracer_particles_count tracer_particles_mass_density
+
+sim.apply_gravity = true
+sim.large_eddy_model = "None"
+
+sim.dynamics_horizontal_scheme  = Symmetric_2nd
+sim.dynamics_vertical_scheme   = Symmetric_2nd
+sim.dry_scalar_horizontal_scheme = Symmetric_2nd
+sim.dry_scalar_vertical_scheme  = Symmetric_2nd
+
+sim.transport_coeff_mode   = "ThermalDiffusivity"
+sim.shear_viscosity = 0.0
+sim.thermal_diffusivity           = 0.0
+
+prob.T_0   = 300.0
+prob.U_0   = 10.0
+prob.ref_density = 1.16
+
+amr.max_level = 1
+amr.ref_ratio_vect = 2 1 2
+sim.coupling_mode = "Unilateral"
+amr.n_error_buf     = 2
+sim.regrid_int      = 1
+
+sim.tag_indicator_names = tracer_count_refine
+sim.tracer_count_refine.max_level = 1
+sim.tracer_count_refine.sampled_var_name = tracer_particles_count
+sim.tracer_count_refine.value_greater = 1.0e-1
+sim.tracer_count_refine.start_time = 0.0

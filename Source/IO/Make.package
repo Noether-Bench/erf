@@ -1,0 +1,56 @@
+
+CEXE_sources += ATMSIM_Plotfile.cpp
+CEXE_sources += AtmSim_Plotfile2DCatalog.cpp
+CEXE_sources += ATMSIM_PlanarPlotfile.cpp
+CEXE_sources += AtmSim_Plotfile2DFill.cpp
+CEXE_sources += ATMSIM_Snapshot2DMetadata.cpp
+CEXE_sources += ATMSIM_Snapshot2DCloudOptics.cpp
+CEXE_headers += ATMSIM_Snapshot2DCloudOptics.H
+CEXE_sources += ATMSIM_Snapshot2DCloudyPBL.cpp
+CEXE_headers += ATMSIM_Snapshot2DCloudyPBL.H
+CEXE_sources += AtmSim_Plotfile2DWaterPath.cpp
+CEXE_sources += ATMSIM_Diag2DPrecip.cpp
+CEXE_sources += ATMSIM_Diag2DProbedField.cpp
+CEXE_sources += AtmSim_Plotfile2DSampledLevel.cpp
+CEXE_sources += ATMSIM_Snapshot2DInterpolator.cpp
+CEXE_sources += AtmSim_Plotfile2DUtils.cpp
+CEXE_sources += AtmSim_StationLog.cpp
+CEXE_sources += ATMSIM_Checkpoint.cpp
+CEXE_sources += AtmSim_RunRecord.cpp
+CEXE_sources += ATMSIM_WriteJobInfo.cpp
+CEXE_sources += ATMSIM_BuildDescription.cpp
+CEXE_sources += AtmSim_InputPreflight.cpp
+CEXE_headers += AtmSim_DescriptionWriter.H
+CEXE_headers += AtmSim_InputPreflight.H
+CEXE_sources += AtmSim_LsmSourceGitHash.cpp
+CEXE_headers += AtmSim_RunRecord.H
+CEXE_headers += AtmSim_LsmSourceGitHash.H
+CEXE_headers += AtmSim_IntervalMeansCheckpoint.H
+CEXE_headers += AtmSim_CheckpointGroundTemp.H
+CEXE_headers += ATMSIM_RestartFieldLoader.H
+
+CEXE_headers += AtmSim_BoundaryPlaneWriter.H
+CEXE_headers += AtmSim_BoundaryPlaneReader.H
+CEXE_sources += AtmSim_BoundaryPlaneWriter.cpp
+CEXE_sources += AtmSim_BoundaryPlaneReader.cpp
+
+CEXE_sources += ATMSIM_CycloneTrackOutput.cpp
+CEXE_sources += ATMSIM_Output1DProfiles.cpp
+CEXE_sources += ATMSIM_Write1DProfiles_staggered.cpp
+CEXE_sources += ATMSIM_WriteScalarProfiles.cpp
+CEXE_sources += ATMSIM_WriteSubvolume.cpp
+
+CEXE_sources += AtmSim_ConsoleIO.cpp
+
+CEXE_headers += ATMSIM_WriteBoundary.H
+CEXE_sources += ATMSIM_WriteBoundary.cpp
+CEXE_headers += AtmSimBdyReader.H
+CEXE_sources += AtmSimBdyReader.cpp
+
+CEXE_headers += AtmSim_SampleBuffer.H
+CEXE_headers += ATMSIM_Diag2DProbedField.H
+CEXE_headers += ATMSIM_Diag2DPrecip.H
+CEXE_headers += AtmSim_Plotfile2DSampledLevel.H
+CEXE_headers += ATMSIM_Snapshot2DInterpolator.H
+
+CEXE_headers += AtmSim_StationLog.H

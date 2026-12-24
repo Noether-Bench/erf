@@ -1,0 +1,51 @@
+sim.case_tag = "Poiseuille Flow"
+max_step = 10
+
+amrex.fpe_trap_invalid = 1
+
+fabarray.mfiter_tile_size = 1024 1024 1024
+
+geometry.prob_lo     =  0    0.  -1.
+geometry.prob_hi     =  1.   4.   1.    
+amr.n_cell           =  4   32    16
+
+geometry.is_periodic = 1 1 0
+
+zlo.type = "NoSlipWall"
+zhi.type = "NoSlipWall"
+
+sim.stepping_scheme = RK3_NoSubcycle
+sim.cfl                = 0.5
+
+sim.tally_interval   = 1
+sim.v              = 1
+amr.v              = 1
+
+amr.max_level       = 0
+
+sim.check_file      = chk
+sim.check_int       = 1000
+
+sim.plot_file_1     = plt
+sim.plot_int_1      = 100
+sim.plot_vars_1     = density x_velocity y_velocity z_velocity
+
+sim.apply_gravity            = false
+
+sim.thermal_diffusivity = 0.0
+sim.scalar_diffusivity = 0.0
+
+sim.large_eddy_model          = "None"
+sim.transport_coeff_mode   = "Constant"
+sim.shear_viscosity = 0.1
+
+sim.apply_coriolis = false
+sim.boundary_layer_forcing   = "PressureDriven"
+sim.boundary_layer_pressure_grad = 0. -0.2  0.
+
+sim.startup_mode = "uniform"
+
+prob.ref_density = 1.0
+prob.T_0 = 300.0
+
+prob.prob_type = 11

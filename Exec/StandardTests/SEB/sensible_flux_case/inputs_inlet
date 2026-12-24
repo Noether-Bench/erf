@@ -1,0 +1,11 @@
+FILE = params_base
+
+geometry.is_periodic = 0 1 0
+xlo.type = "Inflow"
+xlo.dirichlet_data_path = "inflow_flat.txt"
+xhi.type = "Outflow"
+sim.ibebal.heat_coupled = true
+sim.ibebal.report_path = "ibseb_inflow.csv"
+sim.ibebal.face_dump_prefix = "faces_inflow"
+sim.plot_int_1 = 80
+max_step = 80

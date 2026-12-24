@@ -1,0 +1,64 @@
+stop_time = 1200.0
+
+amrex.fpe_trap_invalid = 0
+
+fabarray.mfiter_tile_size = 1024 1024 1024
+
+geometry.prob_extent    = 6183.81  5484.51  1208.00
+amr.n_cell              = 619      549      40
+geometry.is_periodic    = 1 1 0
+
+sim.terrain_mode            = StaticConforming
+sim.terrain_file_name       = "terrain_wsw_smoothed.csv"
+sim.initial_dz              = 10.0
+sim.grid_expansion_ratio   = 1.05
+
+zlo.type              = "sfc_layer"
+sim.most.z0           = 0.1
+sim.most.pot_surf_temp = 290.0
+sim.most.ref_height         = 5.0
+
+zhi.type              = "SlipWall"
+zhi.theta_gradient_value        = 0.003
+
+sim.startup_mode = "sounding_file"
+sim.sounding_profile_type = Parametric
+
+sim.pinned_dt = 0.5
+sim.substepping_cfl = 0.5
+
+sim.tally_interval    = 1
+sim.v               = 1
+amr.v               = 1
+
+amr.max_level       = 0
+
+sim.check_file      = chk
+sim.check_int       = 120
+
+sim.plot_file_1     = plt
+sim.plot_int_1      = 120
+sim.plot_vars_1     = density x_velocity y_velocity z_velocity pressure pottemp
+
+sim.dynamics_horizontal_scheme  = "Upwind_Quintic"
+sim.dynamics_vertical_scheme   = "Upwind_Order3"
+sim.dry_scalar_horizontal_scheme = "Upwind_Quintic"
+sim.dry_scalar_vertical_scheme  = "Upwind_Order3"
+
+sim.transport_coeff_mode = "None"
+
+sim.apply_gravity = true
+sim.apply_coriolis = true
+sim.coriolis_three_d = 0
+sim.geo_latitude = 37.69
+sim.rotational_time_period = 86400.0
+
+sim.boundary_layer_forcing = "BalancedWind"
+sim.boundary_layer_geo_wind = 13.682277496961293 1.4776354313930213 0.
+
+sim.large_eddy_model = "StrainEddy"
+sim.Cs       = 0.17
+
+sim.damp_z_velocity = true
+sim.damp_rate = 0.2
+sim.rayleigh_zlen = 400.

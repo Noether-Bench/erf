@@ -1,0 +1,84 @@
+sim.case_tag = "Turbulent Inflow"
+
+stop_time = 7200.0
+
+amrex.fpe_trap_invalid = 0
+
+fabarray.mfiter_tile_size = 1024 1024 1024
+
+geometry.prob_lo =    0     0    0
+geometry.prob_hi = 2700  2700  990
+amr.n_cell        = 150  150    55
+
+geometry.is_periodic = 1 0 0
+
+ylo.type = "Inflow"
+yhi.type = "Outflow"
+ylo.dirichlet_data_path = "inflow.txt"
+    
+zlo.type = "NoSlipWall"
+zhi.type = "SlipWall"
+zhi.theta_gradient_value = 0.004
+
+sim.sponge_mode = "sponge_file"
+sim.input_relax_file = "absorb_zone.txt"
+sim.sponge_damping_coeff = 1.0
+sim.use_yhi_damping = true
+sim.y_high_sponge_start = 2500.0
+
+sim.pinned_dt = -1
+sim.cfl = 0.4
+
+sim.tally_interval   = 1
+sim.v              = 1
+amr.v              = 1
+
+amr.max_level = 1
+amr.ref_ratio = 3
+sim.tag_indicator_names = box1
+sim.box1.max_level = 1
+sim.box1.in_box_lo =  450.   900.  0.
+sim.box1.in_box_hi = 2250.  1800. 180.
+sim.coupling_mode = "Feedback"
+
+sim.check_file      = chk
+sim.check_int       = -1
+
+sim.plot_file_1     = plt
+sim.plot_int_1      = 100
+sim.plot_vars_1     = z_phys_mf density x_velocity y_velocity z_velocity pressure pottemp pert_pres pert_dens
+
+sim.dynamics_horizontal_scheme  = "Upwind_Order3"
+sim.dynamics_vertical_scheme   = "Upwind_Order3"
+sim.dry_scalar_horizontal_scheme = NONOSCIL3
+sim.dry_scalar_vertical_scheme  = NONOSCIL3
+sim.apply_gravity = true
+sim.apply_coriolis = false
+
+sim.transport_coeff_mode = "None"
+sim.large_eddy_model  = "SubgridTke"
+sim.Ck        = 0.1
+sim.Ce        = 0.7
+sim.wall_dissipation_coeff   = 3.9
+sim.tke_schmidt_num   = 0.5
+sim.theta_ref_scale = 300.0
+
+sim.damp_x_velocity = true
+sim.damp_y_velocity = true
+sim.damp_z_velocity = true
+sim.damp_temperature = true
+sim.rayleigh_zlen = 150.0
+sim.damp_rate = 0.2
+
+sim.startup_mode = "sounding_file"
+sim.sounding_profile_type = Parametric
+sim.input_profile_file = "snd_profile.txt"
+
+sim.seed_is_pinned  = 1
+sim.perturbation_type = "source"  
+sim.perturbation_direction = 0 1 0 0 0 0
+sim.perturbation_layers = 2  
+sim.perturbation_offset = 0
+sim.perturbation_box_dims = 10 10 5
+sim.perturbation_nondimensional = 0.042
+sim.perturbation_T_infinity = 290.0

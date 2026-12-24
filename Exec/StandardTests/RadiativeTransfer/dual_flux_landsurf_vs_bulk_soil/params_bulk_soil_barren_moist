@@ -1,0 +1,6 @@
+FILE = params_bulk_soil_barren
+
+sim.radiativetransfer.surface_albedo_shortwave = 0.148
+
+sim.radiativetransfer.ebal_q_surface_default = 0.25
+sim.radiativetransfer.ebal_q_deep_default = 0.25
